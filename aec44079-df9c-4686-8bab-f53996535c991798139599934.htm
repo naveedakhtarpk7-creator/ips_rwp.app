@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPS Shopping Mall | Islamabad Parcel Service (Under 1KG)</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-dark: #091a2b;
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --cream: #fffbeb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+        /* Header & Navigation */
+    .top-strip {
+      background: var(--navy-dark);
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 6px 16px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+    .navbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .brand-title h1 { font-size: 17px; color: #fff; letter-spacing: 0.3px; }
+    .brand-title p { font-size: 11px; color: var(--gold); }
+    .search-bar {
+      flex: 1;
+      min-width: 240px;
+      max-width: 480px;
+      display: flex;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar button {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.gold { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    .nav-btn:hover { opacity: 0.92; }
+    /* Hero Banner & Filters */
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-banner h2 { font-size: 22px; color: var(--gold); margin-bottom: 6px; }
+    .hero-banner p { font-size: 14px; color: #e2e8f0; max-width: 680px; }
+    .rate-pill {
+      background: var(--gold);
+      color: var(--navy-dark);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+    }
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .cat-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sort-select {
+      margin-left: auto;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+    }
+    /* Product Grid & Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,41,66,0.12); }
+    .product-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    .product-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+    .product-cat { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+      cursor: pointer;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin: 6px 0; }
+    .sale-price { font-size: 18px; font-weight: 800; color: var(--danger); }
+    .orig-price { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .rating-row { font-size: 12px; color: #d97706; margin-bottom: 8px; }
+    .delivery-tag {
+      font-size: 11px;
+      background: var(--cream);
+      color: var(--navy);
+      border: 1px solid #fde68a;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .card-actions { margin-top: auto; display: flex; gap: 6px; }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary { background: var(--navy); color: #fff; flex: 1; }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); flex: 1; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    /* Views, Forms, Tables & Modals */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .panel-box {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel-box h3 { color: var(--navy); margin-bottom: 14px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group label { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+    th { background: var(--navy); color: #fff; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-booked { background: #dcfce7; color: #166534; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9,26,43,0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      border: 2px solid var(--gold);
+    }
+    .footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+      font-size: 13px;
+      border-top: 3px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    HEAD OFFICE: PIRWADHAI RAWALPINDI / ISLAMABAD | Helpline: 0319-9799676 | Flat Rs. 150 Delivery (Under 1KG) — No Coupons, Direct Savings!
+  </div>
+
+  <header class="navbar">
+    <div class="brand" onclick="switchView('buyer-view')">
+      <div class="brand-badge">IPS</div>
+      <div class="brand-title">
+        <h1>IPS Shopping Mall</h1>
+        <p>Islamabad Parcel Service (Under 1KG)</p>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products, brands, or shops..." oninput="renderProducts()" />
+      <button onclick="renderProducts()">Search</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="switchView('buyer-view')">🛍️ Shop</button>
+      <button class="nav-btn" onclick="switchView('wishlist-view')">❤️ Wishlist (<span id="wishCount">0</span>)</button>
+      <button class="nav-btn" onclick="switchView('cart-view')">🛒 Cart (<span id="cartCount">0</span>)</button>
+      <button class="nav-btn" onclick="switchView('orders-view')">📦 Track Orders</button>
+      <button class="nav-btn gold" onclick="switchView('seller-view')">🏪 Seller Center</button>
+      <button class="nav-btn" onclick="window.location.href='index.html'">🚚 Courier Portal</button>
+    </div>
+  </header>
+  <main class="container">
+    <!-- VIEW 1: BUYER STOREFRONT -->
+    <section id="buyer-view" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <h2>IPS Shopping Mall — Direct From Pakistani Sellers!</h2>
+          <p>Order directly on Cash on Delivery (COD). Every order is automatically booked with IPS Courier for fast Islamabad &amp; Rawalpindi delivery with live tracking and photo proof.</p>
+        </div>
+        <div class="rate-pill">
+          Flat Delivery: Rs. 150<br />
+          <span style="font-size:11px;font-weight:600;">No Hidden Taxes • 24h Seller Payout</span>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <button class="cat-chip active" onclick="setCategory('All', this)">All Categories</button>
+        <button class="cat-chip" onclick="setCategory('Electronics & Accessories', this)">Electronics</button>
+        <button class="cat-chip" onclick="setCategory('Fashion & Clothing', this)">Fashion</button>
+        <button class="cat-chip" onclick="setCategory('Beauty & Cosmetics', this)">Beauty</button>
+        <button class="cat-chip" onclick="setCategory('Home & Kitchen', this)">Home &amp; Kitchen</button>
+        <button class="cat-chip" onclick="setCategory('Watches & Jewelry', this)">Watches</button>
+
+        <select id="sortSelect" class="sort-select" onchange="renderProducts()">
+          <option value="newest">Sort: Newest First</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+    <!-- VIEW 2: WISHLIST & CART -->
+    <section id="wishlist-view" class="view-section">
+      <div class="panel-box">
+        <h3>❤️ My Saved Wishlist</h3>
+        <div id="wishlistContainer" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="cart-view" class="view-section">
+      <div class="panel-box">
+        <h3>🛒 My Shopping Cart &amp; Direct COD Checkout</h3>
+        <div id="cartItemsContainer"></div>
+
+        <div id="checkoutBox" style="margin-top:20px; border-top:2px solid var(--border); padding-top:16px; display:none;">
+          <h4 style="color:var(--navy); margin-bottom:10px;">Delivery &amp; Customer Details (Auto-Books IPS Parcel)</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Customer Full Name *</label>
+              <input type="text" id="custName" placeholder="e.g. Muhammad Ali" />
+            </div>
+            <div class="form-group">
+              <label>Customer Mobile Number (For SMS Alert) *</label>
+              <input type="tel" id="custPhone" placeholder="03XXXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Delivery City *</label>
+              <select id="custCity">
+                <option value="Islamabad">Islamabad</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <input type="text" value="Cash on Delivery (COD) — Flat Rs. 150/Parcel" readonly style="background:#f8fafc;font-weight:700;" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Complete Street / House / Sector Address *</label>
+            <textarea id="custAddress" rows="2" placeholder="House #, Street #, Sector / Muhalla, Landmark..."></textarea>
+          </div>
+          <div id="billSummary" style="background:var(--cream); padding:14px; border-radius:10px; border:1px solid var(--gold); margin-bottom:14px;"></div>
+          <button class="btn btn-gold" style="width:100%; padding:12px; font-size:16px;" onclick="placeShopOrder()">
+            ✅ Place COD Order &amp; Auto-Book IPS Parcel (Instant SMS)
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- VIEW 3: CUSTOMER ORDER TRACKING & LIVE CHAT -->
+    <section id="orders-view" class="view-section">
+      <div class="panel-box">
+        <h3>📦 Track My Orders &amp; IPS Courier Status</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Every shopping order automatically receives an IPS Tracking ID and SMS confirmation.
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>IPS Tracking ID</th>
+                <th>Product &amp; Variation</th>
+                <th>Customer &amp; City</th>
+                <th>Total COD Bill</th>
+                <th>Courier Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customerOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- VIEW 4: DARAZ-STYLE SELLER CENTER (PRODUCT UPLOAD + ORDERS + BARCODE LABEL) -->
+    <section id="seller-view" class="view-section">
+      <div class="panel-box">
+        <h3>🏪 IPS Seller Center — Upload Product (All Daraz Features, 0% Commission)</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Shop / Store Name *</label>
+            <input type="text" id="pShopName" placeholder="e.g. Royal Gadgets Store" />
+          </div>
+          <div class="form-group">
+            <label>Seller Mobile (For Instant Order SMS) *</label>
+            <input type="tel" id="pSellerPhone" placeholder="03XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Product Title (English / Urdu) *</label>
+            <input type="text" id="pTitle" placeholder="e.g. Wireless Earbuds Pro Max" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="pCategory">
+              <option value="Electronics & Accessories">Electronics &amp; Accessories</option>
+              <option value="Fashion & Clothing">Fashion &amp; Clothing</option>
+              <option value="Beauty & Cosmetics">Beauty &amp; Cosmetics</option>
+              <option value="Home & Kitchen">Home &amp; Kitchen</option>
+              <option value="Watches & Jewelry">Watches &amp; Jewelry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Brand Name (or No Brand)</label>
+            <input type="text" id="pBrand" value="No Brand" />
+          </div>
+          <div class="form-group">
+            <label>Seller SKU Code</label>
+            <input type="text" id="pSku" placeholder="e.g. IPS-SKU-101" />
+          </div>
+          <div class="form-group">
+            <label>Original Price (Rs.) *</label>
+            <input type="number" id="pOrigPrice" placeholder="2500" />
+          </div>
+          <div class="form-group">
+            <label>Sale Price (Rs.) *</label>
+            <input type="number" id="pSalePrice" placeholder="1850" />
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity *</label>
+            <input type="number" id="pStock" value="20" />
+          </div>
+          <div class="form-group">
+            <label>Parcel Weight (Under 1KG) *</label>
+            <select id="pWeight">
+              <option value="0.25 KG">0.25 KG (Flat Rs. 150)</option>
+              <option value="0.50 KG">0.50 KG (Flat Rs. 150)</option>
+              <option value="0.75 KG">0.75 KG (Flat Rs. 150)</option>
+              <option value="1.00 KG">1.00 KG (Flat Rs. 150)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Color Variations (Comma Separated)</label>
+            <input type="text" id="pColors" placeholder="Black, White, Navy Blue" />
+          </div>
+          <div class="form-group">
+            <label>Size Variations (Comma Separated)</label>
+            <input type="text" id="pSizes" placeholder="Standard, S, M, L, XL" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Upload Product Photos (Up to 8 Images) *</label>
+            <input type="file" id="pImages" accept="image/*" multiple />
+          </div>
+          <div class="form-group">
+            <label>Short Demo Video / YouTube Link (Optional)</label>
+            <input type="url" id="pVideoUrl" placeholder="https://youtube.com/..." />
+          </div>
+          <div class="form-group">
+            <label>Warranty / Guarantee Info</label>
+            <input type="text" id="pWarranty" placeholder="e.g. 7 Days Checking Warranty" />
+          </div>
+          <div class="form-group">
+            <label>What's in the Box (Package Contents) *</label>
+            <input type="text" id="pBoxItems" placeholder="e.g. 1x Product, 1x Manual, 1x Box" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Key Highlights (5 Bullet Points — One per line) *</label>
+          <textarea id="pHighlights" rows="3" placeholder="High quality material&#10;Fast charging support&#10;100% original product"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Full Product Description *</label>
+          <textarea id="pDescription" rows="3" placeholder="Complete product specifications, usage details, and seller notes..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%; padding:12px; font-size:15px;" onclick="publishProduct()">
+          🚀 Publish Product Live on IPS Shopping Mall (0% Commission)
+        </button>
+      </div>
+      <div class="panel-box">
+        <h3>📋 Seller Incoming Orders, 4x6 / A4 Label Print &amp; 24h COD Ledger</h3>
+        <div id="sellerLedgerSummary" style="background:var(--cream); padding:12px; border-radius:8px; border:1px solid var(--gold); margin-bottom:12px; font-weight:700;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>IPS Tracking ID</th>
+                <th>Product &amp; Qty</th>
+                <th>Buyer Details</th>
+                <th>Seller Net Payout</th>
+                <th>Status</th>
+                <th>Courier &amp; Label Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sellerOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3>📦 My Listed Products (Manage Stock)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product Title</th>
+                <th>Category</th>
+                <th>Sale Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sellerProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- MODAL 1: DARAZ-STYLE FULL PRODUCT DETAIL PAGE (GALLERY, VARIATIONS, Q&A, REVIEWS, LIVE CHAT) -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="mTitle" style="color:var(--navy);">Product Details</h3>
+        <button class="btn btn-outline" onclick="closeModal('productModal')">✖ Close</button>
+      </div>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: IN-APP BUYER-SELLER LIVE CHAT -->
+  <div id="chatModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h4 id="chatHeader" style="color:var(--navy);">💬 Live Chat with Seller</h4>
+        <button class="btn btn-outline" onclick="closeModal('chatModal')">✖</button>
+      </div>
+      <div id="chatMessages" style="height:240px; overflow-y:auto; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:10px;"></div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="chatInput" placeholder="Write message to seller/buyer..." style="flex:1; padding:8px; border:1px solid var(--border); border-radius:8px;" />
+        <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PRINTABLE 4x6 THERMAL / A4 IPS BARCODE SHIPPING LABEL -->
+  <div id="labelModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h4 style="color:var(--navy);">🖨️ IPS 4x6 Shipping Label</h4>
+        <button class="btn btn-outline" onclick="closeModal('labelModal')">✖</button>
+      </div>
+      <div id="printableLabelArea" style="border:2px solid #000; padding:14px; background:#fff; color:#000;"></div>
+      <button class="btn btn-gold" style="width:100%; margin-top:12px;" onclick="printShippingLabel()">🖨️ Print Label Now</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>IPS Shopping Mall &amp; Courier Network</strong> — Pirwadhai Hub, Rawalpindi / Islamabad | Helpline: 0319-9799676 | Flat Rs. 150 Delivery (Under 1KG)
+  </footer>
+  <script>
+    // Safe Standalone Storage Keys (Zero Conflict with Existing index.html Courier System)
+    const SHOP_KEYS = {
+      PRODUCTS: 'ips_mall_products_v1',
+      CART: 'ips_mall_cart_v1',
+      WISHLIST: 'ips_mall_wishlist_v1',
+      ORDERS: 'ips_mall_orders_v1',
+      CHATS: 'ips_mall_chats_v1'
+    };
+
+    let activeCategory = 'All';
+    let currentModalProductId = null;
+    let activeChatChannel = null;
+
+    function getStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function setStore(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    // Seed Initial Demo Products if Empty
+    function initDemoData() {
+      const existing = getStore(SHOP_KEYS.PRODUCTS, []);
+      if (existing.length === 0) {
+        const sample = [
+          {
+            id: 'PROD-1001',
+            shopName: 'Islamabad Tech Hub',
+            sellerPhone: '03199799676',
+            title: 'Pro Wireless ANC Earbuds (Under 1KG)',
+            category: 'Electronics & Accessories',
+            brand: 'SoundPro',
+            sku: 'IPS-EB-01',
+            origPrice: 3200,
+            salePrice: 2150,
+            stock: 35,
+            weight: '0.25 KG',
+            colors: ['Black', 'White'],
+            sizes: ['Standard'],
+            images: ['https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80'],
+            videoUrl: '',
+            warranty: '7 Days Replacement Warranty',
+            boxItems: '1x Earbuds Case, 1x Charging Cable, 1x Manual',
+            highlights: ['Active Noise Cancellation', '24 Hours Battery Backup', 'Fast Type-C Charging', 'Crystal Clear Mic', 'IPS Rs. 150 Flat Delivery'],
+            description: 'Original wireless earbuds with deep bass and fast delivery across Islamabad and Rawalpindi.',
+            rating: 4.9,
+            reviews: [{ user: 'Usman K.', stars: 5, comment: 'Received in 24 hours via IPS rider! Best quality.' }],
+            qna: [{ q: 'Is Cash on Delivery available in Rawalpindi?', a: 'Yes! Flat Rs. 150 COD delivery across Islamabad & Rawalpindi.' }]
+          },
+          {
+            id: 'PROD-1002',
+            shopName: 'Pindi Classic Watches',
+            sellerPhone: '03199799676',
+            title: 'Luxury Stainless Steel Men Wrist Watch',
+            category: 'Watches & Jewelry',
+            brand: 'ChronoX',
+            sku: 'IPS-WT-02',
+            origPrice: 4500,
+            salePrice: 2890,
+            stock: 18,
+            weight: '0.50 KG',
+            colors: ['Navy Gold', 'Silver Black'],
+            sizes: ['Adjustable Strap'],
+            images: ['https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80'],
+            videoUrl: '',
+            warranty: '6 Months Machine Warranty',
+            boxItems: '1x Watch, 1x Gift Box, 1x Warranty Card',
+            highlights: ['Water Resistant Design', 'Scratch Resistant Glass', 'Premium Gift Box Included', 'Lightweight Under 1KG', 'Verified IPS Seller'],
+            description: 'Elegant chronograph style wrist watch delivered safely with IPS photo proof.',
+            rating: 4.8,
+            reviews: [],
+            qna: []
+          }
+        ];
+        setStore(SHOP_KEYS.PRODUCTS, sample);
+      }
+    }
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      if (viewId === 'buyer-view') renderProducts();
+      if (viewId === 'wishlist-view') renderWishlist();
+      if (viewId === 'cart-view') renderCart();
+      if (viewId === 'orders-view') renderCustomerOrders();
+      if (viewId === 'seller-view') renderSellerDashboard();
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const query = (document.getElementById('searchInput').value || '').toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+      let list = getStore(SHOP_KEYS.PRODUCTS, []);
+
+      if (activeCategory !== 'All') {
+        list = list.filter(p => p.category === activeCategory);
+      }
+      if (query) {
+        list = list.filter(p =>
+          p.title.toLowerCase().includes(query) ||
+          p.shopName.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query)
+        );
+      }
+
+      if (sortBy === 'low-high') list.sort((a, b) => a.salePrice - b.salePrice);
+      if (sortBy === 'high-low') list.sort((a, b) => b.salePrice - a.salePrice);
+      if (sortBy === 'rating') list.sort((a, b) => (b.rating || 5) - (a.rating || 5));
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="panel-box" style="grid-column:1/-1;text-align:center;">No products found matching your search.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <div class="product-card">
+          <img class="product-img" src="${p.images[0] || ''}" alt="${p.title}" onclick="openProductDetail('${p.id}')" />
+          <div class="product-body">
+            <div class="product-cat">${p.category} • ${p.shopName}</div>
+            <div class="product-title" onclick="openProductDetail('${p.id}')">${p.title}</div>
+            <div class="price-row">
+              <span class="sale-price">Rs. ${p.salePrice.toLocaleString()}</span>
+              <span class="orig-price">Rs. ${p.origPrice.toLocaleString()}</span>
+            </div>
+            <div class="rating-row">⭐ ${p.rating || '5.0'} (${(p.reviews || []).length} Reviews) • Stock: ${p.stock}</div>
+            <div class="delivery-tag">🚚 IPS Delivery: Flat Rs. 150 (${p.weight})</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="openProductDetail('${p.id}')">View &amp; Buy</button>
+              <button class="btn btn-outline" onclick="toggleWishlist('${p.id}')">❤️</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      updateBadges();
+    }
+    function openProductDetail(prodId) {
+      const products = getStore(SHOP_KEYS.PRODUCTS, []);
+      const p = products.find(x => x.id === prodId);
+      if (!p) return;
+      currentModalProductId = prodId;
+      document.getElementById('mTitle').textContent = p.title;
+
+      const colorOpts = (p.colors || ['Standard']).map(c => `<option value="${c}">${c}</option>`).join('');
+      const sizeOpts = (p.sizes || ['Standard']).map(s => `<option value="${s}">${s}</option>`).join('');
+      const highlightsHtml = (p.highlights || []).map(h => `<li>${h}</li>`).join('');
+      const reviewsHtml = (p.reviews || []).length
+        ? p.reviews.map(r => `<div style="border-bottom:1px solid #e2e8f0;padding:6px 0;"><strong>${r.user}</strong> (${'⭐'.repeat(r.stars)})<br/><span style="font-size:13px;">${r.comment}</span></div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">No reviews yet. Be the first buyer to review!</p>';
+      const qnaHtml = (p.qna || []).length
+        ? p.qna.map(item => `<div style="border-bottom:1px solid #e2e8f0;padding:6px 0;"><strong>Q:</strong> ${item.q}<br/><strong>A:</strong> <span style="color:var(--success);">${item.a || 'Seller will reply soon'}</span></div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">No questions asked yet.</p>';
+
+      document.getElementById('mBody').innerHTML = `
+        <div class="form-grid">
+          <div>
+            <img src="${p.images[0] || ''}" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />
+            <div style="display:flex;gap:6px;margin-top:8px;overflow-x:auto;">
+              ${(p.images || []).map(img => `<img src="${img}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />`).join('')}
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">Store: ${p.shopName} • Brand: ${p.brand} • SKU: ${p.sku}</div>
+            <div class="price-row">
+              <span class="sale-price" style="font-size:24px;">Rs. ${p.salePrice.toLocaleString()}</span>
+              <span class="orig-price">Rs. ${p.origPrice.toLocaleString()}</span>
+            </div>
+            <div class="delivery-tag">🚚 IPS Courier Delivery: Flat Rs. 150 (Islamabad &amp; Rawalpindi) • Weight: ${p.weight}</div>
+            <div class="form-grid" style="margin-top:8px;">
+              <div class="form-group"><label>Select Color</label><select id="selColor">${colorOpts}</select></div>
+              <div class="form-group"><label>Select Size</label><select id="selSize">${sizeOpts}</select></div>
+            </div>
+            <div class="form-group"><label>Quantity</label><input type="number" id="selQty" value="1" min="1" max="${p.stock}" /></div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-gold" onclick="addToCartFromModal()">🛒 Add to Cart</button>
+              <button class="btn btn-primary" onclick="openChat('${p.id}', '${p.shopName}')">💬 Chat with Seller</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px;">
+          <h4 style="color:var(--navy);">Key Highlights &amp; Box Contents</h4>
+          <ul style="margin:6px 0 10px 20px;font-size:13px;">${highlightsHtml}</ul>
+          <p style="font-size:13px;"><strong>What's in the Box:</strong> ${p.boxItems} | <strong>Warranty:</strong> ${p.warranty}</p>
+          <p style="font-size:13px;margin-top:6px;">${p.description}</p>
+        </div>
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+          <h4 style="color:var(--navy);">⭐ Customer Reviews</h4>
+          ${reviewsHtml}
+        </div>
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+          <h4 style="color:var(--navy);">❓ Questions &amp; Answers (Q&amp;A)</h4>
+          ${qnaHtml}
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input type="text" id="newQuestionInput" placeholder="Ask a question about this product..." style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;" />
+            <button class="btn btn-outline" onclick="submitProductQuestion('${p.id}')">Ask</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function updateBadges() {
+      const cart = getStore(SHOP_KEYS.CART, []);
+      const wish = getStore(SHOP_KEYS.WISHLIST, []);
+      document.getElementById('cartCount').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('wishCount').textContent = wish.length;
+    }
+
+    function toggleWishlist(prodId) {
+      let wish = getStore(SHOP_KEYS.WISHLIST, []);
+      if (wish.includes(prodId)) {
+        wish = wish.filter(id => id !== prodId);
+        alert('Removed from Wishlist.');
+      } else {
+        wish.push(prodId);
+        alert('Added to Wishlist!');
+      }
+      setStore(SHOP_KEYS.WISHLIST, wish);
+      updateBadges();
+    }
+
+    function renderWishlist() {
+      const wish = getStore(SHOP_KEYS.WISHLIST, []);
+      const products = getStore(SHOP_KEYS.PRODUCTS, []).filter(p => wish.includes(p.id));
+      const box = document.getElementById('wishlistContainer');
+      if (products.length === 0) {
+        box.innerHTML = '<p style="color:var(--muted);">Your wishlist is empty.</p>';
+        return;
+      }
+      box.innerHTML = products.map(p => `
+        <div class="product-card">
+          <img class="product-img" src="${p.images[0] || ''}" onclick="openProductDetail('${p.id}')" />
+          <div class="product-body">
+            <div class="product-title">${p.title}</div>
+            <div class="sale-price">Rs. ${p.salePrice.toLocaleString()}</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="openProductDetail('${p.id}')">Order Now</button>
+              <button class="btn btn-outline" onclick="toggleWishlist('${p.id}');renderWishlist();">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCartFromModal() {
+      const products = getStore(SHOP_KEYS.PRODUCTS, []);
+      const p = products.find(x => x.id === currentModalProductId);
+      if (!p) return;
+      const color = document.getElementById('selColor').value;
+      const size = document.getElementById('selSize').value;
+      const qty = Math.max(1, parseInt(document.getElementById('selQty').value || '1', 10));
+
+      const cart = getStore(SHOP_KEYS.CART, []);
+      cart.push({
+        cartItemId: 'CI-' + Date.now(),
+        productId: p.id,
+        title: p.title,
+        shopName: p.shopName,
+        sellerPhone: p.sellerPhone,
+        sku: p.sku,
+        weight: p.weight,
+        color,
+        size,
+        qty,
+        unitPrice: p.salePrice
+      });
+      setStore(SHOP_KEYS.CART, cart);
+      updateBadges();
+      closeModal('productModal');
+      switchView('cart-view');
+    }
+
+    function renderCart() {
+      const cart = getStore(SHOP_KEYS.CART, []);
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutBox = document.getElementById('checkoutBox');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted);">Your shopping cart is empty. Browse products to place a Cash on Delivery order.</p>';
+        checkoutBox.style.display = 'none';
+        return;
+      }
+
+      let subtotal = 0;
+      const deliveryFee = 150; // Flat Rs. 150 IPS Delivery (No coupons / No free delivery)
+      container.innerHTML = `
+        <table>
+          <thead><tr><th>Product</th><th>Variation</th><th>Qty</th><th>Price</th><th>Action</th></tr></thead>
+          <tbody>
+            ${cart.map((item, idx) => {
+              const lineTotal = item.unitPrice * item.qty;
+              subtotal += lineTotal;
+              return `<tr>
+                <td><strong>${item.title}</strong><br/><span style="font-size:11px;color:var(--muted);">Shop: ${item.shopName}</span></td>
+                <td>${item.color} / ${item.size}</td>
+                <td>${item.qty}</td>
+                <td>Rs. ${lineTotal.toLocaleString()}</td>
+                <td><button class="btn btn-outline" onclick="removeCartItem(${idx})">Remove</button></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+      const grandTotal = subtotal + deliveryFee;
+      document.getElementById('billSummary').innerHTML = `
+        <div>Product Subtotal: <strong>Rs. ${subtotal.toLocaleString()}</strong></div>
+        <div>IPS Courier Delivery (Flat Rate — Under 1KG): <strong>Rs. ${deliveryFee}</strong></div>
+        <div style="font-size:17px;color:var(--navy);margin-top:6px;">Total Cash on Delivery (COD) Payable: <strong>Rs. ${grandTotal.toLocaleString()}</strong></div>
+      `;
+      checkoutBox.style.display = 'block';
+    }
+
+    function removeCartItem(index) {
+      const cart = getStore(SHOP_KEYS.CART, []);
+      cart.splice(index, 1);
+      setStore(SHOP_KEYS.CART, cart);
+      renderCart();
+      updateBadges();
+    }
+    // Auto-Book IPS Parcel & Trigger Seller + Buyer SMS Alert
+    function triggerOrderSMS(order) {
+      const sellerMsg = `IPS NEW ORDER: Tracking ${order.trackingId} | Item: ${order.summary} | COD: Rs.${order.grandTotal} | City: ${order.custCity}. Pack & print label now!`;
+      const buyerMsg = `IPS ORDER CONFIRMED: Tracking ${order.trackingId} | Total COD: Rs.${order.grandTotal} (incl. Rs.150 delivery). Track at ips-rwp.netlify.app`;
+
+      // Hook into existing IPS SMS Gateway if present on window, otherwise queue cleanly
+      if (typeof window.sendIPSSMS === 'function') {
+        window.sendIPSSMS(order.sellerPhone, sellerMsg);
+        window.sendIPSSMS(order.custPhone, buyerMsg);
+      } else {
+        const smsQueue = getStore('ips_pending_sms_queue', []);
+        smsQueue.push({ to: order.sellerPhone, text: sellerMsg, time: new Date().toISOString() });
+        smsQueue.push({ to: order.custPhone, text: buyerMsg, time: new Date().toISOString() });
+        setStore('ips_pending_sms_queue', smsQueue);
+      }
+    }
+
+    function placeShopOrder() {
+      const custName = document.getElementById('custName').value.trim();
+      const custPhone = document.getElementById('custPhone').value.trim();
+      const custCity = document.getElementById('custCity').value;
+      const custAddress = document.getElementById('custAddress').value.trim();
+      const cart = getStore(SHOP_KEYS.CART, []);
+
+      if (!custName || !custPhone || !custAddress || cart.length === 0) {
+        alert('Please fill in Customer Name, Mobile Number, and Complete Address.');
+        return;
+      }
+
+      const subtotal = cart.reduce((s, i) => s + (i.unitPrice * i.qty), 0);
+      const deliveryFee = 150;
+      const grandTotal = subtotal + deliveryFee;
+      const trackingId = 'IPS-' + Math.floor(100000 + Math.random() * 900000);
+      const summary = cart.map(i => `${i.title} (${i.color}/${i.size}) x${i.qty}`).join(', ');
+      const sellerPhone = cart[0].sellerPhone || '03199799676';
+      const shopName = cart[0].shopName || 'IPS Seller';
+
+      const newOrder = {
+        trackingId,
+        createdAt: new Date().toLocaleString(),
+        custName,
+        custPhone,
+        custCity,
+        custAddress,
+        shopName,
+        sellerPhone,
+        items: cart,
+        summary,
+        subtotal,
+        deliveryFee,
+        grandTotal,
+        sellerNetPayout: subtotal, // 0% Commission — Full Product Amount to Seller within 24h
+        status: 'Booked — Pending Seller Packing'
+      };
+
+      const orders = getStore(SHOP_KEYS.ORDERS, []);
+      orders.unshift(newOrder);
+      setStore(SHOP_KEYS.ORDERS, orders);
+
+      // Also push a clean bridge record for existing IPS Courier Portal pickup queue
+      const courierBridge = getStore('ips_shop_courier_bookings', []);
+      courierBridge.unshift({
+        trackingId,
+        senderShop: shopName,
+        senderPhone: sellerPhone,
+        receiverName: custName,
+        receiverPhone: custPhone,
+        city: custCity,
+        address: custAddress,
+        codAmount: grandTotal,
+        deliveryCharges: deliveryFee,
+        weight: 'Under 1KG',
+        status: 'Pending Pickup',
+        source: 'IPS Shopping Mall'
+      });
+      setStore('ips_shop_courier_bookings', courierBridge);
+
+      triggerOrderSMS(newOrder);
+      setStore(SHOP_KEYS.CART, []);
+      updateBadges();
+      alert(`Order Placed & Auto-Booked!\nIPS Tracking ID: ${trackingId}\nInstant SMS sent to Seller & Customer.`);
+      switchView('orders-view');
+    }
+    function renderCustomerOrders() {
+      const orders = getStore(SHOP_KEYS.ORDERS, []);
+      const tbody = document.getElementById('customerOrdersTable');
+      if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No orders placed yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${o.trackingId}</strong><br/><span style="font-size:11px;color:var(--muted);">${o.createdAt}</span></td>
+          <td>${o.summary}</td>
+          <td>${o.custName} (${o.custCity})<br/><span style="font-size:11px;">${o.custPhone}</span></td>
+          <td><strong>Rs. ${o.grandTotal.toLocaleString()}</strong><br/><span style="font-size:11px;">(Incl. Rs. 150 Delivery)</span></td>
+          <td><span class="badge badge-booked">${o.status}</span></td>
+          <td><button class="btn btn-outline" onclick="openChat('${o.trackingId}', '${o.shopName}')">💬 Chat</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function publishProduct() {
+      const shopName = document.getElementById('pShopName').value.trim();
+      const sellerPhone = document.getElementById('pSellerPhone').value.trim();
+      const title = document.getElementById('pTitle').value.trim();
+      const category = document.getElementById('pCategory').value;
+      const brand = document.getElementById('pBrand').value.trim() || 'No Brand';
+      const sku = document.getElementById('pSku').value.trim() || ('IPS-' + Math.floor(1000 + Math.random() * 9000));
+      const origPrice = parseFloat(document.getElementById('pOrigPrice').value || '0');
+      const salePrice = parseFloat(document.getElementById('pSalePrice').value || '0');
+      const stock = parseInt(document.getElementById('pStock').value || '1', 10);
+      const weight = document.getElementById('pWeight').value;
+      const colors = document.getElementById('pColors').value.split(',').map(s => s.trim()).filter(Boolean);
+      const sizes = document.getElementById('pSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const videoUrl = document.getElementById('pVideoUrl').value.trim();
+      const warranty = document.getElementById('pWarranty').value.trim() || 'Standard Checking Warranty';
+      const boxItems = document.getElementById('pBoxItems').value.trim() || '1x Main Product';
+      const highlights = document.getElementById('pHighlights').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const description = document.getElementById('pDescription').value.trim();
+
+      if (!shopName || !sellerPhone || !title || !salePrice) {
+        alert('Please fill in Shop Name, Seller Mobile, Product Title, and Sale Price.');
+        return;
+      }
+
+      const fileInput = document.getElementById('pImages');
+      const files = Array.from(fileInput.files || []).slice(0, 8);
+
+      const saveProductWithImages = (imgArray) => {
+        const products = getStore(SHOP_KEYS.PRODUCTS, []);
+        products.unshift({
+          id: 'PROD-' + Date.now(),
+          shopName,
+          sellerPhone,
+          title,
+          category,
+          brand,
+          sku,
+          origPrice: origPrice || salePrice,
+          salePrice,
+          stock,
+          weight,
+          colors: colors.length ? colors : ['Standard'],
+          sizes: sizes.length ? sizes : ['Standard'],
+          images: imgArray.length ? imgArray : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80'],
+          videoUrl,
+          warranty,
+          boxItems,
+          highlights: highlights.length ? highlights : ['Verified IPS Seller Product', 'Flat Rs. 150 Delivery'],
+          description: description || title,
+          rating: 5.0,
+          reviews: [],
+          qna: []
+        });
+        setStore(SHOP_KEYS.PRODUCTS, products);
+        alert('Product Published Live on IPS Shopping Mall!');
+        renderSellerDashboard();
+      };
+
+      if (files.length === 0) {
+        saveProductWithImages([]);
+        return;
+      }
+
+      const readers = files.map(file => new Promise(resolve => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => resolve('');
+        r.readAsDataURL(file);
+      }));
+      Promise.all(readers).then(imgs => saveProductWithImages(imgs.filter(Boolean)));
+    }
+    function renderSellerDashboard() {
+      const orders = getStore(SHOP_KEYS.ORDERS, []);
+      const products = getStore(SHOP_KEYS.PRODUCTS, []);
+      const totalPayout = orders.reduce((sum, o) => sum + (o.sellerNetPayout || 0), 0);
+
+      document.getElementById('sellerLedgerSummary').innerHTML = `
+        Total Orders: ${orders.length} &nbsp;|&nbsp; Sales Commission: 0% &nbsp;|&nbsp; Net 24h Seller COD Payout: <span style="color:var(--success);">Rs. ${totalPayout.toLocaleString()}</span>
+      `;
+
+      const oBody = document.getElementById('sellerOrdersTable');
+      oBody.innerHTML = orders.length ? orders.map((o, idx) => `
+        <tr>
+          <td><strong>${o.trackingId}</strong></td>
+          <td>${o.summary}</td>
+          <td>${o.custName} (${o.custCity})<br/>${o.custPhone}<br/><span style="font-size:11px;">${o.custAddress}</span></td>
+          <td><strong>Rs. ${(o.sellerNetPayout || 0).toLocaleString()}</strong></td>
+          <td><span class="badge badge-pending">${o.status}</span></td>
+          <td>
+            <button class="btn btn-gold" onclick="openLabelModal(${idx})">🖨️ 4x6 Label</button>
+            <button class="btn btn-primary" onclick="markReadyForPickup(${idx})">🚚 Ready for Rider</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No incoming orders yet.</td></tr>';
+
+      const pBody = document.getElementById('sellerProductsTable');
+      pBody.innerHTML = products.map((p, idx) => `
+        <tr>
+          <td>${p.sku}</td>
+          <td>${p.title}</td>
+          <td>${p.category}</td>
+          <td>Rs. ${p.salePrice.toLocaleString()}</td>
+          <td>${p.stock}</td>
+          <td><button class="btn btn-outline" onclick="deleteSellerProduct(${idx})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function markReadyForPickup(idx) {
+      const orders = getStore(SHOP_KEYS.ORDERS, []);
+      if (!orders[idx]) return;
+      orders[idx].status = 'Ready for IPS Rider Pickup';
+      setStore(SHOP_KEYS.ORDERS, orders);
+      alert('Marked Ready! IPS Rider pickup alert activated.');
+      renderSellerDashboard();
+    }
+
+    function deleteSellerProduct(idx) {
+      const products = getStore(SHOP_KEYS.PRODUCTS, []);
+      products.splice(idx, 1);
+      setStore(SHOP_KEYS.PRODUCTS, products);
+      renderSellerDashboard();
+    }
+
+    function openLabelModal(idx) {
+      const o = getStore(SHOP_KEYS.ORDERS, [])[idx];
+      if (!o) return;
+      document.getElementById('printableLabelArea').innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;">
+          <strong style="font-size:18px;">IPS — ISLAMABAD PARCEL SERVICE</strong><br/>
+          <span style="font-size:11px;">Pirwadhai Hub Rawalpindi / Islamabad | Helpline: 0319-9799676</span>
+        </div>
+        <div style="font-size:16px;font-weight:900;text-align:center;padding:6px;border:1px dashed #000;margin-bottom:8px;">
+          TRACKING ID: ${o.trackingId}
+        </div>
+        <div style="font-size:13px;line-height:1.5;">
+          <strong>TO (CONSIGNEE):</strong> ${o.custName}<br/>
+          <strong>PHONE:</strong> ${o.custPhone}<br/>
+          <strong>CITY:</strong> ${o.custCity.toUpperCase()}<br/>
+          <strong>ADDRESS:</strong> ${o.custAddress}<br/>
+          <hr style="margin:6px 0;"/>
+          <strong>FROM (SELLER):</strong> ${o.shopName} (${o.sellerPhone})<br/>
+          <strong>ITEMS:</strong> ${o.summary}<br/>
+          <strong>WEIGHT:</strong> Under 1KG (Flat Rs. 150 Delivery)
+        </div>
+        <div style="margin-top:8px;padding:8px;background:#000;color:#fff;text-align:center;font-size:16px;font-weight:800;">
+          COD AMOUNT TO COLLECT: Rs. ${o.grandTotal.toLocaleString()}
+        </div>
+      `;
+      document.getElementById('labelModal').classList.add('open');
+    }
+
+    function printShippingLabel() {
+      const content = document.getElementById('printableLabelArea').innerHTML;
+      const win = window.open('', '', 'width=450,height=600');
+      win.document.write(`<html><head><title>IPS Label</title></head><body onload="window.print();window.close();">${content}</body></html>`);
+      win.document.close();
+    }
+
+    function submitProductQuestion(prodId) {
+      const input = document.getElementById('newQuestionInput');
+      const q = (input.value || '').trim();
+      if (!q) return;
+      const products = getStore(SHOP_KEYS.PRODUCTS, []);
+      const p = products.find(x => x.id === prodId);
+      if (p) {
+        p.qna = p.qna || [];
+        p.qna.push({ q, a: 'Thank you! Available in stock with flat Rs. 150 IPS delivery.' });
+        setStore(SHOP_KEYS.PRODUCTS, products);
+        openProductDetail(prodId);
+      }
+    }
+
+    function openChat(channelId, title) {
+      activeChatChannel = channelId;
+      document.getElementById('chatHeader').textContent = '💬 Chat: ' + title;
+      renderChatMessages();
+      document.getElementById('chatModal').classList.add('open');
+    }
+
+    function renderChatMessages() {
+      const all = getStore(SHOP_KEYS.CHATS, {});
+      const msgs = all[activeChatChannel] || [{ sender: 'IPS Support', text: 'Assalam-o-Alaikum! How can we help you with this order?' }];
+      document.getElementById('chatMessages').innerHTML = msgs.map(m =>
+        `<div style="margin-bottom:6px;"><strong>${m.sender}:</strong> ${m.text}</div>`
+      ).join('');
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = (input.value || '').trim();
+      if (!text || !activeChatChannel) return;
+      const all = getStore(SHOP_KEYS.CHATS, {});
+      all[activeChatChannel] = all[activeChatChannel] || [];
+      all[activeChatChannel].push({ sender: 'You', text });
+      setStore(SHOP_KEYS.CHATS, all);
+      input.value = '';
+      renderChatMessages();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDemoData();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
+

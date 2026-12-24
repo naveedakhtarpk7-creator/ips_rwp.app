@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>IPS — Islamabad Parcel Service (Official Website &amp; Under 1KG Courier Portal)</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+:root{--navy:#0F2942;--navy2:#1E3A5F;--gold:#F59E0B;--gold2:#D97706;--bg:#F1F5F9;--card:#FFFFFF;--txt:#0F172A;--mut:#475569;--bdr:#CBD5E1;--ok:#16A34A;--err:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);padding-bottom:40px}
+.topbar{background:#091B2D;color:#E2E8F0;font-size:11.5px;padding:6px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.topbar a{color:#FDE68A;text-decoration:none;font-weight:700}
+.hdr{background:#fff;border-bottom:4px solid var(--gold);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;z-index:900;box-shadow:0 3px 12px rgba(15,41,66,.08)}
+.hdr-left{display:flex;align-items:center;gap:12px}
+.hdr-logo{height:50px;width:auto;max-width:210px;object-fit:contain;border-radius:6px}
+.hdr-meta{font-size:12px;color:var(--mut);line-height:1.4}
+.hdr-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pill{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.btn{border:none;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-gold{background:var(--gold);color:#091B2D}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-err{background:var(--err);color:#fff}
+.btn-warn{background:#D97706;color:#fff}
+.btn-out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-sm{padding:5px 9px;font-size:12px}
+.notif-wrap{position:relative;display:inline-block}
+.notif-badge{background:var(--err);color:#fff;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:99px;margin-left:3px}
+.notif-drop{position:fixed;left:50%;transform:translateX(-50%);top:145px;width:320px;max-width:92vw;background:#fff;border:2px solid var(--gold);border-radius:12px;box-shadow:0 10px 25px rgba(15,41,66,.22);z-index:995;padding:10px;max-height:360px;overflow-y:auto}
+.notif-item{padding:8px;border-bottom:1px solid var(--bdr);font-size:12px;cursor:pointer;border-radius:6px}
+.notif-item:hover{background:#FFFBEB}
+.notif-item:last-child{border-bottom:none}
+.wrap{max-width:1160px;margin:14px auto;padding:0 12px}
+.notice-bar{background:#FEF3C7;border:2px solid #F59E0B;color:#92400E;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-weight:700;font-size:13.5px;word-break:break-all}
+.ad-banner-wrap{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,41,66,.08)}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px}
+.ad-slot{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--bdr);background:#091B2D;display:block;text-decoration:none}
+.ad-slot img{width:100%;height:145px;object-fit:cover;display:block;transition:transform .25s}
+.ad-slot:hover img{transform:scale(1.03)}
+.ad-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(9,27,45,.92));color:#FDE68A;font-size:11.5px;font-weight:700;padding:14px 8px 6px}
+.hero{background:linear-gradient(135deg,#091B2D 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff;border-radius:16px;padding:24px 20px;margin-bottom:16px;border-bottom:5px solid var(--gold);box-shadow:0 8px 24px rgba(15,41,66,.15)}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:center}
+.hero h1{font-size:23px;font-weight:900;color:#FDE68A;margin-bottom:6px;line-height:1.25}
+.hero p{font-size:13.5px;line-height:1.55;color:#E2E8F0}
+.hero-track-box{background:rgba(255,255,255,.1);border:1.5px solid rgba(245,158,11,.6);border-radius:12px;padding:14px}
+.hero-track-box h3{font-size:14px;color:#FDE68A;margin-bottom:8px}
+.promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
+.promo-card{background:rgba(255,255,255,.08);border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:11px}
+.promo-card h3{font-size:13.5px;color:#FDE68A;margin-bottom:3px}
+.promo-card p{font-size:12px;color:#fff;line-height:1.4}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--bdr);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tab{background:#F8FAFC;color:var(--navy);border:1px solid var(--bdr);padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:#fff;border:1px solid var(--bdr);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.card-title{font-size:16px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:13.5px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.urdu{direction:rtl;unicode-bidi:plaintext;text-align:right;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.hidden{display:none!important}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--bdr);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#F8FAFC;color:var(--navy);font-weight:800}
+.badge{padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;display:inline-block}
+.b-ok{background:#DCFCE7;color:#166534}
+.b-warn{background:#FEF3C7;color:#92400E}
+.b-err{background:#FEE2E2;color:#991B1B}
+.b-info{background:#DBEAFE;color:#1E40AF}
+.stat-box{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px;border-radius:10px;border-bottom:3px solid var(--gold)}
+.stat-box h4{font-size:11.5px;color:#FDE68A;margin-bottom:4px}
+.stat-box p{font-size:18px;font-weight:900}
+.att-bar{background:#0F2942;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-left:5px solid var(--gold)}
+.guide-box{background:#FFFBEB;border:1.5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.calc-res{background:#0F2942;color:#fff;border-radius:10px;padding:14px;border-left:5px solid var(--gold)}
+.faq-item{border:1px solid var(--bdr);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#F8FAFC}
+.faq-item summary{font-weight:800;color:var(--navy);cursor:pointer;font-size:13.5px}
+.faq-item p{margin-top:6px;font-size:13px;color:var(--mut);line-height:1.55}
+.site-footer{background:#091B2D;color:#CBD5E1;border-top:4px solid var(--gold);padding:22px 16px;margin-top:24px;border-radius:14px}
+.site-footer h4{color:#FDE68A;margin-bottom:8px;font-size:14px}
+.site-footer a{color:#E2E8F0;text-decoration:none;font-size:12.5px}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;padding:12px;z-index:999}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;padding:16px;border-top:5px solid var(--gold)}
+.dz-lbl{border:2px solid #000;background:#fff;color:#000;font-family:Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;page-break-inside:avoid}
+.dz-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.dz-tbl td{border:1px solid #000;padding:3px 5px;text-align:center;font-weight:700}
+.dz-box{border:1.5px solid #000;padding:5px 7px;margin-top:5px;font-size:11.5px;line-height:1.35}
+.rpt-sheet{background:#fff;color:#000;font-family:Arial,sans-serif;padding:12px}
+.rpt-sheet table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+.rpt-sheet th,.rpt-sheet td{border:1px solid #000;padding:5px 6px;text-align:left}
+@media print{
+  @page{size:A4 portrait;margin:6mm}
+  html,body{height:auto!important;margin:0!important;padding:0!important;background:#fff!important}
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:fixed;left:0;top:0;width:100%;background:#fff}
+  #printArea.grid-a4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  #printArea.grid-a4 .dz-lbl{height:136mm;padding:7px}
+  #printArea.single-lbl{width:4in}
+  #printArea.single-lbl .dz-lbl{height:5.8in;padding:8px}
+  #printArea.rpt-mode{position:static;width:100%}
+}
+</style>
+</head><body id="top">
+<div class="topbar">
+  <div>&#128205; <strong>Head Office:</strong> Pirwadhai, Rawalpindi / Islamabad | &#9200; Same-Day &amp; Next-Day Under 1KG Specialist</div>
+  <div>&#128222; Helpline: <a href="tel:03199799676">0319-9799676</a> | &#128172; WhatsApp: <a href="https://wa.me/923199799676" target="_blank">0319-9799676</a> | CEO: <a href="tel:03217755093">0321-7755093</a></div>
+</div>
+<div class="hdr">
+  <div class="hdr-left">
+      <img id="hdrLogoImg" src="data:image/jpeg;base64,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" alt="IPS Official Logo" class="hdr-logo">
+    <div class="hdr-meta"><div><strong>Islamabad Parcel Service (IPS)</strong></div><div>Under 1KG E-Commerce &amp; Express Courier</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="notif-wrap hidden" id="notifWrap">
+      <button class="btn btn-gold btn-sm" onclick="toggleNotifDrop()" title="Live Alerts">&#128276; Alerts <span class="notif-badge" id="notifBadge">0</span></button>
+      <div class="notif-drop hidden" id="notifDrop">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bdr);padding-bottom:5px;margin-bottom:6px">
+          <strong style="font-size:12.5px;color:var(--navy)">&#128276; Live Notifications</strong>
+          <button class="btn btn-sm btn-out" style="padding:2px 6px;font-size:11px" onclick="markAllNotifsRead()">Clear</button>
+        </div>
+        <div id="notifList"></div>
+      </div>
+    </div>
+    <button class="btn btn-out btn-sm" onclick="testAlertSound()" title="Test Alert Sound">&#128266; Sound</button>
+    <button class="btn btn-out btn-sm" onclick="installPWA()">&#128242; Install App</button>
+    <span class="pill" id="syncBadge">&#9729; Cloud Synced &#10003;</span>
+    <span id="userChip" class="badge b-info hidden"></span>
+    <button class="btn btn-gold btn-sm" id="btnOpenRegTop" onclick="openRegDirect()">&#127881; Open Free Seller / Partner Account</button>
+    <button class="btn btn-navy btn-sm" id="btnOpenAuth" onclick="openAuthModal()">&#128274; Staff / Seller Login</button>
+    <button class="btn btn-err btn-sm hidden" id="btnLogout" onclick="logoutUser()">Logout</button>
+  </div>
+</div><div class="wrap">
+  <div class="nav" id="mainNav">
+    <button class="tab pub-tab active" data-tab="tHome" onclick="showTab('tHome',this)">&#127968; Home &amp; Services</button>
+    <button class="tab pub-tab" data-tab="tPickup" onclick="showTab('tPickup',this)">&#128757; Instant Rider Pickup</button>
+    <button class="tab pub-tab" data-tab="tTrack" onclick="showTab('tTrack',this)">&#128269; Live Tracking</button>
+    <button class="tab pub-tab" data-tab="tCalc" onclick="showTab('tCalc',this)">&#129518; Rate &amp; COD Calculator</button>
+    <button class="tab pub-tab" data-tab="tAbout" onclick="showTab('tAbout',this)">&#8505;&#65039; Policy, Cities &amp; FAQs</button>
+    <button class="tab pub-tab" data-tab="tReviews" onclick="showTab('tReviews',this)">&#11088; Reviews &amp; Contact</button>
+    <button class="tab role-tab hidden" data-tab="tBook" onclick="showTab('tBook',this)">&#128230; Book Parcel</button>
+    <button class="tab role-tab staff-only hidden" data-tab="tRadar" onclick="showTab('tRadar',this)">&#128225; Rider Radar &amp; Delivery</button>
+    <button class="tab role-tab hidden" data-tab="tLedger" onclick="showTab('tLedger',this)">&#128203; Parcels, Account &amp; Labels</button>
+    <button class="tab role-tab staff-only hidden" data-tab="tScan" onclick="showTab('tScan',this)">&#128247; Scanner, Delay &amp; RTO</button>
+    <button class="tab role-tab staff-only hidden" data-tab="tSalary" onclick="showTab('tSalary',this)">&#128176; My Attendance &amp; Salary</button>
+    <button class="tab role-tab admin-only hidden" data-tab="tAdmin" onclick="showTab('tAdmin',this)">&#9881;&#65039; CEO Master Control</button>
+  </div>
+  <div id="urgentNoticeBar" class="notice-bar hidden"></div>  <div id="publicAdsSection" class="ad-banner-wrap hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <strong style="color:var(--navy);font-size:13.5px">&#128226; Featured Promotions &amp; Partner Offers</strong>
+      <span class="urdu" style="font-size:12px;color:var(--mut)">خصوصی آفرز اور اشتہارات</span>
+    </div>
+    <div id="publicAdsGrid" class="ad-grid"></div>
+  </div>
+  <div class="hero" id="publicHero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge" style="background:#F59E0B;color:#091B2D;margin-bottom:8px;font-size:11.5px">&#9889; PAKISTAN'S DEDICATED UNDER 1KG COURIER NETWORK</span>
+        <h1>Fastest Parcel Delivery into Islamabad, Rawalpindi &amp; Active Cities</h1>
+        <p>Built for E-Commerce Sellers, Local Courier Partners, and Urgent Walk-in Shipments. Flat Rs. 150 rate, 24-hour COD cash settlement, and live GPS rider pickup.</p>
+        <p class="urdu" style="margin-top:6px;color:#FDE68A"><span class="ltr">1KG</span> سے کم وزن کے پارسلز کے لیے تیز ترین، محفوظ اور قابلِ اعتماد کوریئر سروس — <span class="ltr">24</span> گھنٹے میں <span class="ltr">COD</span> ادائیگی۔</p>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-gold" onclick="openRegDirect()">&#128640; Create Free Seller / Partner Account</button>
+          <button class="btn btn-out" style="background:rgba(255,255,255,.12);color:#fff;border-color:#FDE68A" onclick="showTab('tCalc',document.querySelector('[data-tab=tCalc]'))">&#129518; Calculate COD &amp; Rates</button>
+        </div>
+      </div>      <div class="hero-track-box">
+        <h3>&#128269; Instant Live Parcel Tracking / فوری ٹریکنگ</h3>
+        <p style="font-size:12px;margin-bottom:8px;color:#E2E8F0">Enter your IPS Tracking ID or Pickup Request ID below:</p>
+        <div style="display:flex;gap:6px">
+          <input id="heroTrkInput" placeholder="e.g. IPS2612221001 or REQ-1234" style="color:#0F172A">
+          <button class="btn btn-gold" onclick="quickHeroTrack()">Track</button>
+        </div>
+        <div style="margin-top:8px;font-size:11.5px;color:#FDE68A">
+          &#10003; Live Status Timeline &nbsp; &#10003; Rider Assignment &nbsp; &#10003; 24/7 WhatsApp Support
+        </div>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card"><h3>&#128178; Rs. 150 Flat Rate</h3><p>All Under 1KG parcels at flat Rs. 150 + Rs. 10 Platform Fee (20+ daily @ Rs. 130).</p></div>
+      <div class="promo-card"><h3>&#9889; 24h COD Cash Payout</h3><p>Only 2% COD fee with fast 24-hour transfer via JazzCash, EasyPaisa &amp; Bank.</p></div>
+      <div class="promo-card"><h3>&#127873; New Seller Offer</h3><p>First 10 Returns 100% FREE + First 15 Days 0% COD Fee! (500+/mo: All Returns Free).</p></div>
+      <div class="promo-card"><h3>&#129309; B2B Courier Partners</h3><p>Outstation courier companies can plug into our Pirwadhai Hub for twin-city last-mile delivery.</p></div>
+    </div>
+  </div>
+  <div class="att-bar hidden" id="staffAttBar">
+    <div><strong>&#128338; Duty Shift (09:00 AM – 06:00 PM):</strong> <span id="attStatusTxt" style="color:#FDE68A;margin-left:6px">Not Checked In</span></div>
+    <div style="display:flex;gap:6px"><button class="btn btn-ok btn-sm" id="btnAttIn" onclick="markAttendance('IN')">&#128994; Duty Start / حاضری</button><button class="btn btn-err btn-sm" id="btnAttOut" onclick="markAttendance('OUT')">&#128308; Duty End / چھٹی</button></div>
+  </div>
+  <div class="guide-box hidden" id="roleGuideBox"></div>
+  <div id="tHome" class="tab-pane">
+    <div class="card">
+      <div class="card-title"><span>&#128640; Our Core Logistics &amp; Courier Services</span><span class="urdu" style="font-size:14px">ہماری جدید کوریئر اور ڈیلیوری سروسز</span></div>
+      <div class="grid3">
+        <div class="card" style="background:#F8FAFC;margin:0;border-top:4px solid var(--navy)">
+          <h4 style="color:var(--navy);margin-bottom:5px">&#128230; E-Commerce COD Delivery</h4>
+          <p style="font-size:13px;color:var(--mut);line-height:1.5">Dedicated Under 1KG COD service for online stores with 24-hour bank/wallet settlement and barcode tracking labels.</p>
+          <button class="btn btn-navy btn-sm" style="margin-top:8px" onclick="openRegDirect()">Open Seller Account</button>
+        </div>
+        <div class="card" style="background:#F8FAFC;margin:0;border-top:4px solid var(--gold)">
+          <h4 style="color:var(--navy);margin-bottom:5px">&#128757; Instant Rider Pickup (30-Min)</h4>
+          <p style="font-size:13px;color:var(--mut);line-height:1.5">Need a rider right now? Book Standard Same-Day (Rs. 150) or Express 30-Minute Pickup (Rs. 250) with live GPS radar.</p>
+          <button class="btn btn-gold btn-sm" style="margin-top:8px" onclick="showTab('tPickup',document.querySelector('[data-tab=tPickup]'))">Call Rider Now</button>
+        </div>
+        <div class="card" style="background:#F8FAFC;margin:0;border-top:4px solid var(--ok)">
+          <h4 style="color:var(--navy);margin-bottom:5px">&#129309; B2B Partner Courier Hub</h4>
+          <p style="font-size:13px;color:var(--mut);line-height:1.5">Regional courier companies across Pakistan can send consolidated cargo to Pirwadhai Hub for fast twin-city delivery.</p>
+          <button class="btn btn-ok btn-sm" style="margin-top:8px" onclick="openRegDirect('Courier Partner')">Join as Partner</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#128260; How IPS Works (4 Simple Steps)</span><span class="urdu" style="font-size:14px">کام کرنے کا آسان طریقہ</span></div>
+      <div class="grid4">
+        <div class="card" style="background:#FFFBEB;border-color:#F59E0B;margin:0">
+          <strong style="color:var(--navy)">1. Free Registration</strong>
+          <p style="font-size:12.5px;margin-top:4px">Create your free Seller, Partner Courier, or Staff account online in 2 minutes.</p>
+        </div>
+        <div class="card" style="background:#F8FAFC;margin:0">
+          <strong style="color:var(--navy)">2. Book &amp; Print Label</strong>
+          <p style="font-size:12.5px;margin-top:4px">Enter parcel details (Under 1KG) and print A4 (4-Up) or 4&times;6 barcode labels.</p>
+        </div>
+        <div class="card" style="background:#F8FAFC;margin:0">
+          <strong style="color:var(--navy)">3. Hub &amp; Rider Delivery</strong>
+          <p style="font-size:12.5px;margin-top:4px">Parcels route via Pirwadhai Hub with live SMS/WhatsApp tracking updates.</p>
+        </div>
+        <div class="card" style="background:#DCFCE7;border-color:#86EFAC;margin:0">
+          <strong style="color:#166534">4. 24h COD Transfer</strong>
+          <p style="font-size:12.5px;margin-top:4px">Receive net COD directly into your JazzCash, EasyPaisa, or Bank account.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#127750; Active Pickup &amp; Delivery Network Cities</span><span id="homeCityCount" class="badge b-info">Live Network</span></div>
+      <div id="homeCitiesGrid" class="grid4"></div>
+    </div>
+  </div>  <div id="tPickup" class="tab-pane hidden">
+    <div class="card">
+      <div class="card-title"><span>&#128757; Request Instant Rider Pickup (inDrive Style)</span><span class="urdu" style="font-size:14px;color:#0F2942">گھر بیٹھے فوری رائیڈر منگوائیں</span></div>
+      <div class="grid2">
+        <div><label>Sender Name / آپ کا نام *</label><input id="puName" placeholder="e.g. Ali Raza / Online Store"></div>
+        <div><label>Sender Mobile / WhatsApp *</label><input id="puPhone" placeholder="03XX-XXXXXXX"></div>
+        <div><label>Pickup City / پک اپ شہر *</label><select id="puCity"></select></div>
+        <div><label>Destination City / پارسل کہاں بھیجنا ہے *</label><select id="puDest"></select></div>
+        <div>
+          <label>Pickup Speed &amp; Rate / پک اپ کی قسم *</label>
+          <select id="puType">
+            <option value="standard" id="optStandard">Standard Same-Day Pickup — Rs. 150 (نارمل پک اپ)</option>
+            <option value="express" id="optExpress">Express 30-Min Urgent Pickup — Rs. 250 (فوری 30 منٹ پک اپ)</option>
+          </select>
+        </div>
+        <div><label>Approx Parcels (Under 1KG each) / تعداد</label><input id="puQty" type="number" min="1" value="1"></div>
+      </div>
+      <div style="margin-top:10px"><label>Complete Pickup Address / مکمل گھر یا دکان کا پتہ *</label><input id="puAddr" placeholder="House/Shop #, Street, Sector/Area, Landmark"></div>
+      <div class="card" style="background:#F8FAFC;margin-top:10px;padding:10px">
+        <strong style="font-size:12.5px;color:var(--navy)">&#128230; Receiver / Delivery Details (وصول کنندہ کی تفصیلات):</strong>
+        <div class="grid2" style="margin-top:6px">
+          <div><label>Receiver Name / وصول کنندہ کا نام *</label><input id="puRecName" placeholder="Receiver Full Name"></div>
+          <div><label>Receiver Mobile / وصول کنندہ کا نمبر *</label><input id="puRecPhone" placeholder="03XX-XXXXXXX"></div>
+        </div>
+        <div style="margin-top:8px"><label>Complete Delivery Address / جہاں پارسل پہنچانا ہے *</label><input id="puRecAddr" placeholder="House #, Street, Sector/Area, Destination City"></div>
+      </div>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button class="btn btn-out btn-sm" type="button" onclick="capturePickupGPS()">&#128205; Share Live GPS Location (Optional)</button>
+        <span id="puGpsTxt" style="font-size:12px;color:var(--ok);font-weight:700"></span>
+      </div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button class="btn btn-gold" onclick="submitPublicPickup()">&#128225; Find &amp; Call Rider Now / رائیڈر بلائیں</button>
+        <span id="puMsg" style="font-size:13px;font-weight:700;color:var(--ok)"></span>
+      </div>
+      <div id="puLiveStatus" class="card hidden" style="margin-top:12px;background:#FFFBEB;border-color:#F59E0B"></div>
+    </div>
+  </div>
+  <div id="tTrack" class="tab-pane hidden">
+    <div class="card">
+      <div class="card-title"><span>&#128269; Public Live Parcel Tracking (IPS... &amp; REQ-)</span><span class="urdu" style="font-size:14px">اپنے پارسل کی لائیو لوکیشن چیک کریں</span></div>
+      <div style="display:flex;gap:8px;max-width:520px">
+        <input id="trkInput" placeholder="Enter Tracking ID (e.g. IPS2612221001 or REQ-1234)">
+        <button class="btn btn-navy" onclick="trackParcel()">Track / تلاش کریں</button>
+      </div>
+      <div id="trkResult" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div id="tCalc" class="tab-pane hidden">
+    <div class="card">
+      <div class="card-title"><span>&#129518; Live Shipping Rate &amp; COD Payout Calculator</span><span class="urdu" style="font-size:14px">اپنے پارسل کے چارجز اور خالص بچت خود معلوم کریں</span></div>
+      <div class="grid2">
+        <div>
+          <div class="grid2">
+            <div>
+              <label>Parcel Type *</label>
+              <select id="calcMode" onchange="runRateCalc()">
+                <option value="COD">Online Seller COD (Cash on Delivery)</option>
+                <option value="NONCOD">Non-COD / Prepaid Parcel</option>
+                <option value="EXPRESS">Express 30-Min Instant Pickup</option>
+              </select>
+            </div>
+            <div>
+              <label>Seller Tier / Account Status *</label>
+              <select id="calcTier" onchange="runRateCalc()">
+                <option value="new">New Seller (First 15 Days — 0% COD Fee)</option>
+                <option value="std">Standard Seller (Regular Rate)</option>
+                <option value="vip">High-Volume / Partner (20+ Daily @ Rs. 130)</option>
+              </select>
+            </div>
+            <div><label>COD Amount to Collect (Rs.)</label><input id="calcCod" type="number" value="2500" min="0" oninput="runRateCalc()"></div>
+            <div>
+              <label>Packaging Option</label>
+              <select id="calcPkg" onchange="runRateCalc()">
+                <option value="0">Own Packaging (Rs. 0)</option>
+                <option value="1">IPS Flyer Bag (Rs. 20)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="calc-res" id="calcOutput"></div>
+      </div>
+    </div>
+  </div>  <div id="tAbout" class="tab-pane hidden">
+    <div class="card urdu">
+      <div class="card-title"><span class="urdu">&#8505;&#65039; <span class="ltr">IPS</span> — اسلام آباد پارسل سروس (<span class="ltr">Under 1KG</span>) پالیسی اور ریٹس</span><span class="ltr" style="font-size:12px">ips-rwp.netlify.app</span></div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="card urdu" style="background:#F8FAFC;margin:0">
+          <h4 style="color:#0F2942;margin-bottom:6px">&#128230; کمرشل ریٹس اور الگ فیس پالیسی</h4>
+          <ul style="padding-right:18px;font-size:13.5px">
+            <li><strong>ڈلیوری چارج:</strong> <span class="ltr">1KG</span> سے کم ہر پارسل صرف <strong class="ltr">Rs. 150</strong> (روزانہ <span class="ltr">20+</span> پارسلز پر <strong class="ltr">Rs. 130</strong>)۔</li>
+            <li><strong>پلیٹ فارم فیس:</strong> فی پارسل صرف <strong class="ltr">Rs. 10</strong>۔</li>
+            <li><strong>پیکیجنگ فیس (اختیاری):</strong> اپنی پیکیجنگ پر <strong class="ltr">Rs. 0</strong>، <span class="ltr">IPS</span> فلائر بیگ لینے پر صرف <strong class="ltr">Rs. 20</strong>۔</li>
+            <li><strong><span class="ltr">COD</span> اور واپسی (<span class="ltr">RTO</span>) فیس:</strong> صرف <strong class="ltr">2% COD</strong> فیس (پہلے 15 دن مفت) اور واپسی پر صرف <strong class="ltr">Rs. 50</strong> (پہلے 10 ریٹرنز بالکل مفت)۔</li>
+          </ul>
+        </div>
+        <div class="card urdu" style="background:#FEF2F2;border-color:#FCA5A5;margin:0">
+          <h4 style="color:#991B1B;margin-bottom:6px">&#9940; جائز اور ممنوعہ اشیاء (<span class="ltr">Allowed vs Prohibited</span>)</h4>
+          <ul style="padding-right:18px;font-size:13.5px">
+            <li><strong>جائز اشیاء (<span class="ltr">Under 1KG</span>):</strong> کپڑے، جوتے، کاسمیٹکس، موبائل اسیسریز، گیجٹس، کتابیں اور دستاویزات۔</li>
+            <li><strong>سخت ممنوع اشیاء:</strong> نقد رقم (<span class="ltr">Cash</span>)، سونا/زیورات، مائع اشیاء (<span class="ltr">Liquids</span>)، ٹوٹنے والا شیشہ، آتش گیر مواد اور اسلحہ۔</li>
+            <li><strong>مرکزی آفس:</strong> پیرودھائی، راولپنڈی / اسلام آباد | ہیلپ لائن: <strong class="ltr">0319-9799676</strong> | سی ای او: <strong class="ltr">0321-7755093</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#10067; Frequently Asked Questions (FAQs)</span><span class="urdu" style="font-size:14px">اکثر پوچھے جانے والے سوالات</span></div>
+      <details class="faq-item" open>
+        <summary>1. How fast are COD payments transferred to sellers? / COD رقم کتنی دیر میں ملتی ہے؟</summary>
+        <p>Delivered COD amounts are settled within <strong>24 hours</strong> directly into your registered JazzCash, EasyPaisa, or Bank Account with an itemized payout slip.</p>
+      </details>
+      <details class="faq-item">
+        <summary>2. What is the maximum parcel weight allowed? / زیادہ سے زیادہ وزن کتنا ہو سکتا ہے؟</summary>
+        <p>IPS specializes exclusively in <strong>Under 1KG (up to 1.0 KG)</strong> e-commerce parcels and documents for super-fast handling and flat pricing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>3. How do regional courier companies partner with IPS? / چھوٹی کوریئر کمپنیاں کیسے جڑ سکتی ہیں؟</summary>
+        <p>Click <strong>Open Free Seller / Partner Account</strong>, select <strong>Partner Courier Company</strong>, upload your documents, and once approved you receive B2B hub rates for Islamabad &amp; Rawalpindi deliveries.</p>
+      </details>
+      <details class="faq-item">
+        <summary>4. How does the New Seller Welcome Offer work? / نئے سیلر کی مفت آفر کیا ہے؟</summary>
+        <p>Every newly approved seller gets their <strong>first 10 RTO returns 100% FREE</strong> and <strong>0% COD handling fee for the first 15 days</strong>. Sellers shipping 500+ parcels/month enjoy 100% free returns permanently.</p>
+      </details>
+    </div>
+  </div>
+
+  <div id="tReviews" class="tab-pane hidden">
+    <div class="grid2">
+      <div class="card" style="margin:0">
+        <div class="card-title"><span>&#11088; Customer &amp; Seller Reviews</span></div>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Your Name / Store *</label><input id="revName" placeholder="Name / Store"></div>
+          <div><label>Rating *</label><select id="revStars"><option value="5">&#11088;&#11088;&#11088;&#11088;&#11088; (5/5 Excellent)</option><option value="4">&#11088;&#11088;&#11088;&#11088; (4/5 Good)</option><option value="3">&#11088;&#11088;&#11088; (3/5 Average)</option></select></div>
+        </div>
+        <div style="margin-bottom:8px"><label>Your Feedback *</label><input id="revText" placeholder="Share your experience with IPS..."></div>
+        <button class="btn btn-navy btn-sm" onclick="postReview()">Post Review</button>
+        <div id="reviewsList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card" style="margin:0">
+        <div class="card-title"><span>&#128222; Head Office &amp; 24/7 Support Desk</span></div>
+        <div style="font-size:13.5px;line-height:1.7;margin-bottom:10px">
+          <div><strong>&#127970; Central Hub &amp; Head Office:</strong> Pirwadhai, Rawalpindi / Islamabad</div>
+          <div><strong>&#128222; Customer Support Helpline:</strong> <a href="tel:03199799676">0319-9799676</a></div>
+          <div><strong>&#128172; Official WhatsApp Desk:</strong> <a href="https://wa.me/923199799676" target="_blank">Chat on WhatsApp</a></div>
+          <div><strong>&#128081; CEO Direct Desk (Naveed Akhtar):</strong> <a href="tel:03217755093">0321-7755093</a></div>
+          <div><strong>&#128338; Operations Hours:</strong> Monday – Saturday (09:00 AM – 06:00 PM)</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="https://maps.google.com/?q=Pirwadhai+Rawalpindi+Islamabad" target="_blank" class="btn btn-navy btn-sm">&#128506; Open Head Office in Google Maps</a>
+          <a href="https://wa.me/923199799676?text=Assalam-o-Alaikum%20IPS%20Support" target="_blank" class="btn btn-ok btn-sm">&#128172; WhatsApp Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tBook" class="tab-pane hidden">
+    <div class="card">
+      <div class="card-title"><span>&#128230; Book New Parcel (Under 1KG)</span></div>
+      <div class="grid3">
+        <div>
+          <label>Booking Mode *</label>
+          <select id="bkMode" onchange="toggleCodInput()">
+            <option value="Seller COD">1. Online Seller / Partner COD (2% Fee)</option>
+            <option value="Seller Non-COD">2. Online Seller / Partner Non-COD</option>
+            <option value="Walk-in Cash">3. Walk-in Customer (Rs. 150 Cash)</option>
+          </select>
+        </div>
+        <div><label>Origin City (Locked to Your City) *</label><select id="bkOrig"></select></div>
+        <div><label>Destination City *</label><select id="bkDest"></select></div>
+        <div><label>Sender / Store / Partner Name *</label><input id="bkSender"></div>
+        <div><label>Sender Phone *</label><input id="bkSPhone" placeholder="03XX-XXXXXXX"></div>
+        <div><label>COD Amount (Rs.) *</label><input id="bkCod" type="number" value="0" min="0"></div>
+        <div><label>Receiver Name *</label><input id="bkRec"></div>
+        <div><label>Receiver Phone *</label><input id="bkRPhone" placeholder="03XX-XXXXXXX"></div>
+        <div><label>Weight (Max 1.0 KG) *</label><input id="bkWt" type="number" step="0.1" max="1" value="0.5"></div>
+        <div>
+          <label>Packaging Option / پیکیجنگ *</label>
+          <select id="bkPkg">
+            <option value="0">Own Packaging — Rs. 0 (اپنی پیکیجنگ)</option>
+            <option value="1" id="optPkgYes">IPS Flyer Bag — Rs. 20 (کمپنی فلائر بیگ)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px"><label>Receiver Complete Address *</label><input id="bkAddr" placeholder="House #, Street, Sector / Area, City"></div>
+      <div style="margin-top:12px"><button class="btn btn-navy" onclick="createParcel()">&#9989; Generate Tracking &amp; Book Parcel</button></div>
+    </div>
+  </div>  <div id="tRadar" class="tab-pane hidden">
+    <div class="card">
+      <div class="card-title">
+        <span>&#128225; Live inDrive Pickup Alerts (Complete Details &amp; GPS Maps)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-gold btn-sm staff-only hidden" onclick="bulkHubAction('DISPATCH')">&#128666; Dispatch All to Pirwadhai Hub</button>
+          <button class="btn btn-ok btn-sm hub-admin-only hidden" onclick="bulkHubAction('RECEIVE')">&#127970; Receive All at Hub</button>
+        </div>
+      </div>
+      <div id="radarList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>&#128666; My Active Hub &amp; Delivery Tasks (Maps, Call &amp; Proof)</span></div>
+      <div id="myDeliveryCards"></div>
+    </div>
+  </div>
+
+  <div id="tLedger" class="tab-pane hidden">
+    <div id="sellerAccountSummary" class="card hidden" style="border-left:5px solid var(--ok);background:#F8FAFC">
+      <div class="card-title">
+        <span>&#128176; My Seller / Partner Account Statement &amp; COD Balance</span>
+        <button class="btn btn-navy btn-sm" onclick="printSellerStatement()">&#128424; Print My Account Statement</button>
+      </div>
+      <div class="grid4" id="sellerStatsGrid"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>&#128203; Parcels Ledger &amp; A4 (4-Up) / 4&times;6 Thermal Labels</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-gold btn-sm" onclick="printA4Batch(false)">&#128424; Print Selected (Up to 4 on A4)</button>
+          <button class="btn btn-err btn-sm" onclick="printA4Batch(true)">&#128424; Print Selected RTO (A4)</button>
+          <input type="date" id="ledFromDate" onchange="refreshAllUI()" title="From Date" style="width:130px;padding:4px 6px;font-size:12px">
+          <input type="date" id="ledToDate" onchange="refreshAllUI()" title="To Date" style="width:130px;padding:4px 6px;font-size:12px">
+          <input id="ledSearch" placeholder="Search ID / Phone / Name..." onkeyup="refreshAllUI()" style="width:170px;padding:5px 8px">
+          <button class="btn btn-out btn-sm" onclick="exportCSV()">&#128190; Export CSV</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:28px"><input type="checkbox" onclick="toggleAllLblChecks(this)" title="Select Top 4"></th><th>Tracking ID</th><th>Mode</th><th>Route</th><th>Receiver</th><th>Separate Fees &amp; Net</th><th>Status &amp; Proof</th><th>Labels, Log &amp; Actions</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="printArea" class="hidden"></div>
+  </div>
+  <div id="tScan" class="tab-pane hidden">
+    <div class="card">
+      <div class="card-title"><span>&#128247; Scanner, Emergency/Rain Delay, RTO &amp; Optional Camera Proof</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <button class="btn btn-navy" onclick="startScanner()">&#128247; Open Barcode Scanner</button>
+        <button class="btn btn-out" onclick="stopScanner()">Stop Camera</button>
+      </div>
+      <div id="reader" style="max-width:340px;margin-bottom:12px"></div>
+      <div class="grid3">
+        <div><label>Tracking ID *</label><input id="scId" placeholder="IPS2612221001"></div>
+        <div>
+          <label>Next Status (Role Filtered) *</label>
+          <select id="scStat" onchange="toggleScanBoxes()"></select>
+        </div>
+        <div id="delayReasonWrap" class="hidden">
+          <label>Compulsory Delay / Weather Reason *</label>
+          <select id="scDelayReason">
+            <option value="">-- Select Delay Reason --</option>
+            <option value="Heavy Rain / Bad Weather / شدید بارش">Heavy Rain / Bad Weather / شدید بارش</option>
+            <option value="Road Blocked / Strike / راستہ بند یا ہڑتال">Road Blocked / Strike / راستہ بند یا ہڑتال</option>
+            <option value="Bike / Vehicle Breakdown / گاڑی کی خرابی">Bike / Vehicle Breakdown / گاڑی کی خرابی</option>
+            <option value="Customer Rescheduled / کسٹمر نے کل منگوایا ہے">Customer Rescheduled / کسٹمر نے کل منگوایا ہے</option>
+            <option value="Area Closed / Security / علاقہ بند">Area Closed / Security / علاقہ بند</option>
+          </select>
+        </div>
+        <div id="rtoReasonWrap" class="hidden">
+          <label>Compulsory RTO Reason *</label>
+          <select id="scRtoReason">
+            <option value="">-- Select RTO Reason --</option>
+            <option value="Customer Refused / انکار کر دیا">Customer Refused / انکار کر دیا</option>
+            <option value="Phone Switched Off / No Answer / نمبر بند یا جواب نہیں">Phone Switched Off / No Answer / نمبر بند یا جواب نہیں</option>
+            <option value="Incomplete / Wrong Address / غلط یا نامکمل پتہ">Incomplete / Wrong Address / غلط یا نامکمل پتہ</option>
+            <option value="Customer Not Available / گھر پر موجود نہیں">Customer Not Available / گھر پر موجود نہیں</option>
+            <option value="Seller Requested Return / سیلر کی درخواست پر واپسی">Seller Requested Return / سیلر کی درخواست پر واپسی</option>
+          </select>
+        </div>
+        <div>
+          <label>&#128248; Optional Proof Photo (Camera)</label>
+          <input type="file" id="scProofCam" accept="image/*" capture="environment" onchange="captureProofPhoto(this)">
+        </div>
+      </div>
+      <div style="margin-top:10px"><button class="btn btn-ok" onclick="applyScanUpdate()">&#9989; Apply Status Update (With Optional Photo)</button></div>
+    </div>
+  </div>
+
+  <div id="tSalary" class="tab-pane hidden">
+    <div class="grid3" style="margin-bottom:12px">
+      <div class="stat-box"><h4>Daily Base Rate</h4><p>Rs. 1,200 / Present Day</p></div>
+      <div class="stat-box"><h4>Parcel &amp; Express Bonus</h4><p>Rs. 100/Express + 30+ Comm.</p></div>
+      <div class="stat-box"><h4>My Completed Tasks</h4><p id="myTodayCnt">0 Parcels</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>&#128176; Staff Salary, Express Bonus, Manual Bonus (+) &amp; Advance (-)</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Staff Name &amp; Role</th><th>Days</th><th>Base Pay</th><th>Deliveries/Bookings &amp; Comm.</th><th>Express Bonus (Rs. 100)</th><th>Bonus (+)</th><th>Advance (-)</th><th>Net Payable</th><th class="admin-only hidden">Admin</th></tr></thead><tbody id="salBody"></tbody></table></div>
+    </div>
+    <div class="card admin-only hidden">
+      <div class="card-title"><span>&#128181; Rider COD Cash Handover &amp; Seller Payouts (Admin Only)</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Tracking ID</th><th>Seller / Rider</th><th>COD</th><th>Net Seller</th><th>Settlement Status</th><th>Action</th></tr></thead><tbody id="settleBody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>&#128197; Attendance Log</span>
+        <div class="admin-only hidden" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <select id="admAttUser" style="width:160px;padding:5px;font-size:12px"></select>
+          <input type="date" id="admAttDate" style="width:135px;padding:5px;font-size:12px">
+          <button class="btn btn-ok btn-sm" onclick="adminMarkAttendance()">+ Mark Present</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Staff Name</th><th>Role</th><th>City</th><th>Time-In</th><th>Time-Out</th><th>Status</th><th class="admin-only hidden">Del</th></tr></thead><tbody id="attBody"></tbody></table></div>
+    </div>
+  </div>  <div id="tAdmin" class="tab-pane hidden">
+    <div class="grid4" style="margin-bottom:14px">
+      <div class="stat-box"><h4>Total Fee Revenue</h4><p id="ceoRev">Rs. 0</p><small id="ceoRevBreak" style="font-size:10.5px;color:#E2E8F0;display:block;margin-top:2px"></small></div>
+      <div class="stat-box"><h4>Expenses &amp; Net Profit</h4><p id="ceoProfit">Rs. 0</p><small id="ceoExpBreak" style="font-size:10.5px;color:#E2E8F0;display:block;margin-top:2px"></small></div>
+      <div class="stat-box"><h4>Unsettled COD in Market</h4><p id="ceoCod">Rs. 0</p></div>
+      <div class="stat-box"><h4>Delivered / RTO &amp; Online</h4><p id="ceoStats">0 / 0</p><small id="ceoOnline" style="font-size:10.5px;color:#FDE68A;display:block;margin-top:2px"></small></div>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--navy);background:#F8FAFC">
+      <div class="card-title"><span>&#128424; Print Official Daily Sheets &amp; Reports (Any Date / Any Sheet)</span><span class="urdu" style="font-size:13px">کسی بھی تاریخ کی کوئی بھی شیٹ پرنٹ کریں</span></div>
+      <div class="grid3" style="margin-bottom:8px">
+        <div>
+          <label>Select Report / Sheet Type *</label>
+          <select id="rptType">
+            <option value="DAILY_PARCELS">1. Daily Parcels Manifest / Ledger Sheet</option>
+            <option value="SELLER_PAYOUT">2. Seller &amp; Partner COD Payout Sheet</option>
+            <option value="RIDER_CASH">3. Rider COD Cash Handover Sheet</option>
+            <option value="STAFF_SALARY">4. Staff Attendance &amp; Salary Sheet</option>
+            <option value="EXPENSES_PROFIT">5. Company Expenses &amp; Net Profit Sheet</option>
+          </select>
+        </div>
+        <div>
+          <label>Filter Date (Leave Blank = All Dates)</label>
+          <input type="date" id="rptDate">
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:6px">
+          <button class="btn btn-navy" style="width:100%" onclick="printAdminReport()">&#128424; Print Official A4 Sheet</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--gold)">
+      <div class="card-title"><span>&#128444;&#65039; Website Picture Ads Manager (Up to 5 Custom Banner Ads)</span><span class="urdu" style="font-size:13px">اپنی مرضی سے 5 تک پکچر ایڈز لگائیں یا بدلیں</span></div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>1. Choose Ad Picture (JPG/PNG) *</label><input type="file" id="adImgInput" accept="image/*" onchange="handleAdUpload(this)"></div>
+        <div><label>2. Caption / Offer Title (Optional)</label><input id="adTitleInput" placeholder="e.g. 30-Min Express Pickup Rs. 250"></div>
+        <div><label>3. Click Link / WhatsApp URL (Optional)</label><input id="adLinkInput" placeholder="e.g. https://wa.me/923199799676"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn btn-gold" onclick="saveNewAd()">+ Add Picture Ad to Website (Max 5)</button>
+        <span id="adUploadStatus" style="font-size:12.5px;font-weight:700;color:var(--ok)"></span>
+      </div>
+      <div id="adminAdsList" class="grid3"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#128226; Urgent Notice Banner &amp; Bulk City Rain Delay</span></div>
+      <div class="grid2">
+        <div><label>Live Urgent Notice (Shows to All Logged-In Staff &amp; Sellers)</label><input id="cfgNotice" placeholder="e.g. Heavy Rain in RWP/ISB — Drive Safely!"></div>
+        <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap">
+          <button class="btn btn-navy btn-sm" onclick="saveNotice()">Publish Notice</button>
+          <select id="rainCitySel" style="width:140px;padding:6px"></select>
+          <button class="btn btn-warn btn-sm" onclick="bulkRainDelay()">&#127783; Bulk Rain Delay City</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#128179; Seller &amp; Partner Courier Net Payable Summary (Receipt &amp; One-Click Settle)</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Seller / Partner</th><th>Delivered COD</th><th>Total Net Payable</th><th>Unpaid Parcels</th><th>Receipt &amp; Settle</th></tr></thead><tbody id="sellerSumBody"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#128690; Rider Daily Cash Handover Summary (COD Collected in Market)</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Rider Name</th><th>Delivered Parcels</th><th>Total COD Collected</th><th>Pending Handover</th><th>Action</th></tr></thead><tbody id="riderCashBody"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#128184; Daily Company Expenses (Petrol, Rent, Bills &amp; Packing)</span></div>
+      <div class="grid3" style="margin-bottom:8px">
+        <div><label>Expense Title / تفصیل *</label><input id="expTitle" placeholder="e.g. Rider Petrol / Office Rent"></div>
+        <div><label>Amount (Rs.) *</label><input id="expAmt" type="number" min="1" placeholder="e.g. 1500"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-navy" onclick="addCompanyExpense()">+ Add Expense</button></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Amount (Rs.)</th><th>Added By</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>&#9989; Free Registration Queue — Documents, Custom Rates &amp; Full Staff Control</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Applicant &amp; Role</th><th>Mobile &amp; CNIC</th><th>City &amp; Address</th><th>Store/Company &amp; Rate</th><th>Status &amp; Badge</th><th>Documents &amp; Admin Controls</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>&#127750; Active Cities — Add, Delete &amp; ON/OFF Switch</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <input id="newCityName" placeholder="Enter New City Name..." style="width:180px;padding:6px 8px">
+          <button class="btn btn-ok btn-sm" onclick="addNewCity()">+ Add City</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>City</th><th>Pickup Service</th><th>Delivery Service</th><th>Toggle &amp; Delete</th></tr></thead><tbody id="cityBody"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>&#9881;&#65039; Separate Fees, Custom Logo, Vault Password &amp; Full Backup</span></div>
+      <div class="grid3">
+        <div><label>Delivery Charge (Rs.)</label><input id="cfgStd" type="number" value="150"></div>
+        <div><label>Platform Fee (Rs.)</label><input id="cfgPlat" type="number" value="10"></div>
+        <div><label>IPS Packaging Flyer Fee (Rs.)</label><input id="cfgPkg" type="number" value="20"></div>
+        <div><label>Express 30-Min Pickup (Rs.)</label><input id="cfgExpress" type="number" value="250"></div>
+        <div><label>Standard RTO Fee (Rs.)</label><input id="cfgRto" type="number" value="50"></div>
+        <div><label>COD Fee Percentage (%)</label><input id="cfgCodPct" type="number" value="2"></div>
+        <div><label>Auto-SMS / Traccar Token or API URL</label><input id="cfgWaApi" placeholder="Traccar Token or https://..."></div>
+        <div><label>Upload Custom IPS Logo</label><input type="file" accept="image/*" onchange="uploadCustomLogo(this)"></div>
+        <div><label>New Master Admin Username (Google Vault)</label><input id="cfgAdmUser" placeholder="admin"></div>
+        <div><label>New Master Admin Password (Google Vault)</label><input id="cfgAdmPass" type="password" placeholder="••••••"></div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-navy" onclick="saveAdminSettings()">Save Settings &amp; Sync Cloud</button>
+        <button class="btn btn-out" onclick="syncFromCloud()">&#128260; Force Cloud Sync</button>
+        <button class="btn btn-ok" onclick="downloadBackup()">&#128190; Download Full Backup (.json)</button>
+        <label class="btn btn-warn" style="margin:0;cursor:pointer">&#128194; Restore Backup (.json) <input type="file" accept=".json" style="display:none" onchange="restoreBackup(this)"></label>
+      </div>
+    </div>
+  </div>  <div class="site-footer" id="publicFooter">
+    <div class="grid3">
+      <div>
+        <h4>&#128230; Islamabad Parcel Service (IPS)</h4>
+        <p style="font-size:12.5px;line-height:1.55">Pakistan's dedicated Under 1KG e-commerce &amp; express courier network connecting outstation cities and local courier partners into Islamabad &amp; Rawalpindi.</p>
+      </div>
+      <div>
+        <h4>&#128279; Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <a href="#top" onclick="showTab('tHome',document.querySelector('[data-tab=tHome]'))">&rsaquo; Home &amp; Services</a>
+          <a href="#top" onclick="showTab('tPickup',document.querySelector('[data-tab=tPickup]'))">&rsaquo; Instant 30-Min Rider Pickup</a>
+          <a href="#top" onclick="showTab('tTrack',document.querySelector('[data-tab=tTrack]'))">&rsaquo; Live Parcel Tracking</a>
+          <a href="#top" onclick="showTab('tCalc',document.querySelector('[data-tab=tCalc]'))">&rsaquo; Shipping Rate &amp; COD Calculator</a>
+          <a href="#top" onclick="openRegDirect()">&rsaquo; Free Seller / Partner Registration</a>
+        </div>
+      </div>
+      <div>
+        <h4>&#128222; Head Office &amp; Contact</h4>
+        <p style="font-size:12.5px;line-height:1.6">
+          <strong>Hub:</strong> Pirwadhai, Rawalpindi / Islamabad<br>
+          <strong>Helpline:</strong> 0319-9799676<br>
+          <strong>CEO Desk:</strong> 0321-7755093<br>
+          <strong>Web:</strong> ips-rwp.netlify.app
+        </p>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:11.5px;color:#94A3B8;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)">
+      &copy; 2026 Islamabad Parcel Service (IPS — Under 1KG Specialist). All Rights Reserved.
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="authModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:12px">
+      <strong style="color:var(--navy);font-size:16px">&#128274; IPS Staff, Seller &amp; Partner Portal</strong>
+      <button class="btn btn-sm btn-out" onclick="closeAuthModal()">&#10005;</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">
+      <button class="btn btn-navy" style="flex:1" onclick="switchAuthTab('login')">Login</button>
+      <button class="btn btn-gold" style="flex:1" onclick="switchAuthTab('reg')">&#127881; Free Registration</button>
+    </div>
+    <div id="authLoginBox">
+      <label>Username *</label>
+      <input id="lgUser" placeholder="Enter Username" style="margin-bottom:8px">
+      <label>Password *</label>
+      <input id="lgPass" type="password" placeholder="Enter Password" style="margin-bottom:10px">
+      <button class="btn btn-navy" style="width:100%" onclick="doLogin()">&#128274; Secure Login to Portal</button>
+      <p id="lgErr" style="color:var(--err);font-size:12.5px;font-weight:700;margin-top:8px"></p>
+    </div>
+    <div id="authRegBox" class="hidden">
+      <div class="badge b-ok" style="margin-bottom:8px;font-size:12px">&#127881; 100% FREE Registration — Admin Approval Required</div>
+      <div class="grid2">
+        <div>
+          <label>Select Role / عہدہ *</label>
+          <select id="rgRole" onchange="toggleRegFields()">
+            <option value="Seller">Online Seller (آن لائن سیلر)</option>
+            <option value="Courier Partner">Partner Courier Company (کوریئر کمپنی)</option>
+            <option value="Rider">Delivery &amp; Pickup Rider (رائیڈر)</option>
+            <option value="Booking Officer">Booking Officer (بکنگ آفیسر)</option>
+            <option value="Hub Manager">Hub Manager (حب مینیجر)</option>
+          </select>
+        </div>
+        <div><label>Full Name / مکمل نام *</label><input id="rgName" placeholder="Full Name"></div>
+        <div><label>Unique Mobile / WhatsApp *</label><input id="rgPhone" placeholder="03XX-XXXXXXX"></div>
+        <div><label>Unique CNIC Number *</label><input id="rgCnic" placeholder="37405-XXXXXXX-X"></div>
+        <div><label>City / شہر *</label><select id="rgCity"></select></div>
+        <div><label id="rgExtraLbl">Store / Brand Name *</label><input id="rgExtra" placeholder="e.g. Fashion Hub PK"></div>
+        <div><label>Payout Method *</label><input id="rgPayMethod" placeholder="JazzCash / EasyPaisa / Bank"></div>
+        <div><label>Account Number &amp; Title *</label><input id="rgPayAcc" placeholder="03XX-XXXXXXX — Name"></div>
+        <div><label>Create Username *</label><input id="rgUser" placeholder="Username"></div>
+        <div><label>Create Password *</label><input id="rgPass" type="password" placeholder="Password"></div>
+      </div>
+      <div style="margin-top:8px"><label>Complete Address *</label><input id="rgAddr" placeholder="House/Shop #, Area, City"></div>
+      <div class="card" style="background:#F8FAFC;margin-top:10px;padding:10px">
+        <strong style="font-size:12.5px;color:var(--navy)">&#128247; Compulsory Documents (Auto-Compressed):</strong>
+        <div class="grid2" style="margin-top:6px">
+          <div><label>CNIC Front *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'cnicFront')"></div>
+          <div><label>CNIC Back *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'cnicBack')"></div>
+          <div><label>Live Selfie *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'selfie')"></div>
+          <div id="docBikeWrap" class="hidden"><label>License / Bike Book *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'bikeDoc')"></div>
+          <div id="docPoliceWrap" class="hidden"><label>Police Certificate *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'policeCert')"></div>
+        </div>
+      </div>
+      <button class="btn btn-ok" style="width:100%;margin-top:6px" onclick="submitFreeReg()">Submit Free Registration</button>
+      <p id="rgMsg" style="font-size:12.5px;font-weight:700;margin-top:8px"></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="docModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px">
+      <strong id="docModalTitle" style="color:var(--navy)">Viewer</strong>
+      <button class="btn btn-sm btn-out" onclick="document.getElementById('docModal').classList.add('hidden')">&#10005;</button>
+    </div>
+    <div id="docModalBody"></div>
+  </div>
+</div><script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx94aKjas3Vo72PxWy_oP7qcYSCFc5Jz9YX5tyIG87uISmO6Ut_2PBYEPr427G_9zke/exec";
+
+const DEFAULT_CITIES = [
+  {name:"Islamabad", pickup:true, delivery:true},
+  {name:"Rawalpindi", pickup:true, delivery:true},
+  {name:"Lahore", pickup:true, delivery:false},
+  {name:"Karachi", pickup:true, delivery:false},
+  {name:"Peshawar", pickup:true, delivery:false},
+  {name:"Faisalabad", pickup:true, delivery:false},
+  {name:"Multan", pickup:true, delivery:false},
+  {name:"Sialkot", pickup:true, delivery:false},
+  {name:"Gujranwala", pickup:true, delivery:false},
+  {name:"Quetta", pickup:true, delivery:false},
+  {name:"Hyderabad", pickup:true, delivery:false},
+  {name:"Okara", pickup:true, delivery:false}
+];
+
+const STATUS_FLOW = [
+  "Booked",
+  "Picked Up",
+  "At City Booking Office",
+  "Dispatched to Pirwadhai Hub",
+  "In-Hub (Pirwadhai)",
+  "Out for Delivery",
+  "Delivery Delayed (Emergency / Weather)",
+  "Delivered",
+  "RTO Initiated",
+  "RTO Returned to Seller"
+];
+
+let DB = {
+  updatedAt: 0,
+  notice: "",
+  customLogo: "",
+  ads: [],
+  stdRate: 150,
+  platFee: 10,
+  pkgFee: 20,
+  expressRate: 250,
+  rtoFee: 50,
+  codPct: 2,
+  waApiUrl: "",
+  cities: DEFAULT_CITIES,
+  users: [],
+  parcels: [],
+  pickups: [],
+  attendance: [],
+  reviews: [],
+  expenses: [],
+  payrollAdj: {}
+};
+
+let ME = null;
+let AUTH_TOKEN = localStorage.getItem("IPS_Token") || "";
+let TEMP_DOCS = {};
+let TEMP_AD_IMG = "";
+let TEMP_PROOF = "";
+let TEMP_GPS = "";
+let html5Qr = null;
+let LAST_PICKUP_COUNT = -1;
+let LAST_NOTIF_SIG = "";
+let DISMISSED_NOTIFS = JSON.parse(localStorage.getItem("IPS_Dismissed_Notifs") || "[]");
+
+function toggleNotifDrop(){
+  const d = document.getElementById("notifDrop");
+  if(d) d.classList.toggle("hidden");
+}
+
+function markAllNotifsRead(){
+  const items = buildRoleNotifs();
+  items.forEach(it => { if(!DISMISSED_NOTIFS.includes(it.key)) DISMISSED_NOTIFS.push(it.key); });
+  if(DISMISSED_NOTIFS.length > 200) DISMISSED_NOTIFS = DISMISSED_NOTIFS.slice(-200);
+  localStorage.setItem("IPS_Dismissed_Notifs", JSON.stringify(DISMISSED_NOTIFS));
+  document.getElementById("notifDrop").classList.add("hidden");
+  updateNotifBell();
+}
+
+function handleNotifClick(key, tabName){
+  if(!DISMISSED_NOTIFS.includes(key)){
+    DISMISSED_NOTIFS.push(key);
+    localStorage.setItem("IPS_Dismissed_Notifs", JSON.stringify(DISMISSED_NOTIFS));
+  }
+  document.getElementById("notifDrop").classList.add("hidden");
+  const btn = document.querySelector(`[data-tab='${tabName}']`);
+  if(btn) showTab(tabName, btn);
+  updateNotifBell();
+}
+
+function buildRoleNotifs(){
+  if(!ME) return [];
+  const isStaff = ["Admin","Hub Manager","Booking Officer","Rider"].includes(ME.role);
+  if(!isStaff) return [];
+  const list = [];
+  if(ME.role === "Admin"){
+    (DB.users || []).filter(u => u.status === "Pending").forEach(u => {
+      list.push({
+        key: "USR_" + u.id,
+        title: "New Registration: " + u.name + " (" + u.role + ")",
+        sub: u.city + " | " + u.phone,
+        tab: "tAdmin"
+      });
+    });
+    (DB.reviews || []).slice(0, 10).forEach(rv => {
+      list.push({
+        key: "REV_" + rv.id,
+        title: "New Review (" + rv.stars + "★): " + rv.name,
+        sub: (rv.text || "").slice(0, 45),
+        tab: "tReviews"
+      });
+    });
+  }
+  (DB.pickups || []).filter(r => r.status === "Searching Rider" && (ME.role === "Admin" || ME.role === "Hub Manager" || r.city === ME.city)).forEach(r => {
+    list.push({
+      key: "PU_" + r.id,
+      title: "New Pickup (" + r.city + " → " + r.dest + ")",
+      sub: r.name + " | " + r.phone + " (" + (r.type === "express" ? "Express 30m" : "Standard") + ")",
+      tab: "tRadar"
+    });
+  });
+  return list.filter(item => !DISMISSED_NOTIFS.includes(item.key));
+}
+
+function updateNotifBell(){
+  const wrap = document.getElementById("notifWrap");
+  const badge = document.getElementById("notifBadge");
+  const listEl = document.getElementById("notifList");
+  if(!wrap || !badge || !listEl) return;
+  const isStaff = ME && ["Admin","Hub Manager","Booking Officer","Rider"].includes(ME.role);
+  wrap.classList.toggle("hidden", !isStaff);
+  if(!isStaff) return;
+
+  const items = buildRoleNotifs();
+  badge.textContent = items.length;
+  const sig = items.map(x => x.key).join("|");
+  if(LAST_NOTIF_SIG !== "" && items.length > 0 && sig !== LAST_NOTIF_SIG){
+    playAlertTone();
+  }
+  LAST_NOTIF_SIG = sig;
+
+  listEl.innerHTML = items.length ? items.map(it => `
+    <div class="notif-item" onclick="handleNotifClick('${it.key}','${it.tab}')">
+      <strong style="color:var(--navy);display:block">${it.title}</strong>
+      <span style="color:var(--mut);font-size:11px">${it.sub}</span>
+    </div>`).join("") : "<div style='padding:10px;text-align:center;color:var(--mut);font-size:12px'>No new alerts right now.</div>";
+}
+
+function makeTrackingId(){
+  const d = new Date();
+  const yy = String(d.getFullYear()).slice(-2);
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  const prefix = "IPS" + yy + mm + dd;
+  let maxSeq = 1000;
+  DB.parcels.forEach(p => {
+    if(p.id && p.id.startsWith(prefix)){
+      const num = parseInt(p.id.slice(prefix.length), 10);
+      if(!isNaN(num) && num > maxSeq) maxSeq = num;
+    }
+  });
+  return prefix + (maxSeq + 1);
+}
+
+function playAlertTone(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.22, 0.44].forEach((delay, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(idx === 2 ? 1046.5 : 880, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.18);
+    });
+  }catch(e){}
+}
+
+function testAlertSound(){
+  playAlertTone();
+  alert("🔔 Pickup Alert Sound Active! New pickup requests will ring automatically for staff.");
+}
+
+async function sha256(str){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function saveSession(){
+  if(ME && AUTH_TOKEN){
+    localStorage.setItem("IPS_Session", JSON.stringify(ME));
+    localStorage.setItem("IPS_Token", AUTH_TOKEN);
+  } else {
+    localStorage.removeItem("IPS_Session");
+    localStorage.removeItem("IPS_Token");
+    AUTH_TOKEN = "";
+  }
+}
+
+async function loadSession(){
+  try{
+    const s = localStorage.getItem("IPS_Session");
+    const t = localStorage.getItem("IPS_Token");
+    if(s && t){
+      ME = JSON.parse(s);
+      AUTH_TOKEN = t;
+      applyRoleAccess();
+      const res = await fetch(SCRIPT_URL, { method:"POST", body:JSON.stringify({action:"verify", token:t}) });
+      const data = await res.json();
+      if(data && data.ok){ ME = data.me; saveSession(); applyRoleAccess(); }
+      else { logoutUser(); }
+    }
+  }catch(e){}
+}
+function saveLocal(isPublic){
+  DB.updatedAt = Date.now();
+  localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
+  pushCloud(isPublic);
+}
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem("IPS_Live_Data");
+    if(raw){
+      const parsed = JSON.parse(raw);
+      DB = Object.assign({updatedAt:0,notice:"",customLogo:"",ads:[],stdRate:150,platFee:10,pkgFee:20,expressRate:250,rtoFee:50,codPct:2,waApiUrl:"",cities:DEFAULT_CITIES,users:[],parcels:[],pickups:[],attendance:[],reviews:[],expenses:[],payrollAdj:{}}, parsed);
+      if(!Array.isArray(DB.expenses)) DB.expenses = [];
+      if(!Array.isArray(DB.ads)) DB.ads = [];
+    }
+  }catch(e){}
+}
+
+async function syncFromCloud(){
+  const badge = document.getElementById("syncBadge");
+  badge.textContent = "⏳ Syncing...";
+  try{
+    const res = await fetch(SCRIPT_URL + "?t=" + Date.now() + (AUTH_TOKEN ? "&token=" + encodeURIComponent(AUTH_TOKEN) : ""));
+    const data = await res.json();
+    if(data && typeof data === "object"){
+      const cloud = data.IPS_Live_Data ? (typeof data.IPS_Live_Data === "string" ? JSON.parse(data.IPS_Live_Data) : data.IPS_Live_Data) : data;
+      if(cloud && (cloud.parcels || cloud.users || cloud.cities)){
+        if(!DB.updatedAt || (cloud.updatedAt && cloud.updatedAt >= DB.updatedAt)){
+          DB = Object.assign(DB, cloud);
+          if(!Array.isArray(DB.expenses)) DB.expenses = [];
+          if(!Array.isArray(DB.ads)) DB.ads = [];
+          localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
+        }
+      }
+    }
+    badge.textContent = "☁ Cloud Synced ✓";
+  }catch(e){
+    badge.textContent = "☁ Offline / Local Ready";
+  }
+  refreshAllUI();
+}
+
+async function pushCloud(isPublic){
+  try{
+    await fetch(SCRIPT_URL, {
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"save", token:AUTH_TOKEN, publicAction:!!isPublic, IPS_Live_Data:DB})
+    });
+  }catch(e){}
+}
+
+function installPWA(){
+  alert("To install IPS App: Open Browser Menu and select Add to Home Screen");
+}
+
+function showTab(id, btn){
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.add("hidden"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById(id).classList.remove("hidden");
+  if(btn) btn.classList.add("active");
+}
+
+function quickHeroTrack(){
+  const val = document.getElementById("heroTrkInput").value.trim();
+  if(!val) return alert("Please enter a Tracking ID!");
+  document.getElementById("trkInput").value = val;
+  showTab("tTrack", document.querySelector("[data-tab='tTrack']"));
+  trackParcel();
+}
+
+function runRateCalc(){
+  const out = document.getElementById("calcOutput");
+  if(!out) return;
+  const mode = document.getElementById("calcMode").value;
+  const tier = document.getElementById("calcTier").value;
+  const rawCod = Number(document.getElementById("calcCod").value) || 0;
+  const cod = (mode === "COD" || (mode === "EXPRESS" && rawCod > 0)) ? rawCod : 0;
+  const isCodOrder = cod > 0;
+  const hasPkg = document.getElementById("calcPkg").value === "1";
+
+  const delRate = mode === "EXPRESS" ? Number(DB.expressRate ?? 250) : (tier === "vip" ? 130 : Number(DB.stdRate ?? 150));
+  const platFee = Number(DB.platFee ?? 10);
+  const pkgFee = hasPkg ? Number(DB.pkgFee ?? 20) : 0;
+  const codFee = (isCodOrder && tier !== "new") ? Math.round(cod * (Number(DB.codPct ?? 2)/100)) : 0;
+  const totalCharges = delRate + platFee + pkgFee + codFee;
+  const netReceivable = isCodOrder ? (cod - totalCharges) : 0;
+
+  out.innerHTML = `
+    <div style="font-size:13px;color:#FDE68A;font-weight:800;margin-bottom:6px">&#128202; Estimated Fee &amp; Payout Breakdown</div>
+    <div style="font-size:12.5px;line-height:1.7">
+      <div>Delivery Charge: <strong>Rs. ${delRate}</strong></div>
+      <div>Platform Fee: <strong>Rs. ${platFee}</strong></div>
+      <div>Packaging Fee: <strong>Rs. ${pkgFee}</strong></div>
+      <div>COD Handling Fee (${tier==='new'?'0% Welcome Offer':(DB.codPct ?? 2)+'%'}): <strong>Rs. ${codFee}</strong></div>
+      <hr style="border-color:rgba(255,255,255,.2);margin:6px 0">
+      <div>Total Service Charges: <strong>Rs. ${totalCharges}</strong></div>
+      ${isCodOrder ? `<div style="font-size:16px;color:#86EFAC;margin-top:4px"><strong>24h Net COD Payout to You: Rs. ${netReceivable}</strong></div>` : `<div style="font-size:13px;color:#FDE68A;margin-top:4px">Prepaid / Non-COD Shipment</div>`}
+    </div>`;
+}
+
+function openAuthModal(){
+  document.getElementById("authModal").classList.remove("hidden");
+  switchAuthTab("login");
+}
+
+function openRegDirect(defaultRole){
+  document.getElementById("authModal").classList.remove("hidden");
+  switchAuthTab("reg");
+  if(defaultRole){
+    document.getElementById("rgRole").value = defaultRole;
+    toggleRegFields();
+  }
+}
+
+function closeAuthModal(){
+  document.getElementById("authModal").classList.add("hidden");
+}
+
+function switchAuthTab(mode){
+  document.getElementById("authLoginBox").classList.toggle("hidden", mode!=="login");
+  document.getElementById("authRegBox").classList.toggle("hidden", mode!=="reg");
+  if(mode==="reg"){ TEMP_DOCS = {}; toggleRegFields(); }
+}
+
+function toggleRegFields(){
+  const r = document.getElementById("rgRole").value;
+  const isMerchant = (r === "Seller" || r === "Courier Partner");
+  document.getElementById("rgExtraLbl").textContent = (r==="Seller") ? "Store / Brand Name *" : (r==="Courier Partner" ? "Courier Company Name *" : (r==="Rider" ? "Bike Model & Number Plate *" : "Branch / Hub Area *"));
+  document.getElementById("docBikeWrap").classList.toggle("hidden", r!=="Rider");
+  document.getElementById("docPoliceWrap").classList.toggle("hidden", isMerchant);
+}
+
+function compressImage(file, maxW, cb){
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const c = document.createElement("canvas");
+      c.width = img.width * scale;
+      c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL("image/jpeg", 0.72));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleDocUpload(input, key){
+  if(input.files && input.files[0]){
+    compressImage(input.files[0], 300, dataUrl => { TEMP_DOCS[key] = dataUrl; });
+  }
+}
+
+function captureProofPhoto(input){
+  if(input.files && input.files[0]){
+    compressImage(input.files[0], 320, dataUrl => { TEMP_PROOF = dataUrl; });
+  }
+}
+
+function uploadCustomLogo(input){
+  if(input.files && input.files[0]){
+    compressImage(input.files[0], 320, dataUrl => {
+      DB.customLogo = dataUrl;
+      saveLocal(false);
+      refreshAllUI();
+      alert("Custom IPS Logo updated & synced!");
+    });
+  }
+}
+
+function handleAdUpload(input){
+  const st = document.getElementById("adUploadStatus");
+  if(input.files && input.files[0]){
+    st.style.color = "var(--navy)";
+    st.textContent = "⏳ Compressing Ad Image...";
+    compressImage(input.files[0], 480, dataUrl => {
+      TEMP_AD_IMG = dataUrl;
+      st.style.color = "var(--ok)";
+      st.textContent = "✓ Ad Picture Ready! Click '+ Add Picture Ad' button.";
+    });
+  }
+}
+
+function saveNewAd(){
+  if(!ME || ME.role!=="Admin") return alert("Only Master Admin can manage ads!");
+  if(!Array.isArray(DB.ads)) DB.ads = [];
+  if(DB.ads.length >= 5) return alert("Maximum 5 Picture Ads allowed! Please delete an old ad first to add a new one.");
+  if(!TEMP_AD_IMG) return alert("Please select a picture file first!");
+  const title = document.getElementById("adTitleInput").value.trim();
+  const link = document.getElementById("adLinkInput").value.trim();
+  DB.ads.push({
+    id: "AD-" + Date.now().toString().slice(-5),
+    img: TEMP_AD_IMG,
+    title: title,
+    link: link
+  });
+  TEMP_AD_IMG = "";
+  document.getElementById("adImgInput").value = "";
+  document.getElementById("adTitleInput").value = "";
+  document.getElementById("adLinkInput").value = "";
+  document.getElementById("adUploadStatus").textContent = "✓ Picture Ad Published & Synced!";
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function deleteAd(adId){
+  if(!ME || ME.role!=="Admin") return;
+  if(!confirm("Remove this Picture Ad from the website?")) return;
+  DB.ads = (DB.ads||[]).filter(a=>a.id!==adId);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function moveAd(idx, dir){
+  if(!ME || ME.role!=="Admin" || !Array.isArray(DB.ads)) return;
+  const target = idx + dir;
+  if(target < 0 || target >= DB.ads.length) return;
+  const tmp = DB.ads[idx];
+  DB.ads[idx] = DB.ads[target];
+  DB.ads[target] = tmp;
+  saveLocal(false);
+  refreshAllUI();
+}
+async function doLogin(){
+  const u = document.getElementById("lgUser").value.trim();
+  const p = document.getElementById("lgPass").value.trim();
+  const err = document.getElementById("lgErr");
+  if(!u || !p){ err.textContent = "Enter Username & Password!"; return; }
+  err.textContent = "Verifying securely...";
+  const hash = await sha256(p);
+  try{
+    const res = await fetch(SCRIPT_URL, { method:"POST", body:JSON.stringify({action:"login", user:u, passHash:hash}) });
+    const data = await res.json();
+    if(!data.ok){ err.textContent = data.err || "Invalid Username or Password!"; return; }
+    ME = data.me;
+    AUTH_TOKEN = data.token;
+    saveSession();
+    document.getElementById("lgUser").value = "";
+    document.getElementById("lgPass").value = "";
+    err.textContent = "";
+    closeAuthModal();
+    applyRoleAccess();
+    syncFromCloud();
+  }catch(e){
+    err.textContent = "Network error! Check internet connection.";
+  }
+}
+
+function logoutUser(){
+  ME = null;
+  saveSession();
+  stopScanner();
+  applyRoleAccess();
+  showTab("tHome", document.querySelector("[data-tab='tHome']"));
+}
+
+function populateScanStatusByRole(){
+  const sel = document.getElementById("scStat");
+  if(!sel || !ME) return;
+  const roleOptions = {
+    "Booking Officer": [
+      {val:"Picked Up", txt:"2. Picked Up"},
+      {val:"At City Booking Office", txt:"3. Handed Over to Booking Office"},
+      {val:"Dispatched to Pirwadhai Hub", txt:"4. Dispatched to Pirwadhai Hub"},
+      {val:"RTO Returned to Seller", txt:"10. RTO Returned to Seller (FINAL LOCK)"}
+    ],
+    "Rider": [
+      {val:"Picked Up", txt:"2. Picked Up"},
+      {val:"At City Booking Office", txt:"3. Handed Over to Booking Office"},
+      {val:"Dispatched to Pirwadhai Hub", txt:"4. Dispatched to Pirwadhai Hub"},
+      {val:"Out for Delivery", txt:"6. Out for Delivery"},
+      {val:"Delivery Delayed (Emergency / Weather)", txt:"7. Delivery Delayed (Rain / Emergency)"},
+      {val:"Delivered", txt:"8. Delivered (FINAL LOCK)"},
+      {val:"RTO Initiated", txt:"9. RTO Initiated (Compulsory Reason)"}
+    ],
+    "Hub Manager": [
+      {val:"In-Hub (Pirwadhai)", txt:"5. In-Hub (Pirwadhai)"},
+      {val:"Out for Delivery", txt:"6. Out for Delivery"},
+      {val:"Delivery Delayed (Emergency / Weather)", txt:"7. Delivery Delayed (Rain / Emergency)"},
+      {val:"RTO Initiated", txt:"9. RTO Initiated (Compulsory Reason)"},
+      {val:"RTO Returned to Seller", txt:"10. RTO Returned to Seller (FINAL LOCK)"}
+    ],
+    "Admin": [
+      {val:"Picked Up", txt:"2. Picked Up"},
+      {val:"At City Booking Office", txt:"3. Handed Over to Booking Office"},
+      {val:"Dispatched to Pirwadhai Hub", txt:"4. Dispatched to Pirwadhai Hub"},
+      {val:"In-Hub (Pirwadhai)", txt:"5. In-Hub (Pirwadhai)"},
+      {val:"Out for Delivery", txt:"6. Out for Delivery"},
+      {val:"Delivery Delayed (Emergency / Weather)", txt:"7. Delivery Delayed (Rain / Emergency)"},
+      {val:"Delivered", txt:"8. Delivered (FINAL LOCK)"},
+      {val:"RTO Initiated", txt:"9. RTO Initiated (Compulsory Reason)"},
+      {val:"RTO Returned to Seller", txt:"10. RTO Returned to Seller (FINAL LOCK)"}
+    ]
+  };
+  const opts = roleOptions[ME.role] || [];
+  sel.innerHTML = opts.map(o=>`<option value="${o.val}">${o.txt}</option>`).join("");
+  toggleScanBoxes();
+}
+
+function applyRoleAccess(){
+  const loggedIn = !!ME;
+  document.getElementById("btnOpenAuth").classList.toggle("hidden", loggedIn);
+  document.getElementById("btnOpenRegTop").classList.toggle("hidden", loggedIn);
+  document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
+  document.getElementById("publicHero").classList.toggle("hidden", loggedIn);
+  document.getElementById("publicFooter").classList.toggle("hidden", loggedIn);
+  document.querySelectorAll(".pub-tab").forEach(el=>el.classList.toggle("hidden", loggedIn));
+
+  const chip = document.getElementById("userChip");
+  chip.classList.toggle("hidden", !loggedIn);
+  if(loggedIn) chip.textContent = ME.name + " (" + ME.role + " - " + ME.city + ")";
+
+  const isStaff = loggedIn && ["Admin","Hub Manager","Booking Officer","Rider"].includes(ME.role);
+  const isHubOrAdmin = loggedIn && ["Admin","Hub Manager"].includes(ME.role);
+  const isAdmin = loggedIn && ME.role === "Admin";
+  const isSellerOrPartner = loggedIn && ["Seller","Courier Partner"].includes(ME.role);
+
+  document.getElementById("staffAttBar").classList.toggle("hidden", !isStaff);
+  document.querySelectorAll(".role-tab").forEach(el=>el.classList.toggle("hidden", !loggedIn));
+  document.querySelectorAll(".staff-only").forEach(el=>el.classList.toggle("hidden", !isStaff));
+  document.querySelectorAll(".hub-admin-only").forEach(el=>el.classList.toggle("hidden", !isHubOrAdmin));
+  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden", !isAdmin));
+  const selBox = document.getElementById("sellerAccountSummary");
+  if(selBox) selBox.classList.toggle("hidden", !isSellerOrPartner);
+
+  const gBox = document.getElementById("roleGuideBox");
+  if(!loggedIn){
+    gBox.classList.add("hidden");
+  } else {
+    gBox.classList.remove("hidden");
+    const guides = {
+      Seller: "<b>Seller Guide / سیلر رہنمائی:</b> Book parcels under 1KG, print A4 (4-Up) or 4&times;6 labels, and view your complete COD balance &amp; statement in the Parcels &amp; Account tab.",
+      "Courier Partner": "<b>Courier Partner Guide / پارٹنر کمپنی رہنمائی:</b> Book your Islamabad/Rawalpindi parcels at your approved B2B partner rate, print A4/4&times;6 barcode labels, and check your full account statement.",
+      Rider: ["Islamabad","Rawalpindi"].includes(ME.city)
+        ? "<b>Twin Cities Rider (ISB/RWP):</b> Accept pickups (Rs. 100 bonus on Express 30-Min), handover to Office/Hub, or deliver assigned parcels."
+        : "<b>Outstation Rider ("+ME.city+"):</b> Accept "+ME.city+" pickups (Rs. 100 bonus on Express), book parcels &amp; Dispatch to Pirwadhai Hub or Booking Office.",
+      "Booking Officer": ["Islamabad","Rawalpindi"].includes(ME.city)
+        ? "<b>Officer Guide (ISB/RWP):</b> Book counter parcels, accept Express pickups (Rs. 100 bonus), receive from Riders &amp; dispatch to Hub."
+        : "<b>Outstation Officer ("+ME.city+"):</b> Book parcels, accept Express pickups (Rs. 100 bonus), dispatch to Hub &amp; handover RTO returns.",
+      "Hub Manager": "<b>Hub Manager Guide / حب مینیجر:</b> Receive parcels at Pirwadhai Hub, assign delivery riders, and manage delays/RTO.",
+      Admin: "<b>CEO Master Control:</b> Full separate fee revenue, expenses &amp; net profit, seller/partner receipts, rider cash sheet, daily report printing &amp; Vault security."
+    };
+    gBox.innerHTML = guides[ME.role] || "";
+    if(isSellerOrPartner){
+      document.getElementById("bkSender").value = ME.extra || ME.name;
+      document.getElementById("bkSPhone").value = ME.phone || "";
+    }
+    populateScanStatusByRole();
+    const defaultTab = ME.role === "Admin" ? "tAdmin" : (ME.role === "Rider" ? "tRadar" : (ME.role === "Hub Manager" ? "tRadar" : "tBook"));
+    showTab(defaultTab, document.querySelector(`[data-tab='${defaultTab}']`));
+  }
+  refreshAllUI();
+}async function submitFreeReg(){
+  const role = document.getElementById("rgRole").value;
+  const isMerchant = (role === "Seller" || role === "Courier Partner");
+  const uObj = {
+    id: "USR-" + Date.now().toString().slice(-5),
+    role: role,
+    name: document.getElementById("rgName").value.trim(),
+    phone: document.getElementById("rgPhone").value.trim(),
+    cnic: document.getElementById("rgCnic").value.trim(),
+    city: document.getElementById("rgCity").value,
+    extra: document.getElementById("rgExtra").value.trim(),
+    payMethod: document.getElementById("rgPayMethod").value.trim(),
+    payAcc: document.getElementById("rgPayAcc").value.trim(),
+    addr: document.getElementById("rgAddr").value.trim(),
+    user: document.getElementById("rgUser").value.trim(),
+    passHash: await sha256(document.getElementById("rgPass").value.trim()),
+    docs: Object.assign({}, TEMP_DOCS),
+    customDelRate: 0,
+    policeVerified: false,
+    rejectReason: "",
+    status: "Pending",
+    createdAt: new Date().toISOString().slice(0,10)
+  };
+  const msg = document.getElementById("rgMsg");
+  if(!uObj.name || !uObj.phone || !uObj.cnic || !uObj.user || !document.getElementById("rgPass").value.trim() || !uObj.addr){
+    msg.style.color = "var(--err)"; msg.textContent = "Please fill all required (*) fields!"; return;
+  }
+  if(!uObj.docs.cnicFront || !uObj.docs.cnicBack || !uObj.docs.selfie){
+    msg.style.color = "var(--err)"; msg.textContent = "CNIC Front, CNIC Back & Live Selfie are compulsory!"; return;
+  }
+  if(role==="Rider" && !uObj.docs.bikeDoc){
+    msg.style.color = "var(--err)"; msg.textContent = "Driving License / Bike Book is compulsory for Riders!"; return;
+  }
+  if(!isMerchant && !uObj.docs.policeCert){
+    msg.style.color = "var(--err)"; msg.textContent = "Police Character Certificate is compulsory for Staff!"; return;
+  }
+  if(DB.users.some(x=>x.user===uObj.user || x.phone===uObj.phone || x.cnic===uObj.cnic)){
+    msg.style.color = "var(--err)"; msg.textContent = "Username, Mobile, or CNIC already registered!"; return;
+  }
+  DB.users.push(uObj);
+  saveLocal(true);
+  ["rgName","rgPhone","rgCnic","rgExtra","rgPayMethod","rgPayAcc","rgAddr","rgUser","rgPass"].forEach(id=>document.getElementById(id).value="");
+  TEMP_DOCS = {};
+  msg.style.color = "var(--ok)";
+  msg.textContent = "✓ Free Registration submitted! Admin will review shortly.";
+}
+
+function populateCityDropdowns(){
+  const puCities = DB.cities.filter(c=>c.pickup);
+  const delCities = DB.cities.filter(c=>c.delivery);
+  const fill = (id, list) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const prev = el.value;
+    el.innerHTML = list.map(c=>`<option value="${c.name}">${c.name}</option>`).join("");
+    if(prev && list.some(c=>c.name===prev)) el.value = prev;
+  };
+  fill("puCity", puCities);
+  fill("puDest", delCities);
+  fill("bkDest", delCities);
+  fill("rgCity", DB.cities);
+  fill("rainCitySel", DB.cities);
+
+  const homeGrid = document.getElementById("homeCitiesGrid");
+  const homeCnt = document.getElementById("homeCityCount");
+  if(homeGrid){
+    if(homeCnt) homeCnt.textContent = DB.cities.length + " Active Cities";
+    homeGrid.innerHTML = DB.cities.map(c=>`
+      <div style="background:#F8FAFC;border:1px solid var(--bdr);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:13px;color:var(--navy)">&#128205; ${c.name}</strong>
+        <span style="font-size:10.5px">
+          ${c.pickup ? '<span class="badge b-ok">Pickup</span>' : ''}
+          ${c.delivery ? '<span class="badge b-info">Delivery</span>' : ''}
+        </span>
+      </div>`).join("");
+  }
+
+  const bkOrig = document.getElementById("bkOrig");
+  if(bkOrig){
+    if(ME && ["Seller","Courier Partner","Booking Officer"].includes(ME.role)){
+      bkOrig.innerHTML = `<option value="${ME.city}">${ME.city} (Locked)</option>`;
+    } else {
+      fill("bkOrig", puCities);
+    }
+  }
+  const optS = document.getElementById("optStandard");
+  const optE = document.getElementById("optExpress");
+  const optP = document.getElementById("optPkgYes");
+  if(optS) optS.textContent = `Standard Same-Day Pickup — Rs. ${DB.stdRate ?? 150} (نارمل پک اپ)`;
+  if(optE) optE.textContent = `Express 30-Min Urgent Pickup — Rs. ${DB.expressRate ?? 250} (فوری 30 منٹ پک اپ)`;
+  if(optP) optP.textContent = `IPS Flyer Bag — Rs. ${DB.pkgFee ?? 20} (کمپنی فلائر بیگ)`;
+}
+
+function capturePickupGPS(){
+  const txt = document.getElementById("puGpsTxt");
+  if(!navigator.geolocation){ txt.textContent = "GPS not supported on this device."; return; }
+  txt.textContent = "⏳ Getting live GPS location...";
+  navigator.geolocation.getCurrentPosition(pos => {
+    TEMP_GPS = pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+    txt.textContent = "✓ Live GPS Location Attached (" + TEMP_GPS + ")";
+  }, () => {
+    txt.textContent = "Location permission denied — address will be used for Maps.";
+  }, {timeout:8000});
+}
+
+function getMapsLink(gps, addr, city){
+  if(gps) return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(gps);
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((addr||"") + ", " + (city||"Pakistan"));
+}
+
+function submitPublicPickup(){
+  const req = {
+    id: "REQ-" + Math.floor(1000 + Math.random()*9000),
+    name: document.getElementById("puName").value.trim(),
+    phone: document.getElementById("puPhone").value.trim(),
+    city: document.getElementById("puCity").value,
+    dest: document.getElementById("puDest").value,
+    type: document.getElementById("puType").value,
+    rate: document.getElementById("puType").value === "express" ? Number(DB.expressRate ?? 250) : Number(DB.stdRate ?? 150),
+    qty: Number(document.getElementById("puQty").value) || 1,
+    addr: document.getElementById("puAddr").value.trim(),
+    recName: document.getElementById("puRecName").value.trim(),
+    recPhone: document.getElementById("puRecPhone").value.trim(),
+    recAddr: document.getElementById("puRecAddr").value.trim(),
+    gps: TEMP_GPS,
+    status: "Searching Rider",
+    riderName: "",
+    riderPhone: "",
+    history: [{st:"Searching Rider", at:new Date().toLocaleString(), by:"Customer"}]
+  };
+  if(!req.name || !req.phone || !req.addr || !req.recName || !req.recPhone || !req.recAddr){
+    return alert("Please enter Sender & Receiver Name, Phone, Pickup Address & Delivery Address!");
+  }
+  DB.pickups.unshift(req);
+  saveLocal(true);
+  ["puName","puPhone","puAddr","puRecName","puRecPhone","puRecAddr"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("puQty").value = "1";
+  TEMP_GPS = "";
+  document.getElementById("puGpsTxt").textContent = "";
+  document.getElementById("puMsg").textContent = "✓ Request Sent! ID: " + req.id;
+  const st = document.getElementById("puLiveStatus");
+  st.classList.remove("hidden");
+  st.innerHTML = `<strong>&#128225; Live Radar Active (${req.id}):</strong> Broadcasting to IPS riders &amp; officers in <b>${req.city}</b>... Rate: Rs. ${req.rate}/parcel`;
+}
+
+function acceptPickup(reqId){
+  if(!ME) return;
+  const r = DB.pickups.find(x=>x.id===reqId);
+  if(!r || r.status !== "Searching Rider") return alert("Already accepted!");
+  r.status = "Rider Assigned";
+  r.riderName = ME.name;
+  r.riderPhone = ME.phone || "0319-9799676";
+  r.history.push({st:"Accepted by "+ME.name+" ("+ME.role+")", at:new Date().toLocaleString(), by:ME.name});
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminCancelPickup(reqId){
+  if(!ME || ME.role!=="Admin") return;
+  if(!confirm("Cancel / Delete pickup request " + reqId + "?")) return;
+  DB.pickups = DB.pickups.filter(x=>x.id!==reqId);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminAssignPickup(reqId, riderName){
+  if(!ME || ME.role!=="Admin" || !riderName) return;
+  const r = DB.pickups.find(x=>x.id===reqId);
+  const rd = DB.users.find(u=>u.name===riderName);
+  if(!r) return;
+  r.status = "Rider Assigned";
+  r.riderName = riderName;
+  r.riderPhone = (rd && rd.phone) ? rd.phone : "0319-9799676";
+  r.history.push({st:"Admin Assigned to "+riderName, at:new Date().toLocaleString(), by:ME.name});
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function convertPickupToParcel(reqId){
+  const r = DB.pickups.find(x=>x.id===reqId);
+  if(!r) return;
+  const isExp = (r.type === "express");
+  const bonus = isExp ? 100 : 0;
+  const netDel = Math.max(0, (Number(r.rate ?? 150)) - bonus);
+  const p = {
+    id: makeTrackingId(),
+    mode: isExp ? "Express 30-Min Pickup" : "Walk-in Cash",
+    orig: r.city,
+    dest: r.dest,
+    sender: r.name,
+    sPhone: r.phone,
+    rec: r.recName || ("Recipient (" + r.dest + ")"),
+    rPhone: r.recPhone || r.phone,
+    addr: r.recAddr || r.addr,
+    gps: r.gps || "",
+    wt: 0.5,
+    cod: 0,
+    codFee: 0,
+    delFee: netDel,
+    platFee: 0,
+    pkgFee: 0,
+    expressBonus: bonus,
+    pickupAcceptedBy: ME ? ME.name : r.riderName,
+    bookedBy: ME ? ME.name : r.riderName,
+    rtoFee: 0,
+    rtoReason: "",
+    delayReason: "",
+    proofImg: "",
+    netSeller: 0,
+    status: "Picked Up",
+    rider: ME ? ME.name : r.riderName,
+    cashCollected: true,
+    sellerPaid: true,
+    date: new Date().toISOString().slice(0,10),
+    history: [{st:"Picked Up (From "+r.id+(bonus?" | Rs.100 Express Bonus":"")+")", at:new Date().toLocaleString(), by:ME?ME.name:"Staff"}]
+  };
+  r.status = "Converted to " + p.id;
+  DB.parcels.unshift(p);
+  saveLocal(false);
+  sendWhatsApp(p.id, "REC", true);
+  sendWhatsApp(p.id, "SENDER", true);
+  alert("Converted to Parcel " + p.id + (bonus ? " (+Rs. 100 Express Bonus credited to you!)" : ""));
+  refreshAllUI();
+}
+function isSellerFreeOffer(sellerName){
+  const sellerParcels = DB.parcels.filter(x=>x.sender===sellerName);
+  const rtoCount = sellerParcels.filter(x=>x.status.startsWith("RTO")).length;
+  const thisMonth = new Date().toISOString().slice(0,7);
+  const monthCount = sellerParcels.filter(x=>x.date && x.date.startsWith(thisMonth)).length;
+  const u = DB.users.find(x=>x.name===sellerName || x.extra===sellerName);
+  let within15Days = false;
+  if(u && u.createdAt){
+    const diff = (Date.now() - new Date(u.createdAt).getTime()) / (1000*3600*24);
+    within15Days = diff <= 15;
+  }
+  const customRate = (u && Number(u.customDelRate) > 0) ? Number(u.customDelRate) : 0;
+  return { freeRto: (rtoCount < 10 || monthCount >= 500), freeCod: within15Days, customRate: customRate };
+}
+
+function createParcel(){
+  const wt = parseFloat(document.getElementById("bkWt").value) || 0.5;
+  if(wt > 1.0) return alert("Only parcels Under 1KG (max 1.0 KG) are allowed!");
+  const mode = document.getElementById("bkMode").value;
+  const sender = document.getElementById("bkSender").value.trim();
+  const cod = mode === "Seller COD" ? (Number(document.getElementById("bkCod").value)||0) : 0;
+  const offer = isSellerFreeOffer(sender);
+  const codFee = (mode === "Seller COD" && !offer.freeCod) ? Math.round(cod * (Number(DB.codPct ?? 2)/100)) : 0;
+  const delFee = offer.customRate > 0 ? offer.customRate : Number(DB.stdRate ?? 150);
+  const platFee = Number(DB.platFee ?? 10);
+  const pkgFee = document.getElementById("bkPkg").value === "1" ? Number(DB.pkgFee ?? 20) : 0;
+  const p = {
+    id: makeTrackingId(),
+    mode: mode,
+    orig: document.getElementById("bkOrig").value,
+    dest: document.getElementById("bkDest").value,
+    sender: sender,
+    sPhone: document.getElementById("bkSPhone").value.trim(),
+    rec: document.getElementById("bkRec").value.trim(),
+    rPhone: document.getElementById("bkRPhone").value.trim(),
+    addr: document.getElementById("bkAddr").value.trim(),
+    gps: "",
+    wt: wt,
+    cod: cod,
+    codFee: codFee,
+    delFee: delFee,
+    platFee: platFee,
+    pkgFee: pkgFee,
+    expressBonus: 0,
+    pickupAcceptedBy: "",
+    bookedBy: ME ? ME.name : "Staff",
+    rtoFee: 0,
+    rtoReason: "",
+    delayReason: "",
+    proofImg: "",
+    netSeller: mode === "Seller COD" ? (cod - codFee - delFee - platFee - pkgFee) : 0,
+    status: "Booked",
+    rider: ME && ME.role==="Rider" ? ME.name : "",
+    cashCollected: false,
+    sellerPaid: false,
+    date: new Date().toISOString().slice(0,10),
+    history: [{st:"Booked", at:new Date().toLocaleString(), by:ME?ME.name:"Staff"}]
+  };
+  if(!p.sender || !p.rec || !p.rPhone || !p.addr) return alert("Please fill all required parcel fields!");
+  DB.parcels.unshift(p);
+  saveLocal(false);
+  sendWhatsApp(p.id, "REC", true);
+  sendWhatsApp(p.id, "SENDER", true);
+  if(!ME || !["Seller","Courier Partner"].includes(ME.role)){
+    document.getElementById("bkSender").value = "";
+    document.getElementById("bkSPhone").value = "";
+  }
+  document.getElementById("bkCod").value = "0";
+  document.getElementById("bkPkg").value = "0";
+  document.getElementById("bkRec").value = "";
+  document.getElementById("bkRPhone").value = "";
+  document.getElementById("bkAddr").value = "";
+  alert("Parcel Booked! Tracking ID: " + p.id + (offer.customRate > 0 ? " (Custom Rate Rs. " + offer.customRate + " applied)" : ""));
+  refreshAllUI();
+}
+
+function toggleCodInput(){
+  document.getElementById("bkCod").disabled = (document.getElementById("bkMode").value !== "Seller COD");
+}
+
+function toggleScanBoxes(){
+  const st = document.getElementById("scStat").value;
+  document.getElementById("rtoReasonWrap").classList.toggle("hidden", st !== "RTO Initiated");
+  document.getElementById("delayReasonWrap").classList.toggle("hidden", st !== "Delivery Delayed (Emergency / Weather)");
+}
+
+function updateParcelStatus(id, newSt, reason, proofImg){
+  const p = DB.parcels.find(x=>x.id===id);
+  if(!p) return alert("Parcel not found!");
+  const isAdmin = ME && ME.role === "Admin";
+
+  if(!isAdmin){
+    if(p.status === "Delivered" || p.status === "RTO Returned to Seller"){
+      return alert("FINAL LOCK: Delivered or RTO Returned parcels cannot be modified. Only Master Admin can unlock.");
+    }
+    const isDelayed = (p.status === "Delivery Delayed (Emergency / Weather)");
+    const curIdx = STATUS_FLOW.indexOf(p.status);
+    const nextIdx = STATUS_FLOW.indexOf(newSt);
+    if(!isDelayed && nextIdx <= curIdx){
+      return alert("STRICT ONE-WAY LOCK: Cannot reverse or re-apply '" + newSt + "' after '" + p.status + "'.");
+    }
+    if(isDelayed && !["Out for Delivery","Delivered","RTO Initiated"].includes(newSt)){
+      return alert("After Delay, parcel can only move to Out for Delivery, Delivered, or RTO Initiated.");
+    }
+    if(newSt === "RTO Initiated" && !["In-Hub (Pirwadhai)","Out for Delivery","Delivery Delayed (Emergency / Weather)"].includes(p.status)){
+      return alert("RTO Initiated can only be applied from In-Hub, Out for Delivery, or Delayed.");
+    }
+  }
+
+  if(newSt === "Delivery Delayed (Emergency / Weather)"){
+    if(!reason) return alert("Compulsory Delay / Weather Reason must be selected!");
+    p.delayReason = reason;
+  }
+
+  if(newSt === "RTO Initiated"){
+    if(!reason) return alert("Compulsory RTO Reason must be selected!");
+    const offer = isSellerFreeOffer(p.sender);
+    p.rtoReason = reason;
+    p.delFee = 0;
+    p.codFee = 0;
+    p.rtoFee = offer.freeRto ? 0 : Number(DB.rtoFee ?? 50);
+    p.netSeller = -p.rtoFee - (Number(p.platFee)||0) - (Number(p.pkgFee)||0);
+  }
+
+  if(proofImg) p.proofImg = proofImg;
+  p.status = newSt;
+  if(ME && ME.role==="Rider" && ["Out for Delivery","Delivered","Delivery Delayed (Emergency / Weather)"].includes(newSt)) p.rider = ME.name;
+  p.history = p.history || [];
+  p.history.push({st: newSt + (reason ? " ["+reason+"]" : ""), at: new Date().toLocaleString(), by: ME?ME.name:"Staff", proof: proofImg||""});
+  saveLocal(false);
+  refreshAllUI();
+  sendWhatsApp(p.id, "REC", true);
+  sendWhatsApp(p.id, "SENDER", true);
+
+  if(confirm(`Status updated to "${newSt}". Open WhatsApp chat to send manual message too?`)){
+    sendWhatsApp(p.id, "REC", false);
+  }
+}
+
+function quickRiderStatus(id, newSt){
+  let reason = "";
+  if(newSt === "Delivery Delayed (Emergency / Weather)"){
+    reason = prompt("Enter Emergency/Weather Delay Reason (e.g. Heavy Rain, Road Blocked, Bike Breakdown, Customer Rescheduled):", "Heavy Rain / شدید بارش");
+    if(!reason) return alert("Delay reason is compulsory!");
+  }
+  if(newSt === "RTO Initiated"){
+    reason = prompt("Enter RTO Reason (e.g. Customer Refused, Phone Switched Off, Wrong Address):", "Customer Refused / انکار کر دیا");
+    if(!reason) return alert("RTO reason is compulsory!");
+  }
+  updateParcelStatus(id, newSt, reason, TEMP_PROOF);
+  TEMP_PROOF = "";
+}
+
+function applyScanUpdate(){
+  const id = document.getElementById("scId").value.trim().toUpperCase();
+  const st = document.getElementById("scStat").value;
+  const reason = (st === "RTO Initiated") ? document.getElementById("scRtoReason").value : (st === "Delivery Delayed (Emergency / Weather)" ? document.getElementById("scDelayReason").value : "");
+  updateParcelStatus(id, st, reason, TEMP_PROOF);
+  TEMP_PROOF = "";
+  document.getElementById("scId").value = "";
+  const cam = document.getElementById("scProofCam");
+  if(cam) cam.value = "";
+}
+
+function viewProofPhoto(pid){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(!p || !p.proofImg) return alert("No proof photo attached for this parcel.");
+  document.getElementById("docModalTitle").textContent = "Proof Photo: " + p.id + " (" + p.status + ")";
+  document.getElementById("docModalBody").innerHTML = `<img src="${p.proofImg}" style="max-width:100%;border-radius:8px;border:1px solid #ccc">`;
+  document.getElementById("docModal").classList.remove("hidden");
+}
+
+function viewParcelHistory(pid){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(!p) return;
+  document.getElementById("docModalTitle").textContent = "Full Audit Log: " + p.id;
+  const rows = (p.history||[]).map(h=>`<div style="border-bottom:1px solid #eee;padding:6px 0;font-size:13px"><b>${h.st}</b><br><small style="color:var(--mut)">Time: ${h.at} | By: <b>${h.by}</b></small></div>`).join("");
+  document.getElementById("docModalBody").innerHTML = rows || "<p>No log entries.</p>";
+  document.getElementById("docModal").classList.remove("hidden");
+}
+
+function adminUnlockParcel(id){
+  if(!ME || ME.role!=="Admin") return;
+  const p = DB.parcels.find(x=>x.id===id);
+  if(!p) return;
+  p.status = "In-Hub (Pirwadhai)";
+  p.history.push({st:"Admin Emergency Unlock -> In-Hub", at:new Date().toLocaleString(), by:ME.name});
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminEditParcel(id){
+  if(!ME || ME.role!=="Admin") return;
+  const p = DB.parcels.find(x=>x.id===id);
+  if(!p) return;
+  const newCod = prompt("Edit COD Amount (Rs.):", p.cod);
+  if(newCod === null) return;
+  const newDel = prompt("Edit Delivery Fee (Rs.):", p.delFee||0);
+  if(newDel === null) return;
+  const newPlat = prompt("Edit Platform Fee (Rs.):", p.platFee||0);
+  if(newPlat === null) return;
+  const newPhone = prompt("Edit Receiver Phone:", p.rPhone);
+  if(newPhone === null) return;
+  const newAddr = prompt("Edit Receiver Address:", p.addr);
+  if(newAddr === null) return;
+  p.cod = Number(newCod) || 0;
+  p.delFee = Number(newDel) || 0;
+  p.platFee = Number(newPlat) || 0;
+  p.rPhone = newPhone.trim();
+  p.addr = newAddr.trim();
+  if(p.mode === "Seller COD") p.netSeller = p.cod - (p.codFee||0) - (p.delFee||0) - (p.platFee||0) - (p.pkgFee||0);
+  p.history.push({st:"Admin Edited Parcel & Fees", at:new Date().toLocaleString(), by:ME.name});
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminDeleteParcel(id){
+  if(!ME || ME.role!=="Admin") return;
+  if(!confirm("Permanently delete parcel " + id + "?")) return;
+  DB.parcels = DB.parcels.filter(x=>x.id!==id);
+  saveLocal(false);
+  refreshAllUI();
+}function bulkHubAction(mode){
+  if(!ME) return;
+  let count = 0;
+  DB.parcels.forEach(p=>{
+    if(mode==="DISPATCH" && ["Booked","Picked Up","At City Booking Office"].includes(p.status) && (ME.role==="Admin" || p.orig===ME.city)){
+      p.status = "Dispatched to Pirwadhai Hub";
+      p.history.push({st:"Dispatched to Pirwadhai Hub", at:new Date().toLocaleString(), by:ME.name});
+      sendWhatsApp(p.id, "REC", true);
+      sendWhatsApp(p.id, "SENDER", true);
+      count++;
+    }
+    if(mode==="RECEIVE" && ["Admin","Hub Manager"].includes(ME.role) && p.status==="Dispatched to Pirwadhai Hub"){
+      p.status = "In-Hub (Pirwadhai)";
+      p.history.push({st:"In-Hub (Pirwadhai)", at:new Date().toLocaleString(), by:ME.name});
+      sendWhatsApp(p.id, "REC", true);
+      sendWhatsApp(p.id, "SENDER", true);
+      count++;
+    }
+  });
+  saveLocal(false);
+  alert(count + " parcels updated!");
+  refreshAllUI();
+}
+
+function bulkRainDelay(){
+  if(!ME || ME.role!=="Admin") return;
+  const city = document.getElementById("rainCitySel").value;
+  let count = 0;
+  DB.parcels.forEach(p=>{
+    if((p.dest===city || p.orig===city) && p.status==="Out for Delivery"){
+      p.status = "Delivery Delayed (Emergency / Weather)";
+      p.delayReason = "Heavy Rain / Bad Weather / شدید بارش (" + city + ")";
+      p.history.push({st:"Bulk Rain Delay ("+city+")", at:new Date().toLocaleString(), by:ME.name});
+      sendWhatsApp(p.id, "REC", true);
+      sendWhatsApp(p.id, "SENDER", true);
+      count++;
+    }
+  });
+  saveLocal(false);
+  alert(count + " Out-for-Delivery parcels in " + city + " marked as Rain Delayed!");
+  refreshAllUI();
+}
+
+function saveNotice(){
+  if(!ME || ME.role!=="Admin") return;
+  DB.notice = document.getElementById("cfgNotice").value.trim();
+  saveLocal(false);
+  refreshAllUI();
+  alert("Urgent Notice updated!");
+}
+
+function showSellerPayoutSlip(sellerName){
+  const list = DB.parcels.filter(p=>p.sender===sellerName && p.mode==="Seller COD" && p.status==="Delivered" && !p.sellerPaid);
+  if(!list.length) return alert("No unpaid delivered parcels for " + sellerName);
+  const totCod = list.reduce((s,p)=>s+(Number(p.cod)||0),0);
+  const totDel = list.reduce((s,p)=>s+(Number(p.delFee)||0),0);
+  const totPlat = list.reduce((s,p)=>s+(Number(p.platFee)||0),0);
+  const totPkg = list.reduce((s,p)=>s+(Number(p.pkgFee)||0),0);
+  const totCodFee = list.reduce((s,p)=>s+(Number(p.codFee)||0),0);
+  const totNet = list.reduce((s,p)=>s+(Number(p.netSeller)||0),0);
+  const u = DB.users.find(x=>x.name===sellerName || x.extra===sellerName);
+  const accInfo = u ? `${u.payMethod} — ${u.payAcc}` : "On File";
+  const slipTxt = `IPS COD Payout Slip
+Seller/Partner: ${sellerName}
+Date: ${new Date().toISOString().slice(0,10)}
+Parcels: ${list.length}
+Total COD: Rs. ${totCod}
+Delivery Fee: -Rs. ${totDel}
+Platform Fee: -Rs. ${totPlat}
+Packaging Fee: -Rs. ${totPkg}
+COD Fee: -Rs. ${totCodFee}
+Net Transferred: Rs. ${totNet}
+Account: ${accInfo}`;
+  const cleanWa = (u && u.phone) ? u.phone.replace(/[^0-9]/g,"").replace(/^0/,"92") : "";
+  document.getElementById("docModalTitle").textContent = "COD Payout Slip — " + sellerName;
+  document.getElementById("docModalBody").innerHTML = `
+    <div style="border:1.5px solid var(--navy);border-radius:10px;padding:12px;font-size:13px;line-height:1.6">
+      <div><b>Seller / Partner:</b> ${sellerName}</div>
+      <div><b>Payout Account:</b> ${accInfo}</div>
+      <div><b>Delivered Parcels:</b> ${list.length}</div>
+      <hr style="margin:6px 0">
+      <div>Total COD Collected: <b>Rs. ${totCod}</b></div>
+      <div>Delivery Charges: -Rs. ${totDel}</div>
+      <div>Platform Fees: -Rs. ${totPlat}</div>
+      <div>Packaging Fees: -Rs. ${totPkg}</div>
+      <div>COD Handling Fees: -Rs. ${totCodFee}</div>
+      <hr style="margin:6px 0">
+      <div style="font-size:15px;color:var(--ok)"><b>Net Payable Amount: Rs. ${totNet}</b></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      ${cleanWa ? `<a href="https://wa.me/${cleanWa}?text=${encodeURIComponent(slipTxt)}" target="_blank" class="btn btn-ok btn-sm">&#128172; Send Slip on WhatsApp</a>` : ""}
+      <button class="btn btn-navy btn-sm" onclick="settleAllForSeller('${sellerName}');document.getElementById('docModal').classList.add('hidden')">&#9989; Confirm &amp; Mark Paid</button>
+    </div>`;
+  document.getElementById("docModal").classList.remove("hidden");
+}
+
+function settleAllForSeller(sellerName){
+  if(!ME || ME.role!=="Admin") return;
+  if(!confirm("Mark all delivered COD parcels for '" + sellerName + "' as Cash Received & Seller Paid?")) return;
+  DB.parcels.forEach(p=>{
+    if(p.sender===sellerName && p.mode==="Seller COD" && p.status==="Delivered"){
+      p.cashCollected = true;
+      p.sellerPaid = true;
+    }
+  });
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function settleRiderCash(riderName){
+  if(!ME || ME.role!=="Admin") return;
+  if(!confirm("Confirm that '" + riderName + "' has handed over all collected COD cash?")) return;
+  DB.parcels.forEach(p=>{
+    if(p.rider===riderName && p.mode==="Seller COD" && p.status==="Delivered"){
+      p.cashCollected = true;
+    }
+  });
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function downloadBackup(){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"}));
+  a.download = "IPS_Full_Backup_" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+}
+
+function restoreBackup(input){
+  if(!ME || ME.role!=="Admin") return alert("Only Admin can restore backup!");
+  const file = input.files && input.files[0];
+  if(!file) return;
+  if(!confirm("Are you sure? This will restore all data from this backup file to Cloud.")) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data || (!data.parcels && !data.users)) return alert("Invalid backup file!");
+      DB = Object.assign(DB, data);
+      if(!Array.isArray(DB.expenses)) DB.expenses = [];
+      if(!Array.isArray(DB.ads)) DB.ads = [];
+      saveLocal(false);
+      refreshAllUI();
+      alert("✓ Full Backup Restored & Synced to Cloud!");
+    }catch(err){
+      alert("Error reading backup file!");
+    }
+  };
+  reader.readAsText(file);
+  input.value = "";
+}
+
+function assignDeliveryRider(pid, riderName){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(!p || !riderName) return;
+  p.rider = riderName;
+  p.status = "Out for Delivery";
+  p.history.push({st:"Assigned to Rider: "+riderName+" (Out for Delivery)", at:new Date().toLocaleString(), by:ME.name});
+  saveLocal(false);
+  refreshAllUI();
+  sendWhatsApp(p.id, "REC", true);
+  sendWhatsApp(p.id, "SENDER", true);
+}
+
+async function trackParcel(){
+  const q = document.getElementById("trkInput").value.trim().toUpperCase();
+  const box = document.getElementById("trkResult");
+  if(!q) return;
+  box.innerHTML = "<span>⏳ Searching live tracking...</span>";
+  let p = DB.parcels.find(x=>x.id.toUpperCase()===q);
+  let req = DB.pickups.find(x=>x.id.toUpperCase()===q);
+
+  if(!p && !req){
+    try{
+      const res = await fetch(SCRIPT_URL, { method:"POST", body:JSON.stringify({action:"track", id:q}) });
+      const data = await res.json();
+      if(data && data.ok){
+        if(data.type==="parcel") p = data.item;
+        if(data.type==="pickup") req = data.item;
+      }
+    }catch(e){}
+  }
+
+  if(!p){
+    if(req){
+      box.innerHTML = `<div class="card" style="background:#FFFBEB"><b>Pickup ${req.id}</b> — Status: <b>${req.status}</b> (${req.city} &rarr; ${req.dest})<br>Rider: ${req.riderName||"Searching..."}</div>`;
+      return;
+    }
+    box.innerHTML = `<span style="color:var(--err);font-weight:700">No record found for "${q}". Helpline: 0319-9799676</span>`;
+    return;
+  }
+  const histHtml = (p.history||[]).map(h=>`<li><b>${h.st}</b> — <small>${h.at} (${h.by})</small></li>`).join("");
+  box.innerHTML = `<div class="card" style="background:#F8FAFC">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>${p.id} (${p.orig} &rarr; ${p.dest})</strong>
+      <span class="badge b-info">${p.status}</span>
+    </div>
+    <p style="font-size:13px;margin:6px 0"><b>Receiver:</b> ${p.rec} | <b>COD:</b> Rs. ${p.cod}</p>
+    <ul style="padding-left:18px;font-size:12.5px">${histHtml}</ul>
+  </div>`;
+}
+function postReview(){
+  const name = document.getElementById("revName").value.trim();
+  const stars = Number(document.getElementById("revStars").value);
+  const text = document.getElementById("revText").value.trim();
+  if(!name || !text) return alert("Enter Name & Review Comment!");
+  DB.reviews.unshift({id:"REV-"+Date.now().toString().slice(-4), name, stars, text, date:new Date().toLocaleDateString()});
+  saveLocal(true);
+  document.getElementById("revName").value = "";
+  document.getElementById("revText").value = "";
+  refreshAllUI();
+}
+
+function deleteReview(id){
+  DB.reviews = DB.reviews.filter(r=>r.id!==id);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function markAttendance(type){
+  if(!ME) return;
+  const today = new Date().toISOString().slice(0,10);
+  const now = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  let rec = DB.attendance.find(a=>a.user===ME.user && a.date===today);
+  if(type==="IN"){
+    if(rec && rec.timeIn && rec.timeIn !== "-") return alert("Aaj ki hazri pehle se " + rec.timeIn + " par lag chuki hai!");
+    DB.attendance.unshift({date:today, user:ME.user, name:ME.name, role:ME.role, city:ME.city, timeIn:now, timeOut:"-", status:"ONLINE"});
+    alert("Duty Start (Hazri) lag gayi: " + now);
+  } else {
+    if(!rec) return alert("Pehle Duty Start / حاضری lagayein!");
+    if(rec.timeOut && rec.timeOut !== "-") return alert("Aaj ki chutti pehle se lag chuki hai!");
+    rec.timeOut = now; rec.status = "OFFLINE";
+    alert("Duty End (Chutti) lag gayi: " + now);
+  }
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminMarkAttendance(){
+  if(!ME || ME.role!=="Admin") return;
+  const uKey = document.getElementById("admAttUser").value;
+  const dt = document.getElementById("admAttDate").value || new Date().toISOString().slice(0,10);
+  const u = DB.users.find(x=>x.user===uKey);
+  if(!u) return alert("Select a staff member!");
+  if(DB.attendance.some(a=>a.user===uKey && a.date===dt)) return alert("Attendance already exists for this date!");
+  DB.attendance.unshift({date:dt, user:u.user, name:u.name, role:u.role, city:u.city, timeIn:"09:00 AM (Admin)", timeOut:"06:00 PM", status:"OFFLINE"});
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminDeleteAttendance(idx){
+  if(!ME || ME.role!=="Admin") return;
+  if(!confirm("Remove this attendance entry?")) return;
+  DB.attendance.splice(idx, 1);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function addCompanyExpense(){
+  if(!ME || ME.role!=="Admin") return;
+  const title = document.getElementById("expTitle").value.trim();
+  const amt = Number(document.getElementById("expAmt").value) || 0;
+  if(!title || amt <= 0) return alert("Enter valid expense title and amount!");
+  DB.expenses.unshift({id:"EXP-"+Date.now().toString().slice(-5), date:new Date().toISOString().slice(0,10), title, amt, by:ME.name});
+  document.getElementById("expTitle").value = "";
+  document.getElementById("expAmt").value = "";
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function deleteCompanyExpense(id){
+  if(!ME || ME.role!=="Admin") return;
+  DB.expenses = DB.expenses.filter(x=>x.id!==id);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function viewUserDocs(uid){
+  const u = DB.users.find(x=>x.id===uid);
+  if(!u) return;
+  document.getElementById("docModalTitle").textContent = `Documents: ${u.name} (${u.role})`;
+  const d = u.docs || {};
+  const imgTag = (lbl, src) => src ? `<div style="margin-bottom:8px"><b>${lbl}:</b><br><img src="${src}" style="max-width:100%;border:1px solid #ccc;border-radius:6px"></div>` : `<p style="color:var(--err);font-size:12px">${lbl}: Not Uploaded</p>`;
+  document.getElementById("docModalBody").innerHTML =
+    imgTag("CNIC Front", d.cnicFront) + imgTag("CNIC Back", d.cnicBack) + imgTag("Live Selfie", d.selfie) +
+    (u.role==="Rider" ? imgTag("Bike Book / License", d.bikeDoc) : "") +
+    (!["Seller","Courier Partner"].includes(u.role) ? imgTag("Police Character Certificate", d.policeCert) : "");
+  document.getElementById("docModal").classList.remove("hidden");
+}
+
+function setUserStatus(uid, status){
+  const u = DB.users.find(x=>x.id===uid);
+  if(!u) return;
+  if(status==="Rejected" || status==="Suspended"){
+    const r = prompt("Enter Compulsory Reason:", u.rejectReason || "Verification Missing");
+    if(!r) return alert("Reason is mandatory!");
+    u.rejectReason = r;
+  } else { u.rejectReason = ""; }
+  u.status = status;
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adminEditUser(uid){
+  if(!ME || ME.role!=="Admin") return;
+  const u = DB.users.find(x=>x.id===uid);
+  if(!u) return;
+  const newRole = prompt("Edit Role (Seller / Courier Partner / Rider / Booking Officer / Hub Manager):", u.role);
+  if(newRole === null) return;
+  const newCity = prompt("Edit City:", u.city);
+  if(newCity === null) return;
+  const newRate = prompt("Custom Delivery Rate in Rs. (0 = Default Rs. " + (DB.stdRate ?? 150) + "):", u.customDelRate || 0);
+  if(newRate === null) return;
+  if(newRole.trim()) u.role = newRole.trim();
+  if(newCity.trim()) u.city = newCity.trim();
+  u.customDelRate = Number(newRate) || 0;
+  saveLocal(false);
+  refreshAllUI();
+}
+
+async function adminResetUserPass(uid){
+  if(!ME || ME.role!=="Admin") return;
+  const u = DB.users.find(x=>x.id===uid);
+  if(!u) return;
+  const np = prompt("Enter New Password for " + u.name + " (" + u.user + "):");
+  if(!np || !np.trim()) return;
+  u.passHash = await sha256(np.trim());
+  saveLocal(false);
+  alert("✓ Password updated for " + u.name);
+}
+
+function togglePoliceBadge(uid){
+  const u = DB.users.find(x=>x.id===uid);
+  if(u){ u.policeVerified = !u.policeVerified; saveLocal(false); refreshAllUI(); }
+}
+
+function deleteUser(uid){
+  const u = DB.users.find(x=>x.id===uid);
+  if(!u) return;
+  if(u.role === "Admin" || u.user === "admin") return alert("Master Admin account cannot be deleted!");
+  if(!confirm("Permanently delete this user account?")) return;
+  DB.users = DB.users.filter(x=>x.id!==uid);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function addNewCity(){
+  if(!ME || ME.role!=="Admin") return;
+  const inp = document.getElementById("newCityName");
+  const name = inp.value.trim();
+  if(!name) return alert("Please enter a city name!");
+  if(DB.cities.some(c => c.name.toLowerCase() === name.toLowerCase())){
+    return alert("This city already exists in the list!");
+  }
+  DB.cities.push({name: name, pickup: true, delivery: false});
+  inp.value = "";
+  saveLocal(false);
+  refreshAllUI();
+  alert("✓ " + name + " added & synced to cloud!");
+}
+
+function deleteCity(idx){
+  if(!ME || ME.role!=="Admin") return;
+  const cName = DB.cities[idx].name;
+  if(!confirm("Delete '" + cName + "' from active cities list?")) return;
+  DB.cities.splice(idx, 1);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function toggleCity(idx, field){
+  DB.cities[idx][field] = !DB.cities[idx][field];
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function adjustPayroll(userKey, field){
+  const val = Number(prompt(`Enter ${field} amount in Rs.:`, (DB.payrollAdj[userKey]&&DB.payrollAdj[userKey][field])||0));
+  if(isNaN(val)) return;
+  DB.payrollAdj[userKey] = DB.payrollAdj[userKey] || {bonus:0, advance:0};
+  DB.payrollAdj[userKey][field] = val;
+  saveLocal(false);
+  refreshAllUI();
+}
+
+function toggleSettlement(pid, field){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(p){ p[field] = !p[field]; saveLocal(false); refreshAllUI(); }
+}async function saveAdminSettings(){
+  DB.stdRate = Number(document.getElementById("cfgStd").value ?? 150);
+  DB.platFee = Number(document.getElementById("cfgPlat").value ?? 0);
+  DB.pkgFee = Number(document.getElementById("cfgPkg").value ?? 0);
+  DB.expressRate = Number(document.getElementById("cfgExpress").value ?? 250);
+  DB.rtoFee = Number(document.getElementById("cfgRto").value ?? 50);
+  DB.codPct = Number(document.getElementById("cfgCodPct").value ?? 2);
+  DB.waApiUrl = document.getElementById("cfgWaApi").value.trim();
+  const nu = document.getElementById("cfgAdmUser").value.trim();
+  const np = document.getElementById("cfgAdmPass").value.trim();
+  if(nu || np){
+    const newHash = np ? await sha256(np) : "";
+    await fetch(SCRIPT_URL, { method:"POST", body:JSON.stringify({action:"changeAdminPass", token:AUTH_TOKEN, newUser:nu, newHash:newHash}) });
+    document.getElementById("cfgAdmUser").value = "";
+    document.getElementById("cfgAdmPass").value = "";
+  }
+  saveLocal(false);
+  alert("Settings & Vault Credentials Saved!");
+  refreshAllUI();
+}
+
+function startScanner(){
+  if(html5Qr) return;
+  html5Qr = new Html5Qrcode("reader");
+  html5Qr.start({facingMode:"environment"}, {fps:10, qrbox:220}, txt => {
+    document.getElementById("scId").value = txt.trim();
+    stopScanner();
+  }).catch(()=>alert("Camera permission needed or type Tracking ID manually."));
+}
+
+function stopScanner(){
+  if(html5Qr){ html5Qr.stop().then(()=>{html5Qr.clear(); html5Qr=null;}).catch(()=>{html5Qr=null;}); }
+}
+
+function exportCSV(){
+  const nl = String.fromCharCode(10);
+  let csv = "TrackingID,Mode,Origin,Destination,Sender,Receiver,Phone,COD,DeliveryFee,PlatformFee,PackagingFee,CODFee,RTOFee,NetSeller,Status,Reason,Date" + nl;
+  DB.parcels.forEach(p=>{
+    csv += `"${p.id}","${p.mode}","${p.orig}","${p.dest}","${p.sender}","${p.rec}","${p.rPhone}",${p.cod},${p.delFee||0},${p.platFee||0},${p.pkgFee||0},${p.codFee||0},${p.rtoFee||0},${p.netSeller},"${p.status}","${p.delayReason||p.rtoReason||""}","${p.date}"` + nl;
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "IPS_Parcels_Ledger.csv";
+  a.click();
+}
+
+function calcCommission(cnt){
+  if(cnt < 30) return 0;
+  const rate = Math.min(50, 14 + Math.floor((cnt - 30) / 10) * 3);
+  return cnt * rate;
+}
+
+function getScopedParcels(){
+  if(!ME) return [];
+  if(ME.role === "Admin" || ME.role === "Hub Manager") return DB.parcels;
+  if(ME.role === "Seller" || ME.role === "Courier Partner") return DB.parcels.filter(x=>x.sender===ME.name || x.sender===ME.extra);
+  if(ME.role === "Rider"){
+    return DB.parcels.filter(x=>x.rider===ME.name || (x.orig===ME.city && ["Booked","Picked Up"].includes(x.status)));
+  }
+  if(ME.role === "Booking Officer") return DB.parcels.filter(x=>x.orig===ME.city);
+  return [];
+}
+
+function toggleAllLblChecks(master){
+  const boxes = Array.from(document.querySelectorAll(".lbl-chk"));
+  boxes.forEach((b, idx) => { b.checked = master.checked && idx < 4; });
+}
+function refreshAllUI(){
+  const loggedIn = !!ME;
+  if(typeof updateNotifBell === "function") updateNotifBell();
+  if(DB.customLogo) document.getElementById("hdrLogoImg").src = DB.customLogo;
+  const nBar = document.getElementById("urgentNoticeBar");
+  if(loggedIn && DB.notice){ nBar.classList.remove("hidden"); nBar.innerHTML = "&#128226; URGENT NOTICE: " + DB.notice; }
+  else { nBar.classList.add("hidden"); }
+
+  const adsList = Array.isArray(DB.ads) ? DB.ads : [];
+  const pubSec = document.getElementById("publicAdsSection");
+  const pubGrid = document.getElementById("publicAdsGrid");
+  if(pubSec && pubGrid){
+    if(!loggedIn && adsList.length > 0){
+      pubSec.classList.remove("hidden");
+      pubGrid.innerHTML = adsList.map(ad => {
+        const inner = `<img src="${ad.img}" alt="${ad.title||'IPS Promo'}">${ad.title ? `<div class="ad-cap">${ad.title}</div>` : ""}`;
+        return ad.link ? `<a href="${ad.link}" target="_blank" class="ad-slot">${inner}</a>` : `<div class="ad-slot">${inner}</div>`;
+      }).join("");
+    } else {
+      pubSec.classList.add("hidden");
+      pubGrid.innerHTML = "";
+    }
+  }
+
+  const admAds = document.getElementById("adminAdsList");
+  if(admAds){
+    admAds.innerHTML = adsList.length ? adsList.map((ad, idx) => `
+      <div style="border:1px solid var(--bdr);border-radius:10px;padding:8px;background:#F8FAFC">
+        <img src="${ad.img}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px">
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">Ad #${idx+1}: ${ad.title || "(No Caption)"}</div>
+        <div style="font-size:11px;color:var(--mut);margin-bottom:6px;word-break:break-all">${ad.link || "No Link"}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          ${idx > 0 ? `<button class="btn btn-sm btn-out" onclick="moveAd(${idx},-1)">&larr;</button>` : ""}
+          ${idx < adsList.length - 1 ? `<button class="btn btn-sm btn-out" onclick="moveAd(${idx},1)">&rarr;</button>` : ""}
+          <button class="btn btn-sm btn-err" onclick="deleteAd('${ad.id}')">&#128465; Remove</button>
+        </div>
+      </div>`).join("") : "<p style='color:var(--mut);font-size:12.5px'>No picture ads added yet. Upload up to 5 images above.</p>";
+  }
+
+  populateCityDropdowns();
+  if(typeof runRateCalc === "function") runRateCalc();
+  document.getElementById("cfgStd").value = DB.stdRate ?? 150;
+  document.getElementById("cfgPlat").value = DB.platFee ?? 10;
+  document.getElementById("cfgPkg").value = DB.pkgFee ?? 20;
+  document.getElementById("cfgExpress").value = DB.expressRate ?? 250;
+  document.getElementById("cfgRto").value = DB.rtoFee ?? 50;
+  document.getElementById("cfgCodPct").value = DB.codPct ?? 2;
+  document.getElementById("cfgWaApi").value = DB.waApiUrl || "";
+  document.getElementById("cfgNotice").value = DB.notice || "";
+
+  if(ME){
+    const today = new Date().toISOString().slice(0,10);
+    const rec = DB.attendance.find(a=>a.user===ME.user && a.date===today);
+    document.getElementById("attStatusTxt").textContent = rec ? `${rec.status} (In: ${rec.timeIn} | Out: ${rec.timeOut})` : "OFFLINE (Not Checked In)";
+    document.getElementById("btnAttIn").disabled = !!(rec && rec.timeIn && rec.timeIn !== "-");
+    document.getElementById("btnAttOut").disabled = !(rec && rec.timeIn && rec.timeIn !== "-" && (!rec.timeOut || rec.timeOut === "-"));
+  }
+
+  const isAdmin = ME && ME.role==="Admin";
+  const isSellerOrPartner = ME && ["Seller","Courier Partner"].includes(ME.role);
+  const approvedRiders = DB.users.filter(u=>u.status==="Approved" && u.role==="Rider");
+
+  document.getElementById("reviewsList").innerHTML = DB.reviews.length ? DB.reviews.map(r=>`
+    <div class="card" style="background:#F8FAFC;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <div><strong>${r.name}</strong> (${"⭐".repeat(r.stars)}) <small style="color:var(--mut)">${r.date}</small><p style="font-size:13px;margin-top:3px">${r.text}</p></div>
+      ${isAdmin ? `<button class="btn btn-sm btn-err" onclick="deleteReview('${r.id}')">Delete</button>` : ""}
+    </div>`).join("") : "<p style='color:var(--mut);font-size:13px'>No reviews yet.</p>";
+
+  const activePickups = DB.pickups.filter(r => !String(r.status||"").startsWith("Converted to") && (!ME || ME.role==="Admin" || ME.role==="Hub Manager" || r.city===ME.city));
+  if(ME && ["Admin","Hub Manager","Booking Officer","Rider"].includes(ME.role)){
+    if(LAST_PICKUP_COUNT >= 0 && activePickups.length > LAST_PICKUP_COUNT) playAlertTone();
+    LAST_PICKUP_COUNT = activePickups.length;
+  }
+
+  document.getElementById("radarList").innerHTML = activePickups.length ? activePickups.map(r => {
+    const cleanWa = (r.phone||"").replace(/[^0-9]/g,"").replace(/^0/,"92");
+    const mapUrl = getMapsLink(r.gps, r.addr, r.city);
+    const totalCash = (Number(r.qty)||1) * (Number(r.rate)||150);
+    const canConvert = ME && r.status==="Rider Assigned" && (ME.role==="Admin" || r.riderName===ME.name);
+    return `<div class="card" style="background:#FFFBEB;margin-bottom:8px;border-left:4px solid var(--gold)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong>${r.id} — ${r.name} (${r.city} &rarr; ${r.dest})</strong>
+        <span class="badge b-warn">${r.status}${r.type==="express" ? " | +Rs.100 Bonus" : ""}</span>
+      </div>
+      <div class="grid2" style="font-size:13px;margin-bottom:8px">
+        <div>
+          <div><b>&#128222; Sender:</b> ${r.name} (<a href="tel:${r.phone}">${r.phone}</a> | <a href="https://wa.me/${cleanWa}" target="_blank" style="color:var(--ok)">WA</a>)</div>
+          <div><b>&#128205; Pickup Addr:</b> ${r.addr}</div>
+          <div><b>&#128230; Receiver:</b> ${r.recName||"-"} (${r.recPhone||"-"}) &rarr; ${r.recAddr||"-"}</div>
+        </div>
+        <div>
+          <div><b>&#128178; Qty &amp; Cash:</b> ${r.qty} pcs &times; Rs. ${r.rate} = <b>Rs. ${totalCash}</b></div>
+          <div><b>&#128338; Time:</b> ${(r.history&&r.history[0])?r.history[0].at:'Just now'} ${r.riderName ? `| <b>Assigned:</b> ${r.riderName}` : ""}</div>
+          <div><a href="${mapUrl}" target="_blank" class="btn btn-out btn-sm" style="margin-top:4px">&#128506; Open Google Maps Navigation</a></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        ${r.status==="Searching Rider" ? `<button class="btn btn-ok btn-sm" onclick="acceptPickup('${r.id}')">&#9989; Accept Pickup</button>` : ""}
+        ${canConvert ? `<button class="btn btn-navy btn-sm" onclick="convertPickupToParcel('${r.id}')">&#128230; Picked Up &amp; Convert to Parcel</button>` : ""}
+        ${isAdmin ? `<select style="width:160px;padding:5px;font-size:12px" onchange="adminAssignPickup('${r.id}',this.value)"><option value="">Admin Assign Rider...</option>${approvedRiders.map(rd=>`<option value="${rd.name}">${rd.name}</option>`).join("")}</select><button class="btn btn-err btn-sm" onclick="adminCancelPickup('${r.id}')">&#128465; Cancel</button>` : ""}
+      </div>
+    </div>`;
+  }).join("") : "<p style='color:var(--mut);font-size:13px'>No active pickup alerts right now.</p>";
+
+  const myP = getScopedParcels();
+
+  if(isSellerOrPartner){
+    const grid = document.getElementById("sellerStatsGrid");
+    if(grid){
+      const totBooked = myP.length;
+      const delList = myP.filter(p=>p.status==="Delivered");
+      const rtoList = myP.filter(p=>p.status.startsWith("RTO"));
+      const totCod = delList.filter(p=>p.mode==="Seller COD").reduce((s,p)=>s+(Number(p.cod)||0),0);
+      const totFees = myP.reduce((s,p)=>s+(Number(p.delFee)||0)+(Number(p.platFee)||0)+(Number(p.pkgFee)||0)+(Number(p.codFee)||0)+(Number(p.rtoFee)||0),0);
+      const pendingPay = myP.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && !p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0),0);
+      const paidAmt = myP.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0),0);
+      grid.innerHTML = `
+        <div class="stat-box"><h4>Parcels (Del / RTO / Total)</h4><p>${delList.length} / ${rtoList.length} / ${totBooked}</p></div>
+        <div class="stat-box"><h4>Delivered COD &amp; Total Fees</h4><p>Rs. ${totCod}</p><small style="font-size:10.5px;color:#E2E8F0">Total Deductions: Rs. ${totFees}</small></div>
+        <div class="stat-box" style="border-bottom-color:var(--ok)"><h4>Pending Net COD Payable</h4><p style="color:#86EFAC">Rs. ${pendingPay}</p></div>
+        <div class="stat-box"><h4>Already Paid / Settled</h4><p>Rs. ${paidAmt}</p></div>`;
+    }
+  }  const activeDelivery = myP.filter(p=>!["Delivered","RTO Returned to Seller"].includes(p.status)).slice(0,30);
+  document.getElementById("myDeliveryCards").innerHTML = activeDelivery.length ? activeDelivery.map(p=>{
+    const mapUrl = getMapsLink(p.gps, p.addr, p.dest);
+    const isDeliveryStaff = ME && (["Admin","Hub Manager"].includes(ME.role) || (ME.role==="Rider" && p.rider===ME.name && ["Out for Delivery","Delivery Delayed (Emergency / Weather)"].includes(p.status)));
+    const isPickupStage = ME && ["Rider","Booking Officer","Admin"].includes(ME.role) && ["Booked","Picked Up","At City Booking Office"].includes(p.status);
+    const isOfficeRtoHandover = ME && ["Booking Officer","Admin"].includes(ME.role) && p.status==="RTO Initiated" && (ME.role==="Admin" || p.orig===ME.city);
+    const isCodSeller = p.mode === "Seller COD";
+    const feeLabel = p.rtoFee===0 ? "Rs. 0 (FREE Return)" : (isCodSeller ? `Rs. ${p.rtoFee} (Auto-Deducted from Seller COD)` : `Rs. ${p.rtoFee} (Collect Cash at Office)`);
+    return `
+    <div class="card" style="background:#F8FAFC;margin-bottom:10px;border-left:4px solid var(--navy)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <strong>${p.id} (${p.orig} &rarr; ${p.dest})</strong>
+        <span class="badge b-info">${p.status}</span>
+      </div>
+      <div class="grid2" style="font-size:13px;line-height:1.55;margin-bottom:8px">
+        <div>
+          <div><b>${isOfficeRtoHandover ? "Return To Seller (Office Pickup)" : "Receiver"}:</b> ${isOfficeRtoHandover ? p.sender : p.rec} | <a href="tel:${isOfficeRtoHandover ? p.sPhone : p.rPhone}">${isOfficeRtoHandover ? p.sPhone : p.rPhone}</a></div>
+          <div><b>Address:</b> ${p.addr}</div>
+        </div>
+        <div>
+          <div><b>${isOfficeRtoHandover ? "Return Fee" : "COD to Collect"}:</b> ${isOfficeRtoHandover ? feeLabel : "Rs. " + p.cod} | <b>Rider:</b> ${p.rider||"Unassigned"}</div>
+          <div><a href="${mapUrl}" target="_blank" class="btn btn-out btn-sm" style="margin-top:4px">&#128506; Navigate in Google Maps</a></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        ${(ME && (ME.role==="Hub Manager"||ME.role==="Admin")) ? `<select style="width:170px;padding:5px;font-size:12px" onchange="assignDeliveryRider('${p.id}',this.value)"><option value="">Assign Rider...</option>${approvedRiders.map(rd=>`<option value="${rd.name}">${rd.name} (${rd.city})</option>`).join("")}</select>` : ""}
+        ${(ME && ME.role==="Rider" && ["Booked","Picked Up"].includes(p.status)) ? `<button class="btn btn-out btn-sm" onclick="quickRiderStatus('${p.id}','At City Booking Office')">&#127970; Handover to Booking Office</button>` : ""}
+        ${isPickupStage ? `<button class="btn btn-gold btn-sm" onclick="quickRiderStatus('${p.id}','Dispatched to Pirwadhai Hub')">&#128666; Dispatch to Pirwadhai Hub</button>` : ""}
+        ${isDeliveryStaff ? `
+          <label class="btn btn-out btn-sm" style="margin:0;cursor:pointer">&#128248; Proof Photo <input type="file" accept="image/*" capture="environment" style="display:none" onchange="captureProofPhoto(this);alert('Photo attached! Now click status button.')"></label>
+          <button class="btn btn-ok btn-sm" onclick="quickRiderStatus('${p.id}','Delivered')">&#9989; Delivered</button>
+          <button class="btn btn-warn btn-sm" onclick="quickRiderStatus('${p.id}','Delivery Delayed (Emergency / Weather)')">&#127783; Rain/Delay</button>
+          <button class="btn btn-err btn-sm" onclick="quickRiderStatus('${p.id}','RTO Initiated')">&#8617; RTO</button>
+        ` : ""}
+        ${isOfficeRtoHandover ? `
+          <button class="btn btn-gold btn-sm" onclick="sendWhatsApp('${p.id}','SENDER',false)">&#128172; WA Seller for Office Pickup</button>
+          <button class="btn btn-ok btn-sm" onclick="quickRiderStatus('${p.id}','RTO Returned to Seller')">&#9989; Office Handover Done</button>
+        ` : ""}
+        ${isAdmin ? `<button class="btn btn-sm btn-navy" onclick="adminEditParcel('${p.id}')">&#9998; Edit</button><button class="btn btn-sm btn-err" onclick="adminDeleteParcel('${p.id}')">&#128465; Del</button>` : ""}
+      </div>
+    </div>`;
+  }).join("") : "<p style='color:var(--mut);font-size:13px'>No active parcels assigned.</p>";
+  const q = (document.getElementById("ledSearch")?.value || "").toLowerCase();
+  const fDate = document.getElementById("ledFromDate")?.value || "";
+  const tDate = document.getElementById("ledToDate")?.value || "";
+  const filteredP = myP.filter(p=>{
+    const mTxt = !q || p.id.toLowerCase().includes(q) || p.rec.toLowerCase().includes(q) || p.rPhone.includes(q) || p.sender.toLowerCase().includes(q);
+    const mFrom = !fDate || (p.date && p.date >= fDate);
+    const mTo = !tDate || (p.date && p.date <= tDate);
+    return mTxt && mFrom && mTo;
+  });
+  document.getElementById("ledgerBody").innerHTML = filteredP.map(p=>`<tr>
+    <td><input type="checkbox" class="lbl-chk" value="${p.id}"></td>
+    <td><b>${p.id}</b><br><small style="color:var(--mut)">${p.date}</small></td><td>${p.mode}<br><small>${p.sender}</small></td><td>${p.orig} &rarr; ${p.dest}</td>
+    <td>${p.rec}<br><small>${p.rPhone}</small></td>
+    <td style="font-size:11.5px;line-height:1.45">
+      <b>COD: Rs. ${p.cod}</b><br>
+      Delivery: Rs. ${p.delFee||0}<br>
+      Platform: Rs. ${p.platFee||0}<br>
+      Packaging: Rs. ${p.pkgFee||0}<br>
+      COD Fee: Rs. ${p.codFee||0}${p.rtoFee?`<br><span style="color:var(--err)">RTO: Rs. ${p.rtoFee}</span>`:""}<br>
+      <b style="color:var(--ok)">Net: Rs. ${p.netSeller}</b>${p.sellerPaid ? ` <span class="badge b-ok">Paid</span>` : ""}
+    </td>
+    <td>
+      <span class="badge b-info">${p.status}</span>
+      ${p.delayReason?`<br><small style="color:#D97706">${p.delayReason}</small>`:""}
+      ${p.rtoReason?`<br><small style="color:var(--err)">${p.rtoReason}</small>`:""}
+      ${p.proofImg?`<br><button class="btn btn-sm btn-out" onclick="viewProofPhoto('${p.id}')">&#128248; Proof</button>`:""}
+    </td>
+    <td style="display:flex;gap:4px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-navy" onclick="printLabel('${p.id}',false)">Label</button>
+      <button class="btn btn-sm btn-err" onclick="printLabel('${p.id}',true)">RTO Label</button>
+      <button class="btn btn-sm btn-out" onclick="viewParcelHistory('${p.id}')">&#128220; Log</button>
+      <button class="btn btn-sm btn-ok" onclick="sendWhatsApp('${p.id}','SENDER',false)">WA Sender</button>
+      <button class="btn btn-sm btn-gold" onclick="sendWhatsApp('${p.id}','REC',false)">WA Rec</button>
+      ${isAdmin ? `
+        <select style="width:130px;padding:3px;font-size:11px" onchange="if(this.value)updateParcelStatus('${p.id}',this.value,'Admin Override','')"><option value="">Override Status...</option>${STATUS_FLOW.map(s=>`<option value="${s}">${s}</option>`).join("")}</select>
+        <button class="btn btn-sm btn-warn" onclick="adminUnlockParcel('${p.id}')" title="Unlock">&#128275;</button>
+        <button class="btn btn-sm btn-out" onclick="adminEditParcel('${p.id}')" title="Edit">&#9998;</button>
+        <button class="btn btn-sm btn-err" onclick="adminDeleteParcel('${p.id}')" title="Delete">&#128465;</button>
+      ` : ""}
+    </td>
+  </tr>`).join("");
+
+  const visibleAtt = isAdmin ? DB.attendance : (ME ? DB.attendance.filter(a=>a.user===ME.user) : []);
+  document.getElementById("attBody").innerHTML = visibleAtt.slice(0,30).map((a, idx)=>`<tr>
+    <td>${a.date}</td><td><b>${a.name}</b></td><td>${a.role}</td><td>${a.city}</td>
+    <td>${a.timeIn}</td><td>${a.timeOut}</td><td><span class="badge ${a.status==='ONLINE'?'b-ok':'b-warn'}">${a.status}</span></td>
+    <td class="admin-only ${isAdmin?'':'hidden'}"><button class="btn btn-sm btn-err" onclick="adminDeleteAttendance(${idx})">&#128465;</button></td>
+  </tr>`).join("");
+
+  const staffList = DB.users.filter(u=>u.status==="Approved" && !["Seller","Courier Partner"].includes(u.role) && (isAdmin || (ME && u.user===ME.user)));
+  const admAttSel = document.getElementById("admAttUser");
+  if(admAttSel && isAdmin){
+    admAttSel.innerHTML = staffList.map(s=>`<option value="${s.user}">${s.name} (${s.role})</option>`).join("");
+  }
+
+  document.getElementById("salBody").innerHTML = staffList.map(s=>{
+    const days = DB.attendance.filter(a=>a.user===s.user).length;
+    const base = days * 1200;
+    const done = (s.role === "Booking Officer")
+      ? DB.parcels.filter(p=>p.bookedBy===s.name && p.status==="Delivered").length
+      : DB.parcels.filter(p=>p.rider===s.name && p.status==="Delivered").length;
+    const comm = calcCommission(done);
+    const expCnt = DB.parcels.filter(p=>p.pickupAcceptedBy===s.name && Number(p.expressBonus)>0).length;
+    const expTotal = DB.parcels.filter(p=>p.pickupAcceptedBy===s.name).reduce((sum,p)=>sum+(Number(p.expressBonus)||0),0);
+    const adj = DB.payrollAdj[s.user] || {bonus:0, advance:0};
+    const net = base + comm + expTotal + adj.bonus - adj.advance;
+    return `<tr>
+      <td><b>${s.name}</b><br><small>${s.role}</small></td><td>${days} d</td><td>Rs. ${base}</td>
+      <td>${done} pcs (Rs. ${comm})</td><td>${expCnt} pcs (Rs. ${expTotal})</td><td>Rs. ${adj.bonus}</td><td>Rs. ${adj.advance}</td><td><b>Rs. ${net}</b></td>
+      <td class="admin-only ${isAdmin?'':'hidden'}">
+        <button class="btn btn-sm btn-ok" onclick="adjustPayroll('${s.user}','bonus')">+Bonus</button>
+        <button class="btn btn-sm btn-err" onclick="adjustPayroll('${s.user}','advance')">-Advance</button>
+      </td>
+    </tr>`;
+  }).join("");
+
+  if(ME){
+    const myDone = (ME.role === "Booking Officer")
+      ? DB.parcels.filter(p=>p.bookedBy===ME.name && p.status==="Delivered").length
+      : DB.parcels.filter(p=>p.rider===ME.name && p.status==="Delivered").length;
+    const myExp = DB.parcels.filter(p=>p.pickupAcceptedBy===ME.name && Number(p.expressBonus)>0).length;
+    const officeRtoCash = DB.parcels.filter(p=>p.orig===ME.city && p.status==="RTO Returned to Seller" && p.mode!=="Seller COD").reduce((s,p)=>s+(Number(p.rtoFee)||0),0);
+    document.getElementById("myTodayCnt").textContent = (ME.role==="Booking Officer")
+      ? `Del: ${myDone} | RTO Cash: Rs. ${officeRtoCash}`
+      : `${myDone} Del | ${myExp} Exp`;
+  }
+  if(isAdmin){
+    const today = new Date().toISOString().slice(0,10);
+    const revDel = DB.parcels.reduce((s,p)=>s + (Number(p.delFee)||0), 0);
+    const revPlat = DB.parcels.reduce((s,p)=>s + (Number(p.platFee)||0), 0);
+    const revPkg = DB.parcels.reduce((s,p)=>s + (Number(p.pkgFee)||0), 0);
+    const revCodRto = DB.parcels.reduce((s,p)=>s + (Number(p.codFee)||0) + (Number(p.rtoFee)||0), 0);
+    const totalRev = revDel + revPlat + revPkg + revCodRto;
+    const totalExp = (DB.expenses||[]).reduce((s,e)=>s + (Number(e.amt)||0), 0);
+    const netProfit = totalRev - totalExp;
+    const unsettledCod = DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && !p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0), 0);
+    const delCnt = DB.parcels.filter(p=>p.status==="Delivered").length;
+    const rtoCnt = DB.parcels.filter(p=>p.status.startsWith("RTO")).length;
+    const onlineCnt = DB.attendance.filter(a=>a.date===today && a.status==="ONLINE").length;
+
+    document.getElementById("ceoRev").textContent = "Rs. " + totalRev;
+    document.getElementById("ceoRevBreak").textContent = `Del: ${revDel} | Plat: ${revPlat} | Pkg: ${revPkg} | COD/RTO: ${revCodRto}`;
+    document.getElementById("ceoProfit").textContent = "Rs. " + netProfit;
+    document.getElementById("ceoExpBreak").textContent = `Total Expenses: Rs. ${totalExp}`;
+    document.getElementById("ceoCod").textContent = "Rs. " + unsettledCod;
+    document.getElementById("ceoStats").textContent = delCnt + " / " + rtoCnt;
+    document.getElementById("ceoOnline").textContent = onlineCnt + " Online Today";
+
+    const sellers = {};
+    DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered").forEach(p=>{
+      if(!sellers[p.sender]) sellers[p.sender] = {cod:0, net:0, unpaid:0};
+      sellers[p.sender].cod += Number(p.cod)||0;
+      if(!p.sellerPaid){ sellers[p.sender].net += Number(p.netSeller)||0; sellers[p.sender].unpaid++; }
+    });
+    document.getElementById("sellerSumBody").innerHTML = Object.keys(sellers).length ? Object.keys(sellers).map(sName=>`<tr>
+      <td><b>${sName}</b></td>
+      <td>Rs. ${sellers[sName].cod}</td>
+      <td><b>Rs. ${sellers[sName].net}</b></td>
+      <td>${sellers[sName].unpaid}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">${sellers[sName].unpaid > 0 ? `<button class="btn btn-sm btn-navy" onclick="showSellerPayoutSlip('${sName}')">&#129534; Slip &amp; Settle</button>` : `<span class="badge b-ok">All Paid</span>`}</td>
+    </tr>`).join("") : "<tr><td colspan='5'>No delivered COD parcels yet.</td></tr>";
+
+    const riderMap = {};
+    DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && p.rider).forEach(p=>{
+      if(!riderMap[p.rider]) riderMap[p.rider] = {cnt:0, total:0, pending:0};
+      riderMap[p.rider].cnt++;
+      riderMap[p.rider].total += Number(p.cod)||0;
+      if(!p.cashCollected) riderMap[p.rider].pending += Number(p.cod)||0;
+    });
+    document.getElementById("riderCashBody").innerHTML = Object.keys(riderMap).length ? Object.keys(riderMap).map(rName=>`<tr>
+      <td><b>${rName}</b></td>
+      <td>${riderMap[rName].cnt} pcs</td>
+      <td>Rs. ${riderMap[rName].total}</td>
+      <td><b style="color:${riderMap[rName].pending>0?'var(--err)':'var(--ok)'}">Rs. ${riderMap[rName].pending}</b></td>
+      <td>${riderMap[rName].pending > 0 ? `<button class="btn btn-sm btn-ok" onclick="settleRiderCash('${rName}')">&#9989; Receive Cash</button>` : `<span class="badge b-ok">Clear</span>`}</td>
+    </tr>`).join("") : "<tr><td colspan='5'>No rider COD collections yet.</td></tr>";
+
+    document.getElementById("expBody").innerHTML = (DB.expenses||[]).length ? DB.expenses.map(e=>`<tr>
+      <td>${e.date}</td><td><b>${e.title}</b></td><td>Rs. ${e.amt}</td><td>${e.by}</td>
+      <td><button class="btn btn-sm btn-err" onclick="deleteCompanyExpense('${e.id}')">&#128465;</button></td>
+    </tr>`).join("") : "<tr><td colspan='5'>No expenses recorded yet.</td></tr>";
+
+    document.getElementById("settleBody").innerHTML = DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered").map(p=>`<tr>
+      <td><b>${p.id}</b></td>
+      <td>${p.sender}<br><small>Rider: ${p.rider||"-"}</small></td>
+      <td>Rs. ${p.cod}</td>
+      <td><b>Rs. ${p.netSeller}</b></td>
+      <td>
+        <span class="badge ${p.cashCollected?'b-ok':'b-warn'}">${p.cashCollected?'Cash Rcvd':'Cash Pending'}</span>
+        <span class="badge ${p.sellerPaid?'b-ok':'b-err'}">${p.sellerPaid?'Seller Paid':'Unpaid'}</span>
+      </td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-out" onclick="toggleSettlement('${p.id}','cashCollected')">Toggle Cash</button>
+        <button class="btn btn-sm btn-ok" onclick="toggleSettlement('${p.id}','sellerPaid')">Toggle Paid</button>
+      </td>
+    </tr>`).join("");
+
+    document.getElementById("usersBody").innerHTML = DB.users.map(u=>`<tr>
+      <td><b>${u.name}</b><br><span class="badge b-info">${u.role}</span><br><small>User: ${u.user}</small></td>
+      <td>${u.phone}<br><small>${u.cnic}</small></td>
+      <td>${u.city}<br><small>${u.addr}</small></td>
+      <td>${u.extra||"-"}<br><small>${u.payMethod}: ${u.payAcc}</small>${Number(u.customDelRate)>0?`<br><span class="badge b-ok">Rate: Rs. ${u.customDelRate}</span>`:""}</td>
+      <td>
+        <span class="badge ${u.status==='Approved'?'b-ok':(u.status==='Pending'?'b-warn':'b-err')}">${u.status}</span>
+        ${u.policeVerified ? `<br><span class="badge b-ok">&#128737; Police Verified</span>` : ""}
+        ${u.rejectReason ? `<br><small style="color:var(--err)">${u.rejectReason}</small>` : ""}
+      </td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-out" onclick="viewUserDocs('${u.id}')">&#128196; Docs</button>
+        <button class="btn btn-sm btn-ok" onclick="setUserStatus('${u.id}','Approved')">Approve</button>
+        <button class="btn btn-sm btn-navy" onclick="adminEditUser('${u.id}')">&#9998; Edit/Rate</button>
+        <button class="btn btn-sm btn-out" onclick="adminResetUserPass('${u.id}')">&#128273; Pass</button>
+        <button class="btn btn-sm btn-warn" onclick="setUserStatus('${u.id}','Suspended')">Suspend</button>
+        <button class="btn btn-sm btn-err" onclick="setUserStatus('${u.id}','Rejected')">Reject</button>
+        <button class="btn btn-sm btn-navy" onclick="togglePoliceBadge('${u.id}')">&#128737; Badge</button>
+        <button class="btn btn-sm btn-err" onclick="deleteUser('${u.id}')">&#128465;</button>
+      </td>
+    </tr>`).join("");
+
+    document.getElementById("cityBody").innerHTML = DB.cities.map((c, idx)=>`<tr>
+      <td><b>${c.name}</b></td>
+      <td><span class="badge ${c.pickup?'b-ok':'b-err'}">${c.pickup?'ON':'OFF'}</span></td>
+      <td><span class="badge ${c.delivery?'b-ok':'b-err'}">${c.delivery?'ON':'OFF'}</span></td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-out" onclick="toggleCity(${idx},'pickup')">Toggle Pickup</button>
+        <button class="btn btn-sm btn-navy" onclick="toggleCity(${idx},'delivery')">Toggle Delivery</button>
+        <button class="btn btn-sm btn-err" onclick="deleteCity(${idx})">&#128465;</button>
+      </td>
+    </tr>`).join("");
+  }
+}
+function sendWhatsApp(pid, target, autoOnly){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(!p) return;
+  const phone = (target === "SENDER" ? p.sPhone : p.rPhone) || "";
+  const cleanPhone = phone.replace(/[^0-9]/g, "").replace(/^0/, "92");
+  if(!cleanPhone){ if(!autoOnly) alert("Valid phone number missing!"); return; }
+  const msg = target === "SENDER"
+    ? `IPS Courier Update: Dear ${p.sender}, your parcel ${p.id} (${p.orig} to ${p.dest}) for ${p.rec} is currently "${p.status}". COD: Rs. ${p.cod}. Track: https://ips-rwp.netlify.app | Helpline: 0319-9799676`
+    : `IPS Courier Alert: Dear ${p.rec}, your parcel ${p.id} from ${p.sender} is "${p.status}". COD: Rs. ${p.cod}. Track live: https://ips-rwp.netlify.app | Helpline: 0319-9799676`;
+  if(!autoOnly){
+    window.open("https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+}
+
+function buildDarazCardHTML(p, isRto, idx){
+  const logoSrc = document.getElementById("hdrLogoImg").src;
+  const isExpress = String(p.mode||"").toLowerCase().includes("express");
+  return `
+    <div class="dz-lbl">
+      <div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1.5px solid #000;padding-bottom:2px;font-size:10px;font-weight:700">
+          <span>${isRto ? "RETURN_ORDER" : "SALES_ORDER"}</span>
+          <span>IPS_COURIER</span>
+        </div>
+        <div style="text-align:center;padding:3px 0;border-bottom:1.5px solid #000">
+          <svg id="bcSvg_${idx}"></svg>
+          <div style="font-size:10.5px;font-weight:700">Tracking Number ${p.id}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #000;align-items:center">
+          <div style="padding:5px;text-align:center;border-right:1.5px solid #000">
+            <img src="${logoSrc}" style="max-height:52px;max-width:125px;object-fit:contain">
+          </div>
+          <table class="dz-tbl" style="border:none">
+            <tr><td style="border-top:none;border-right:none">${isRto ? "RETURN (RTO)" : (isExpress ? "EXPRESS" : "STANDARD")}</td></tr>
+            <tr><td style="border-right:none">${p.wt} KG</td></tr>
+            <tr><td style="border-right:none">${isRto ? p.dest + " &rarr; " + p.orig : p.orig + " &rarr; " + p.dest}</td></tr>
+            <tr><td style="border-right:none">${p.mode === "Seller COD" ? "COD" : "NON-COD"}</td></tr>
+            <tr><td style="border-bottom:none;border-right:none;font-size:13px;font-weight:900">${isRto ? "RTO PKR " + p.rtoFee : "PKR " + Number(p.cod||0).toFixed(2)}</td></tr>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:9.5px;padding:2px 4px;border-bottom:1px solid #000">
+          <span>Created: ${p.date}</span>
+          <span>Print: ${new Date().toISOString().slice(0,10)}</span>
+        </div>
+        <div class="dz-box">
+          <strong>Recipient:</strong> ${p.rec}<br>
+          ${p.addr}<br>
+          <strong>Phone:</strong> ${p.rPhone}
+        </div>
+        <div class="dz-box">
+          <strong>Sender:</strong> ${p.sender}<br>
+          <strong>Origin:</strong> ${p.orig} | <strong>Phone:</strong> ${p.sPhone}
+        </div>
+      </div>
+      <div style="text-align:center;font-size:9.5px;border-top:1px dashed #000;padding-top:2px;margin-top:3px">
+        Head Office: Pirwadhai, RWP/ISB | Helpline: 0319-9799676
+      </div>
+    </div>`;
+}
+
+function renderAndPrintLabels(list, isRto, isA4){
+  if(!list.length) return alert("No parcels selected!");
+  const area = document.getElementById("printArea");
+  area.className = isA4 ? "grid-a4" : "single-lbl";
+  area.innerHTML = list.map((p, idx) => buildDarazCardHTML(p, isRto, idx)).join("");
+  try{
+    if(window.JsBarcode){
+      list.forEach((p, idx) => {
+        JsBarcode("#bcSvg_" + idx, p.id, {format:"CODE128", width:1.6, height:36, displayValue:false, margin:0});
+      });
+    }
+  }catch(e){}
+  setTimeout(()=>{ window.print(); }, 250);
+  setTimeout(()=>{ area.className = "hidden"; }, 3500);
+}
+
+function printLabel(pid, isRto){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(p) renderAndPrintLabels([p], isRto, false);
+}
+
+function printA4Batch(isRto){
+  const checked = Array.from(document.querySelectorAll(".lbl-chk:checked")).map(c=>c.value);
+  let list = [];
+  if(checked.length){
+    list = DB.parcels.filter(p=>checked.includes(p.id)).slice(0, 4);
+  } else {
+    list = getScopedParcels().slice(0, 4);
+  }
+  renderAndPrintLabels(list, isRto, true);
+}
+
+function triggerSheetPrint(title, subTitle, tableHtml){
+  const area = document.getElementById("printArea");
+  area.className = "rpt-mode";
+  area.innerHTML = `
+    <div class="rpt-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px">
+        <div>
+          <h2 style="margin:0;font-size:18px">ISLAMABAD PARCEL SERVICE (IPS)</h2>
+          <div style="font-size:11px">Under 1KG Specialist | Head Office: Pirwadhai, Rawalpindi / Islamabad | Helpline: 0319-9799676</div>
+        </div>
+        <div style="text-align:right;font-size:11px">
+          <strong>${title}</strong><br>${subTitle}<br>Printed: ${new Date().toLocaleString()}
+        </div>
+      </div>
+      ${tableHtml}
+      <div style="display:flex;justify-content:space-between;margin-top:28px;font-size:11px">
+        <div>Prepared By: _____________________</div>
+        <div>Verified / Stamp: _____________________</div>
+      </div>
+    </div>`;
+  setTimeout(()=>{ window.print(); }, 200);
+  setTimeout(()=>{ area.className = "hidden"; }, 3500);
+}
+
+function printSellerStatement(){
+  if(!ME) return;
+  const list = getScopedParcels();
+  if(!list.length) return alert("No parcels found for statement!");
+  const totCod = list.filter(p=>p.mode==="Seller COD" && p.status==="Delivered").reduce((s,p)=>s+(Number(p.cod)||0),0);
+  const totNet = list.filter(p=>p.mode==="Seller COD" && p.status==="Delivered").reduce((s,p)=>s+(Number(p.netSeller)||0),0);
+  const rows = list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.date}</td><td>${p.id}</td><td>${p.rec} (${p.dest})</td><td>${p.status}</td><td>Rs. ${p.cod}</td><td>Rs. ${(Number(p.delFee)||0)+(Number(p.platFee)||0)+(Number(p.pkgFee)||0)+(Number(p.codFee)||0)+(Number(p.rtoFee)||0)}</td><td><b>Rs. ${p.netSeller}</b></td><td>${p.sellerPaid?'Paid':'Unpaid'}</td></tr>`).join("");
+  triggerSheetPrint("SELLER / PARTNER ACCOUNT STATEMENT", "Account: " + (ME.extra || ME.name) + " (" + ME.city + ")", `
+    <table><thead><tr><th>#</th><th>Date</th><th>Tracking ID</th><th>Receiver</th><th>Status</th><th>COD</th><th>Total Fees</th><th>Net Payable</th><th>Payout</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="margin-top:10px;font-size:12.5px"><b>Total Delivered COD:</b> Rs. ${totCod} &nbsp;|&nbsp; <b>Total Net Delivered Payable:</b> Rs. ${totNet}</div>`);
+}
+
+function printAdminReport(){
+  if(!ME || ME.role!=="Admin") return;
+  const type = document.getElementById("rptType").value;
+  const dt = document.getElementById("rptDate").value;
+  const dateLabel = dt ? "Date: " + dt : "All Dates";
+
+  if(type === "DAILY_PARCELS"){
+    const list = dt ? DB.parcels.filter(p=>p.date===dt) : DB.parcels;
+    if(!list.length) return alert("No parcels found for selected date!");
+    const rows = list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.id}</td><td>${p.sender}</td><td>${p.rec} (${p.rPhone})</td><td>${p.orig}&rarr;${p.dest}</td><td>${p.status}</td><td>Rs. ${p.cod}</td><td>Rs. ${(Number(p.delFee)||0)+(Number(p.platFee)||0)+(Number(p.pkgFee)||0)}</td><td>Rs. ${p.netSeller}</td></tr>`).join("");
+    triggerSheetPrint("OFFICIAL PARCELS MANIFEST / LEDGER", dateLabel + " | Total: " + list.length, `<table><thead><tr><th>#</th><th>Tracking ID</th><th>Sender</th><th>Receiver</th><th>Route</th><th>Status</th><th>COD</th><th>Charges</th><th>Net Seller</th></tr></thead><tbody>${rows}</tbody></table>`);
+  } else if(type === "SELLER_PAYOUT"){
+    const list = DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && (!dt || p.date===dt));
+    if(!list.length) return alert("No delivered COD parcels found!");
+    const rows = list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.date}</td><td>${p.sender}</td><td>${p.id}</td><td>Rs. ${p.cod}</td><td>Rs. ${(Number(p.delFee)||0)+(Number(p.platFee)||0)+(Number(p.pkgFee)||0)+(Number(p.codFee)||0)}</td><td><b>Rs. ${p.netSeller}</b></td><td>${p.sellerPaid?'PAID':'PENDING'}</td></tr>`).join("");
+    triggerSheetPrint("SELLER & PARTNER COD PAYOUT SHEET", dateLabel, `<table><thead><tr><th>#</th><th>Date</th><th>Seller/Partner</th><th>Tracking ID</th><th>COD</th><th>Deductions</th><th>Net Payable</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`);
+  } else if(type === "RIDER_CASH"){
+    const list = DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && (!dt || p.date===dt));
+    if(!list.length) return alert("No rider COD records found!");
+    const rows = list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.date}</td><td>${p.rider||'Unassigned'}</td><td>${p.id}</td><td>${p.rec}</td><td><b>Rs. ${p.cod}</b></td><td>${p.cashCollected?'RECEIVED':'PENDING'}</td></tr>`).join("");
+    triggerSheetPrint("RIDER COD CASH HANDOVER SHEET", dateLabel, `<table><thead><tr><th>#</th><th>Date</th><th>Rider</th><th>Tracking ID</th><th>Receiver</th><th>COD Collected</th><th>Cash Status</th></tr></thead><tbody>${rows}</tbody></table>`);
+  } else if(type === "STAFF_SALARY"){
+    const staff = DB.users.filter(u=>u.status==="Approved" && !["Seller","Courier Partner"].includes(u.role));
+    const rows = staff.map((s,i)=>{
+      const days = DB.attendance.filter(a=>a.user===s.user).length;
+      const base = days * 1200;
+      const done = (s.role==="Booking Officer") ? DB.parcels.filter(p=>p.bookedBy===s.name && p.status==="Delivered").length : DB.parcels.filter(p=>p.rider===s.name && p.status==="Delivered").length;
+      const comm = calcCommission(done);
+      const exp = DB.parcels.filter(p=>p.pickupAcceptedBy===s.name).reduce((sum,p)=>sum+(Number(p.expressBonus)||0),0);
+      const adj = DB.payrollAdj[s.user] || {bonus:0, advance:0};
+      return `<tr><td>${i+1}</td><td>${s.name} (${s.role})</td><td>${days}</td><td>Rs. ${base}</td><td>Rs. ${comm}</td><td>Rs. ${exp}</td><td>+${adj.bonus} / -${adj.advance}</td><td><b>Rs. ${base+comm+exp+adj.bonus-adj.advance}</b></td></tr>`;
+    }).join("");
+    triggerSheetPrint("STAFF ATTENDANCE & SALARY SHEET", dateLabel, `<table><thead><tr><th>#</th><th>Staff &amp; Role</th><th>Days</th><th>Base Pay</th><th>Comm.</th><th>Exp Bonus</th><th>Adj.</th><th>Net Salary</th></tr></thead><tbody>${rows}</tbody></table>`);
+  } else if(type === "EXPENSES_PROFIT"){
+    const exps = dt ? (DB.expenses||[]).filter(e=>e.date===dt) : (DB.expenses||[]);
+    const rows = exps.map((e,i)=>`<tr><td>${i+1}</td><td>${e.date}</td><td>${e.title}</td><td>${e.by}</td><td><b>Rs. ${e.amt}</b></td></tr>`).join("");
+    const totExp = exps.reduce((s,e)=>s+(Number(e.amt)||0),0);
+    triggerSheetPrint("COMPANY EXPENSES & PROFIT REPORT", dateLabel, `<table><thead><tr><th>#</th><th>Date</th><th>Description</th><th>Added By</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div style="margin-top:10px;font-size:13px"><b>Total Expenses (${dateLabel}): Rs. ${totExp}</b></div>`);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  loadLocal();
+  refreshAllUI();
+  loadSession();
+  syncFromCloud();
+  setInterval(syncFromCloud, 30000);
+});
+</script>
+</body>
+</html>
