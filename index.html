@@ -10,7 +10,7 @@
 :root{--navy:#0F2942;--navy2:#1E3A5F;--gold:#F59E0B;--gold2:#D97706;--bg:#F1F5F9;--card:#FFFFFF;--txt:#0F172A;--mut:#475569;--bdr:#CBD5E1;--ok:#16A34A;--err:#DC2626}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);padding-bottom:40px}
+body{background:var(--bg);color:var(--txt);padding-bottom:95px}
 .topbar{background:#091B2D;color:#E2E8F0;font-size:11.5px;padding:6px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
 .topbar a{color:#FDE68A;text-decoration:none;font-weight:700}
 .hdr{background:#fff;border-bottom:4px solid var(--gold);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;z-index:900;box-shadow:0 3px 12px rgba(15,41,66,.08)}
@@ -133,6 +133,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
     <button class="btn btn-out btn-sm" onclick="window.open('https://appsgeyser.io' + '/20523076/IPS', '_blank')">&#128242; Install App</button>
     <span class="pill" id="syncBadge">&#9729; Cloud Synced &#10003;</span>
     <span id="userChip" class="badge b-info hidden"></span>
+    <a href="mall.html" class="btn" style="background:#f59e0b;color:#0b1f3a;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px">🛍️ Islamabad Shopping Mall</a>
     <button class="btn btn-gold btn-sm" id="btnOpenRegTop" onclick="openRegDirect()">&#127881; Open Free Seller / Partner Account</button>
     <button class="btn btn-navy btn-sm" id="btnOpenAuth" onclick="openAuthModal()">&#128274; Staff / Seller Login</button>
     <button class="btn btn-err btn-sm hidden" id="btnLogout" onclick="logoutUser()">Logout</button>
@@ -195,7 +196,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
     <button class="tab role-tab staff-only hidden" data-tab="tSalary" onclick="showTab('tSalary',this)">&#128176; My Attendance &amp; Salary</button>
     <button class="tab role-tab admin-only hidden" data-tab="tAdmin" onclick="showTab('tAdmin',this)">&#9881;&#65039; CEO Master Control</button>
   </div>
-  <div id="tHome" class="tab-pane">
+    <div id="tHome" class="tab-pane">
     <div class="card">
       <div class="card-title"><span>&#128640; Our Core Logistics &amp; Courier Services</span><span class="urdu" style="font-size:14px">ہماری جدید کوریئر اور ڈیلیوری سروسز</span></div>
       <div class="grid3">
@@ -289,9 +290,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
       <div id="trkResult" style="margin-top:14px"></div>
     </div>
-  </div>
-
-  <div id="tCalc" class="tab-pane hidden">
+  </div>  <div id="tCalc" class="tab-pane hidden">
     <div class="card">
       <div class="card-title"><span>&#129518; Live Shipping Rate &amp; COD Payout Calculator</span><span class="urdu" style="font-size:14px">اپنے پارسل کے چارجز اور خالص بچت خود معلوم کریں</span></div>
       <div class="grid2">
@@ -369,9 +368,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
         <p>Every newly approved seller gets their <strong>first 10 RTO returns 100% FREE</strong> and <strong>0% COD handling fee for the first 15 days</strong>. Sellers shipping 500+ parcels/month enjoy 100% free returns permanently.</p>
       </details>
     </div>
-  </div>
-
-  <div id="tReviews" class="tab-pane hidden">
+  </div>  <div id="tReviews" class="tab-pane hidden">
     <div class="grid2">
       <div class="card" style="margin:0">
         <div class="card-title"><span>&#11088; Customer &amp; Seller Reviews</span></div>
@@ -409,7 +406,18 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
           <select id="bkMode" onchange="toggleCodInput()">
             <option value="Seller COD">1. Online Seller / Partner COD (2% Fee)</option>
             <option value="Seller Non-COD">2. Online Seller / Partner Non-COD</option>
-            <option value="Walk-in Cash">3. Walk-in Customer (Rs. 150 Cash)</option>
+            <option value="Walk-in Cash" id="optWalkInMode">3. Walk-in Customer (Rs. 150 Cash)</option>
+          </select>
+        </div>
+        <div id="bkRegSellerWrap" class="hidden">
+          <label>Select Registered Seller / Partner *</label>
+          <select id="bkRegSeller" onchange="onSelectRegSeller()"></select>
+        </div>
+        <div id="bkHandoverWrap" class="hidden">
+          <label>Parcel Handover Option / جمع کروانے کا طریقہ *</label>
+          <select id="bkHandover">
+            <option value="Self Drop at Office">Self Drop at City Booking Office (خود آفس جمع کرواؤں گا)</option>
+            <option value="Request Pickup">Request Rider / Officer Pickup (پک اپ کروائیں)</option>
           </select>
         </div>
         <div><label>Origin City (Locked to Your City) *</label><select id="bkOrig"></select></div>
@@ -431,9 +439,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       <div style="margin-top:10px"><label>Receiver Complete Address *</label><input id="bkAddr" placeholder="House #, Street, Sector / Area, City"></div>
       <div style="margin-top:12px"><button class="btn btn-navy" onclick="createParcel()">&#9989; Generate Tracking &amp; Book Parcel</button></div>
     </div>
-  </div>
-
-  <div id="tRadar" class="tab-pane hidden">
+  </div>  <div id="tRadar" class="tab-pane hidden">
     <div class="card">
       <div class="card-title">
         <span>&#128225; Live inDrive Pickup Alerts (Complete Details &amp; GPS Maps)</span>
@@ -462,6 +468,12 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       <div class="card-title">
         <span>&#128203; Parcels Ledger &amp; A4 (4-Up) / 4&times;6 Thermal Labels</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <select id="ledStatusFilter" onchange="refreshAllUI()" style="width:155px;padding:5px 8px;font-size:12px">
+            <option value="ACTIVE">Active / Un-Delivered Only</option>
+            <option value="ALL">All Parcels (Including Delivered)</option>
+            <option value="DELIVERED">Delivered Only</option>
+            <option value="RTO">RTO / Returned Only</option>
+          </select>
           <button class="btn btn-gold btn-sm" onclick="printA4Batch(false)">&#128424; Print Selected (Up to 4 on A4)</button>
           <button class="btn btn-err btn-sm" onclick="printA4Batch(true)">&#128424; Print Selected RTO (A4)</button>
           <input type="date" id="ledFromDate" onchange="refreshAllUI()" title="From Date" style="width:130px;padding:4px 6px;font-size:12px">
@@ -478,8 +490,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
     </div>
     <div id="printArea" class="hidden"></div>
-  </div>
-  <div id="tScan" class="tab-pane hidden">
+  </div>  <div id="tScan" class="tab-pane hidden">
     <div class="card">
       <div class="card-title"><span>&#128247; Scanner, Emergency/Rain Delay, RTO &amp; Optional Camera Proof</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
@@ -549,8 +560,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
       <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Staff Name</th><th>Role</th><th>City</th><th>Time-In</th><th>Time-Out</th><th>Status</th><th class="admin-only hidden">Del</th></tr></thead><tbody id="attBody"></tbody></table></div>
     </div>
-  </div>
-  <div id="tAdmin" class="tab-pane hidden">
+  </div>  <div id="tAdmin" class="tab-pane hidden">
     <div class="grid4" style="margin-bottom:14px">
       <div class="stat-box"><h4>Total Fee Revenue</h4><p id="ceoRev">Rs. 0</p><small id="ceoRevBreak" style="font-size:10.5px;color:#E2E8F0;display:block;margin-top:2px"></small></div>
       <div class="stat-box"><h4>Expenses &amp; Net Profit</h4><p id="ceoProfit">Rs. 0</p><small id="ceoExpBreak" style="font-size:10.5px;color:#E2E8F0;display:block;margin-top:2px"></small></div>
@@ -625,8 +635,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
         <div style="display:flex;align-items:flex-end"><button class="btn btn-navy" onclick="addCompanyExpense()">+ Add Expense</button></div>
       </div>
       <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Amount (Rs.)</th><th>Added By</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table></div>
-    </div>
-    <div class="card">
+    </div>    <div class="card">
       <div class="card-title"><span>&#9989; Free Registration Queue — Documents, Custom Rates &amp; Full Staff Control</span></div>
       <div class="tbl-wrap"><table><thead><tr><th>Applicant &amp; Role</th><th>Mobile &amp; CNIC</th><th>City &amp; Address</th><th>Store/Company &amp; Rate</th><th>Status &amp; Badge</th><th>Documents &amp; Admin Controls</th></tr></thead><tbody id="usersBody"></tbody></table></div>
     </div>
@@ -663,8 +672,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
         <label class="btn btn-warn" style="margin:0;cursor:pointer">&#128194; Restore Backup (.json) <input type="file" accept=".json" style="display:none" onchange="restoreBackup(this)"></label>
       </div>
     </div>
-  </div>
-  <div class="site-footer" id="publicFooter">
+  </div>  <div class="site-footer" id="publicFooter">
     <div class="grid3">
       <div>
         <h4>&#128230; Islamabad Parcel Service (IPS)</h4>
@@ -762,8 +770,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
     </div>
     <div id="docModalBody"></div>
   </div>
-</div>
-<script>
+</div><script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx94aKjas3Vo72PxWy_oP7qcYSCFc5Jz9YX5tyIG87uISmO6Ut_2PBYEPr427G_9zke/exec";
 
 const DEFAULT_CITIES = [
@@ -884,9 +891,7 @@ function buildRoleNotifs(){
     });
   });
   return list.filter(item => !DISMISSED_NOTIFS.includes(item.key));
-}
-
-function updateNotifBell(){
+}function updateNotifBell(){
   const wrap = document.getElementById("notifWrap");
   const badge = document.getElementById("notifBadge");
   const listEl = document.getElementById("notifList");
@@ -980,6 +985,7 @@ async function loadSession(){
     }
   }catch(e){}
 }
+
 function saveLocal(isPublic){
   DB.updatedAt = Date.now();
   localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
@@ -1007,12 +1013,10 @@ async function syncFromCloud(){
     if(data && typeof data === "object"){
       const cloud = data.IPS_Live_Data ? (typeof data.IPS_Live_Data === "string" ? JSON.parse(data.IPS_Live_Data) : data.IPS_Live_Data) : data;
       if(cloud && (cloud.parcels || cloud.users || cloud.cities)){
-        if(!DB.updatedAt || (cloud.updatedAt && cloud.updatedAt >= DB.updatedAt)){
-          DB = Object.assign(DB, cloud);
-          if(!Array.isArray(DB.expenses)) DB.expenses = [];
-          if(!Array.isArray(DB.ads)) DB.ads = [];
-          localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
-        }
+        DB = Object.assign(DB, cloud);
+        if(!Array.isArray(DB.expenses)) DB.expenses = [];
+        if(!Array.isArray(DB.ads)) DB.ads = [];
+        localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
       }
     }
     badge.textContent = "☁ Cloud Synced ✓";
@@ -1031,9 +1035,7 @@ async function pushCloud(isPublic){
       body:JSON.stringify({action:"save", token:AUTH_TOKEN, publicAction:!!isPublic, IPS_Live_Data:DB})
     });
   }catch(e){}
-}
-
-function installPWA(){
+}function installPWA(){
   alert("To install IPS App: Open Browser Menu and select Add to Home Screen");
 }
 
@@ -1133,7 +1135,7 @@ function compressImage(file, maxW, cb){
 
 function handleDocUpload(input, key){
   if(input.files && input.files[0]){
-    compressImage(input.files[0], 300, dataUrl => { TEMP_DOCS[key] = dataUrl; });
+    compressImage(input.files[0], 160, dataUrl => { TEMP_DOCS[key] = dataUrl; });
   }
 }
 
@@ -1206,8 +1208,7 @@ function moveAd(idx, dir){
   DB.ads[target] = tmp;
   saveLocal(false);
   refreshAllUI();
-}
-async function doLogin(){
+}async function doLogin(){
   const u = document.getElementById("lgUser").value.trim();
   const p = document.getElementById("lgPass").value.trim();
   const err = document.getElementById("lgErr");
@@ -1283,6 +1284,27 @@ function populateScanStatusByRole(){
   toggleScanBoxes();
 }
 
+function populateRegSellersDropdown(){
+  const sel = document.getElementById("bkRegSeller");
+  if(!sel) return;
+  const approvedSellers = (DB.users || []).filter(u => u.status === "Approved" && ["Seller","Courier Partner"].includes(u.role));
+  sel.innerHTML = `<option value="">-- Select Registered Seller / Partner --</option>` +
+    approvedSellers.map(s => `<option value="${s.user}">${s.extra || s.name} (${s.name} - ${s.city})</option>`).join("");
+}
+
+function onSelectRegSeller(){
+  const sel = document.getElementById("bkRegSeller");
+  if(!sel) return;
+  const u = (DB.users || []).find(x => x.user === sel.value);
+  if(u){
+    document.getElementById("bkSender").value = u.extra || u.name;
+    document.getElementById("bkSPhone").value = u.phone || "";
+  } else {
+    document.getElementById("bkSender").value = "";
+    document.getElementById("bkSPhone").value = "";
+  }
+}
+
 function applyRoleAccess(){
   const loggedIn = !!ME;
   document.getElementById("btnOpenAuth").classList.toggle("hidden", loggedIn);
@@ -1309,35 +1331,42 @@ function applyRoleAccess(){
   const selBox = document.getElementById("sellerAccountSummary");
   if(selBox) selBox.classList.toggle("hidden", !isSellerOrPartner);
 
+  const walkOpt = document.getElementById("optWalkInMode");
+  const handoverWrap = document.getElementById("bkHandoverWrap");
+  if(walkOpt) walkOpt.classList.toggle("hidden", isSellerOrPartner);
+  if(handoverWrap) handoverWrap.classList.toggle("hidden", !isSellerOrPartner);
+
   const gBox = document.getElementById("roleGuideBox");
   if(!loggedIn){
     gBox.classList.add("hidden");
   } else {
     gBox.classList.remove("hidden");
     const guides = {
-      Seller: "<b>Seller Guide / سیلر رہنمائی:</b> Book parcels under 1KG, print A4 (4-Up) or 4&times;6 labels, and view your complete COD balance &amp; statement in the Parcels &amp; Account tab.",
-      "Courier Partner": "<b>Courier Partner Guide / پارٹنر کمپنی رہنمائی:</b> Book your Islamabad/Rawalpindi parcels at your approved B2B partner rate, print A4/4&times;6 barcode labels, and check your full account statement.",
+      Seller: "<b>Seller Guide / سیلر رہنمائی:</b> Book Seller COD or Non-COD parcels under 1KG, choose Self-Drop or Rider Pickup, print A4/4&times;6 labels, and view your exact COD balance.",
+      "Courier Partner": "<b>Courier Partner Guide / پارٹنر کمپنی رہنمائی:</b> Book your parcels at your approved B2B partner rate, print barcode labels, and check your account statement.",
       Rider: ["Islamabad","Rawalpindi"].includes(ME.city)
         ? "<b>Twin Cities Rider (ISB/RWP):</b> Accept pickups (Rs. 100 bonus on Express 30-Min), handover to Office/Hub, or deliver assigned parcels."
         : "<b>Outstation Rider ("+ME.city+"):</b> Accept "+ME.city+" pickups (Rs. 100 bonus on Express), book parcels &amp; Dispatch to Pirwadhai Hub or Booking Office.",
       "Booking Officer": ["Islamabad","Rawalpindi"].includes(ME.city)
-        ? "<b>Officer Guide (ISB/RWP):</b> Book counter parcels, accept Express pickups (Rs. 100 bonus), receive from Riders &amp; dispatch to Hub."
-        : "<b>Outstation Officer ("+ME.city+"):</b> Book parcels, accept Express pickups (Rs. 100 bonus), dispatch to Hub &amp; handover RTO returns.",
+        ? "<b>Officer Guide (ISB/RWP):</b> Select registered seller for seller parcels or book Walk-in Cash, accept pickups (Rs. 100 bonus on 30-Min Express), &amp; dispatch to Hub."
+        : "<b>Outstation Officer ("+ME.city+"):</b> Select registered seller for seller parcels or book Walk-in Cash, accept pickups, dispatch to Hub &amp; handover RTO returns.",
       "Hub Manager": "<b>Hub Manager Guide / حب مینیجر:</b> Receive parcels at Pirwadhai Hub, assign delivery riders, and manage delays/RTO.",
       Admin: "<b>CEO Master Control:</b> Full separate fee revenue, expenses &amp; net profit, seller/partner receipts, rider cash sheet, daily report printing &amp; Vault security."
     };
     gBox.innerHTML = guides[ME.role] || "";
     if(isSellerOrPartner){
+      document.getElementById("bkMode").value = "Seller COD";
       document.getElementById("bkSender").value = ME.extra || ME.name;
       document.getElementById("bkSPhone").value = ME.phone || "";
     }
+    populateRegSellersDropdown();
+    toggleCodInput();
     populateScanStatusByRole();
     const defaultTab = ME.role === "Admin" ? "tAdmin" : (ME.role === "Rider" ? "tRadar" : (ME.role === "Hub Manager" ? "tRadar" : "tBook"));
     showTab(defaultTab, document.querySelector(`[data-tab='${defaultTab}']`));
   }
   refreshAllUI();
-}
-async function submitFreeReg(){
+}async function submitFreeReg(){
   const role = document.getElementById("rgRole").value;
   const isMerchant = (role === "Seller" || role === "Courier Partner");
   const uObj = {
@@ -1376,15 +1405,30 @@ async function submitFreeReg(){
   if(DB.users.some(x=>x.user===uObj.user || x.phone===uObj.phone || x.cnic===uObj.cnic)){
     msg.style.color = "var(--err)"; msg.textContent = "Username, Mobile, or CNIC already registered!"; return;
   }
-  DB.users.push(uObj);
-  saveLocal(true);
-  ["rgName","rgPhone","rgCnic","rgExtra","rgPayMethod","rgPayAcc","rgAddr","rgUser","rgPass"].forEach(id=>document.getElementById(id).value="");
-  TEMP_DOCS = {};
-  msg.style.color = "var(--ok)";
-  msg.textContent = "✓ Free Registration submitted! Admin will review shortly.";
-}
-
-function populateCityDropdowns(){
+  msg.style.color = "var(--navy)";
+  msg.textContent = "⏳ Submitting registration to server...";
+  try{
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "registerUser", userObj: uObj })
+    });
+    const data = await res.json();
+    if(!data || !data.ok){
+      msg.style.color = "var(--err)";
+      msg.textContent = (data && data.err) ? data.err : "Registration failed! Try again.";
+      return;
+    }
+    DB.users.unshift(uObj);
+    localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
+    ["rgName","rgPhone","rgCnic","rgExtra","rgPayMethod","rgPayAcc","rgAddr","rgUser","rgPass"].forEach(id=>document.getElementById(id).value="");
+    TEMP_DOCS = {};
+    msg.style.color = "var(--ok)";
+    msg.textContent = "✓ Free Registration submitted & confirmed! Admin will review shortly.";
+  }catch(e){
+    msg.style.color = "var(--err)";
+    msg.textContent = "Network error! Please check internet and try again.";
+  }
+}function populateCityDropdowns(){
   const puCities = DB.cities.filter(c=>c.pickup);
   const delCities = DB.cities.filter(c=>c.delivery);
   const fill = (id, list) => {
@@ -1480,9 +1524,7 @@ function submitPublicPickup(){
   const st = document.getElementById("puLiveStatus");
   st.classList.remove("hidden");
   st.innerHTML = `<strong>&#128225; Live Radar Active (${req.id}):</strong> Broadcasting to IPS riders &amp; officers in <b>${req.city}</b>... Rate: Rs. ${req.rate}/parcel`;
-}
-
-function acceptPickup(reqId){
+}function acceptPickup(reqId){
   if(!ME) return;
   const r = DB.pickups.find(x=>x.id===reqId);
   if(!r || r.status !== "Searching Rider") return alert("Already accepted!");
@@ -1518,6 +1560,21 @@ function adminAssignPickup(reqId, riderName){
 function convertPickupToParcel(reqId){
   const r = DB.pickups.find(x=>x.id===reqId);
   if(!r) return;
+  if(r.linkedParcelId){
+    const linked = DB.parcels.find(x=>x.id===r.linkedParcelId);
+    if(linked){
+      linked.status = "Picked Up";
+      linked.rider = ME ? ME.name : r.riderName;
+      linked.pickupAcceptedBy = ME ? ME.name : r.riderName;
+      linked.history = linked.history || [];
+      linked.history.push({st:"Picked Up by " + (ME?ME.name:r.riderName), at:new Date().toLocaleString(), by:ME?ME.name:"Staff"});
+    }
+    r.status = "Converted to " + r.linkedParcelId;
+    saveLocal(false);
+    alert("Seller Parcel " + r.linkedParcelId + " Picked Up & Linked!");
+    refreshAllUI();
+    return;
+  }
   const isExp = (r.type === "express");
   const bonus = isExp ? 100 : 0;
   const netDel = Math.max(0, (Number(r.rate ?? 150)) - bonus);
@@ -1528,6 +1585,8 @@ function convertPickupToParcel(reqId){
     dest: r.dest,
     sender: r.name,
     sPhone: r.phone,
+    sellerUser: r.sellerUser || "",
+    bookedByRole: ME ? ME.role : "Staff",
     rec: r.recName || ("Recipient (" + r.dest + ")"),
     rPhone: r.recPhone || r.phone,
     addr: r.recAddr || r.addr,
@@ -1561,12 +1620,13 @@ function convertPickupToParcel(reqId){
   alert("Converted to Parcel " + p.id + (bonus ? " (+Rs. 100 Express Bonus credited to you!)" : ""));
   refreshAllUI();
 }
-function isSellerFreeOffer(sellerName){
-  const sellerParcels = DB.parcels.filter(x=>x.sender===sellerName);
+
+function isSellerFreeOffer(sellerName, sellerUser){
+  const sellerParcels = DB.parcels.filter(x => sellerUser ? (x.sellerUser === sellerUser) : (x.sender === sellerName));
   const rtoCount = sellerParcels.filter(x=>x.status.startsWith("RTO")).length;
   const thisMonth = new Date().toISOString().slice(0,7);
   const monthCount = sellerParcels.filter(x=>x.date && x.date.startsWith(thisMonth)).length;
-  const u = DB.users.find(x=>x.name===sellerName || x.extra===sellerName);
+  const u = DB.users.find(x => (sellerUser && x.user === sellerUser) || x.name===sellerName || x.extra===sellerName);
   let within15Days = false;
   if(u && u.createdAt){
     const diff = (Date.now() - new Date(u.createdAt).getTime()) / (1000*3600*24);
@@ -1574,26 +1634,56 @@ function isSellerFreeOffer(sellerName){
   }
   const customRate = (u && Number(u.customDelRate) > 0) ? Number(u.customDelRate) : 0;
   return { freeRto: (rtoCount < 10 || monthCount >= 500), freeCod: within15Days, customRate: customRate };
-}
-
-function createParcel(){
+}function createParcel(){
   const wt = parseFloat(document.getElementById("bkWt").value) || 0.5;
   if(wt > 1.0) return alert("Only parcels Under 1KG (max 1.0 KG) are allowed!");
   const mode = document.getElementById("bkMode").value;
-  const sender = document.getElementById("bkSender").value.trim();
+  const isSellerOrPartner = ME && ["Seller","Courier Partner"].includes(ME.role);
+  const regSel = document.getElementById("bkRegSeller");
+  const selectedRegUser = (!isSellerOrPartner && regSel) ? regSel.value : "";
+
+  if(isSellerOrPartner && mode === "Walk-in Cash"){
+    return alert("Sellers can only book Seller COD or Seller Non-COD parcels!");
+  }
+  if(!isSellerOrPartner && mode !== "Walk-in Cash" && !selectedRegUser){
+    return alert("For Seller COD / Non-COD, please select a Registered Seller first (or register the seller account first)!");
+  }
+
+  let sellerUser = "";
+  let sender = document.getElementById("bkSender").value.trim();
+  let sPhone = document.getElementById("bkSPhone").value.trim();
+
+  if(isSellerOrPartner){
+    sellerUser = ME.user;
+    sender = ME.extra || ME.name;
+    sPhone = ME.phone || sPhone;
+  } else if(mode !== "Walk-in Cash"){
+    const uObj = (DB.users || []).find(x => x.user === selectedRegUser);
+    if(!uObj) return alert("Selected seller account not found!");
+    sellerUser = uObj.user;
+    sender = uObj.extra || uObj.name;
+    sPhone = uObj.phone || sPhone;
+  }
+
   const cod = mode === "Seller COD" ? (Number(document.getElementById("bkCod").value)||0) : 0;
-  const offer = isSellerFreeOffer(sender);
+  const offer = isSellerFreeOffer(sender, sellerUser);
   const codFee = (mode === "Seller COD" && !offer.freeCod) ? Math.round(cod * (Number(DB.codPct ?? 2)/100)) : 0;
   const delFee = offer.customRate > 0 ? offer.customRate : Number(DB.stdRate ?? 150);
   const platFee = Number(DB.platFee ?? 10);
   const pkgFee = document.getElementById("bkPkg").value === "1" ? Number(DB.pkgFee ?? 20) : 0;
+  const handoverChoice = isSellerOrPartner ? (document.getElementById("bkHandover")?.value || "SELF_DROP") : "OFFICE_COUNTER";
+  const newId = makeTrackingId();
+
   const p = {
-    id: makeTrackingId(),
+    id: newId,
     mode: mode,
     orig: document.getElementById("bkOrig").value,
     dest: document.getElementById("bkDest").value,
     sender: sender,
-    sPhone: document.getElementById("bkSPhone").value.trim(),
+    sPhone: sPhone,
+    sellerUser: sellerUser,
+    bookedByRole: ME ? ME.role : "Staff",
+    handoverChoice: handoverChoice,
     rec: document.getElementById("bkRec").value.trim(),
     rPhone: document.getElementById("bkRPhone").value.trim(),
     addr: document.getElementById("bkAddr").value.trim(),
@@ -1617,14 +1707,40 @@ function createParcel(){
     cashCollected: false,
     sellerPaid: false,
     date: new Date().toISOString().slice(0,10),
-    history: [{st:"Booked", at:new Date().toLocaleString(), by:ME?ME.name:"Staff"}]
+    history: [{st:"Booked (" + (handoverChoice==="REQ_PICKUP" ? "Seller Requested Pickup" : (handoverChoice==="SELF_DROP" ? "Seller Self-Drop at Office" : "Counter Booked")) + ")", at:new Date().toLocaleString(), by:ME?ME.name:"Staff"}]
   };
   if(!p.sender || !p.rec || !p.rPhone || !p.addr) return alert("Please fill all required parcel fields!");
   DB.parcels.unshift(p);
+
+  if(isSellerOrPartner && handoverChoice === "REQ_PICKUP"){
+    DB.pickups.unshift({
+      id: "REQ-" + Math.floor(1000 + Math.random()*9000),
+      linkedParcelId: newId,
+      sellerUser: ME.user,
+      name: sender,
+      phone: sPhone,
+      city: p.orig,
+      dest: p.dest,
+      type: "standard",
+      rate: delFee,
+      qty: 1,
+      addr: ME.addr || (p.orig + " Seller Address"),
+      recName: p.rec,
+      recPhone: p.rPhone,
+      recAddr: p.addr,
+      gps: "",
+      status: "Searching Rider",
+      riderName: "",
+      riderPhone: "",
+      history: [{st:"Seller Pickup Request ("+newId+")", at:new Date().toLocaleString(), by:sender}]
+    });
+  }
+
   saveLocal(false);
   sendWhatsApp(p.id, "REC", true);
   sendWhatsApp(p.id, "SENDER", true);
-  if(!ME || !["Seller","Courier Partner"].includes(ME.role)){
+  if(!isSellerOrPartner){
+    if(regSel) regSel.value = "";
     document.getElementById("bkSender").value = "";
     document.getElementById("bkSPhone").value = "";
   }
@@ -1633,15 +1749,33 @@ function createParcel(){
   document.getElementById("bkRec").value = "";
   document.getElementById("bkRPhone").value = "";
   document.getElementById("bkAddr").value = "";
-  alert("Parcel Booked! Tracking ID: " + p.id + (offer.customRate > 0 ? " (Custom Rate Rs. " + offer.customRate + " applied)" : ""));
+  alert("Parcel Booked! Tracking ID: " + p.id + (handoverChoice==="REQ_PICKUP" ? " — Pickup Alert sent to your city Rider & Booking Officer!" : ""));
   refreshAllUI();
 }
 
 function toggleCodInput(){
-  document.getElementById("bkCod").disabled = (document.getElementById("bkMode").value !== "Seller COD");
-}
-
-function toggleScanBoxes(){
+  const mode = document.getElementById("bkMode").value;
+  document.getElementById("bkCod").disabled = (mode !== "Seller COD");
+  const isSellerOrPartner = ME && ["Seller","Courier Partner"].includes(ME.role);
+  const regWrap = document.getElementById("bkRegSellerWrap");
+  if(regWrap){
+    regWrap.classList.toggle("hidden", isSellerOrPartner || mode === "Walk-in Cash");
+  }
+  if(!isSellerOrPartner){
+    const sInp = document.getElementById("bkSender");
+    const pInp = document.getElementById("bkSPhone");
+    if(mode === "Walk-in Cash"){
+      const regSel = document.getElementById("bkRegSeller");
+      if(regSel) regSel.value = "";
+      if(sInp){ sInp.readOnly = false; sInp.value = ""; }
+      if(pInp){ pInp.readOnly = false; pInp.value = ""; }
+    } else {
+      if(sInp) sInp.readOnly = true;
+      if(pInp) pInp.readOnly = true;
+      onSelectRegSeller();
+    }
+  }
+}function toggleScanBoxes(){
   const st = document.getElementById("scStat").value;
   document.getElementById("rtoReasonWrap").classList.toggle("hidden", st !== "RTO Initiated");
   document.getElementById("delayReasonWrap").classList.toggle("hidden", st !== "Delivery Delayed (Emergency / Weather)");
@@ -1677,7 +1811,7 @@ function updateParcelStatus(id, newSt, reason, proofImg){
 
   if(newSt === "RTO Initiated"){
     if(!reason) return alert("Compulsory RTO Reason must be selected!");
-    const offer = isSellerFreeOffer(p.sender);
+    const offer = isSellerFreeOffer(p.sender, p.sellerUser);
     p.rtoReason = reason;
     p.delFee = 0;
     p.codFee = 0;
@@ -1688,6 +1822,9 @@ function updateParcelStatus(id, newSt, reason, proofImg){
   if(proofImg) p.proofImg = proofImg;
   p.status = newSt;
   if(ME && ME.role==="Rider" && ["Out for Delivery","Delivered","Delivery Delayed (Emergency / Weather)"].includes(newSt)) p.rider = ME.name;
+  if(ME && ME.role==="Booking Officer" && ["Picked Up","At City Booking Office","Dispatched to Pirwadhai Hub"].includes(newSt) && !p.officeHandledBy){
+    p.officeHandledBy = ME.name;
+  }
   p.history = p.history || [];
   p.history.push({st: newSt + (reason ? " ["+reason+"]" : ""), at: new Date().toLocaleString(), by: ME?ME.name:"Staff", proof: proofImg||""});
   saveLocal(false);
@@ -1783,13 +1920,13 @@ function adminDeleteParcel(id){
   DB.parcels = DB.parcels.filter(x=>x.id!==id);
   saveLocal(false);
   refreshAllUI();
-}
-function bulkHubAction(mode){
+}function bulkHubAction(mode){
   if(!ME) return;
   let count = 0;
   DB.parcels.forEach(p=>{
     if(mode==="DISPATCH" && ["Booked","Picked Up","At City Booking Office"].includes(p.status) && (ME.role==="Admin" || p.orig===ME.city)){
       p.status = "Dispatched to Pirwadhai Hub";
+      if(ME.role==="Booking Officer" && !p.officeHandledBy) p.officeHandledBy = ME.name;
       p.history.push({st:"Dispatched to Pirwadhai Hub", at:new Date().toLocaleString(), by:ME.name});
       sendWhatsApp(p.id, "REC", true);
       sendWhatsApp(p.id, "SENDER", true);
@@ -1835,8 +1972,8 @@ function saveNotice(){
   alert("Urgent Notice updated!");
 }
 
-function showSellerPayoutSlip(sellerName){
-  const list = DB.parcels.filter(p=>p.sender===sellerName && p.mode==="Seller COD" && p.status==="Delivered" && !p.sellerPaid);
+function showSellerPayoutSlip(sellerName, sellerUser){
+  const list = DB.parcels.filter(p => (sellerUser ? p.sellerUser===sellerUser : p.sender===sellerName) && p.mode==="Seller COD" && p.status==="Delivered" && !p.sellerPaid);
   if(!list.length) return alert("No unpaid delivered parcels for " + sellerName);
   const totCod = list.reduce((s,p)=>s+(Number(p.cod)||0),0);
   const totDel = list.reduce((s,p)=>s+(Number(p.delFee)||0),0);
@@ -1844,7 +1981,7 @@ function showSellerPayoutSlip(sellerName){
   const totPkg = list.reduce((s,p)=>s+(Number(p.pkgFee)||0),0);
   const totCodFee = list.reduce((s,p)=>s+(Number(p.codFee)||0),0);
   const totNet = list.reduce((s,p)=>s+(Number(p.netSeller)||0),0);
-  const u = DB.users.find(x=>x.name===sellerName || x.extra===sellerName);
+  const u = DB.users.find(x => (sellerUser && x.user===sellerUser) || x.name===sellerName || x.extra===sellerName);
   const accInfo = u ? `${u.payMethod} — ${u.payAcc}` : "On File";
   const slipTxt = `IPS COD Payout Slip
 Seller/Partner: ${sellerName}
@@ -1875,16 +2012,16 @@ Account: ${accInfo}`;
     </div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       ${cleanWa ? `<a href="https://wa.me/${cleanWa}?text=${encodeURIComponent(slipTxt)}" target="_blank" class="btn btn-ok btn-sm">&#128172; Send Slip on WhatsApp</a>` : ""}
-      <button class="btn btn-navy btn-sm" onclick="settleAllForSeller('${sellerName}');document.getElementById('docModal').classList.add('hidden')">&#9989; Confirm &amp; Mark Paid</button>
+      <button class="btn btn-navy btn-sm" onclick="settleAllForSeller('${sellerName}','${sellerUser||''}');document.getElementById('docModal').classList.add('hidden')">&#9989; Confirm &amp; Mark Paid</button>
     </div>`;
   document.getElementById("docModal").classList.remove("hidden");
 }
 
-function settleAllForSeller(sellerName){
+function settleAllForSeller(sellerName, sellerUser){
   if(!ME || ME.role!=="Admin") return;
   if(!confirm("Mark all delivered COD parcels for '" + sellerName + "' as Cash Received & Seller Paid?")) return;
   DB.parcels.forEach(p=>{
-    if(p.sender===sellerName && p.mode==="Seller COD" && p.status==="Delivered"){
+    if((sellerUser ? p.sellerUser===sellerUser : p.sender===sellerName) && p.mode==="Seller COD" && p.status==="Delivered"){
       p.cashCollected = true;
       p.sellerPaid = true;
     }
@@ -1984,8 +2121,7 @@ async function trackParcel(){
     <p style="font-size:13px;margin:6px 0"><b>Receiver:</b> ${p.rec} | <b>COD:</b> Rs. ${p.cod}</p>
     <ul style="padding-left:18px;font-size:12.5px">${histHtml}</ul>
   </div>`;
-}
-function postReview(){
+}function postReview(){
   const name = document.getElementById("revName").value.trim();
   const stars = Number(document.getElementById("revStars").value);
   const text = document.getElementById("revText").value.trim();
@@ -2229,7 +2365,16 @@ function calcCommission(cnt){
 function getScopedParcels(){
   if(!ME) return [];
   if(ME.role === "Admin" || ME.role === "Hub Manager") return DB.parcels;
-  if(ME.role === "Seller" || ME.role === "Courier Partner") return DB.parcels.filter(x=>x.sender===ME.name || x.sender===ME.extra);
+  if(ME.role === "Seller" || ME.role === "Courier Partner"){
+    return DB.parcels.filter(x => {
+      if(x.sellerUser) return x.sellerUser === ME.user;
+      if(x.bookedByRole && x.bookedByRole !== "Seller" && x.bookedByRole !== "Courier Partner") return false;
+      const storeMatch = ME.extra && ME.extra.trim() !== "" && x.sender === ME.extra;
+      const nameMatch = ME.name && ME.name.trim() !== "" && x.sender === ME.name;
+      const cityMatch = !x.orig || x.orig === ME.city;
+      return cityMatch && (storeMatch || nameMatch);
+    });
+  }
   if(ME.role === "Rider"){
     return DB.parcels.filter(x=>x.rider===ME.name || (x.orig===ME.city && ["Booked","Picked Up"].includes(x.status)));
   }
@@ -2240,8 +2385,7 @@ function getScopedParcels(){
 function toggleAllLblChecks(master){
   const boxes = Array.from(document.querySelectorAll(".lbl-chk"));
   boxes.forEach((b, idx) => { b.checked = master.checked && idx < 4; });
-}
-function refreshAllUI(){
+}function refreshAllUI(){
   const loggedIn = !!ME;
   if(typeof updateNotifBell === "function") updateNotifBell();
   if(DB.customLogo) document.getElementById("hdrLogoImg").src = DB.customLogo;
@@ -2281,6 +2425,7 @@ function refreshAllUI(){
   }
 
   populateCityDropdowns();
+  if(typeof populateRegSellersDropdown === "function") populateRegSellersDropdown();
   if(typeof runRateCalc === "function") runRateCalc();
   document.getElementById("cfgStd").value = DB.stdRate ?? 150;
   document.getElementById("cfgPlat").value = DB.platFee ?? 10;
@@ -2353,19 +2498,18 @@ function refreshAllUI(){
       const totBooked = myP.length;
       const delList = myP.filter(p=>p.status==="Delivered");
       const rtoList = myP.filter(p=>p.status.startsWith("RTO"));
-      const totCod = delList.filter(p=>p.mode==="Seller COD").reduce((s,p)=>s+(Number(p.cod)||0),0);
-      const totFees = myP.reduce((s,p)=>s+(Number(p.delFee)||0)+(Number(p.platFee)||0)+(Number(p.pkgFee)||0)+(Number(p.codFee)||0)+(Number(p.rtoFee)||0),0);
-      const pendingPay = myP.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && !p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0),0);
-      const paidAmt = myP.filter(p=>p.mode==="Seller COD" && p.status==="Delivered" && p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0),0);
+      const delCodList = delList.filter(p=>p.mode==="Seller COD");
+      const totCod = delCodList.reduce((s,p)=>s+(Number(p.cod)||0),0);
+      const totFees = delCodList.reduce((s,p)=>s+(Number(p.delFee)||0)+(Number(p.platFee)||0)+(Number(p.pkgFee)||0)+(Number(p.codFee)||0),0);
+      const pendingPay = delCodList.filter(p=>!p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0),0);
+      const paidAmt = delCodList.filter(p=>p.sellerPaid).reduce((s,p)=>s+(Number(p.netSeller)||0),0);
       grid.innerHTML = `
         <div class="stat-box"><h4>Parcels (Del / RTO / Total)</h4><p>${delList.length} / ${rtoList.length} / ${totBooked}</p></div>
-        <div class="stat-box"><h4>Delivered COD &amp; Total Fees</h4><p>Rs. ${totCod}</p><small style="font-size:10.5px;color:#E2E8F0">Total Deductions: Rs. ${totFees}</small></div>
+        <div class="stat-box"><h4>Delivered COD &amp; COD Deductions</h4><p>Rs. ${totCod}</p><small style="font-size:10.5px;color:#E2E8F0">COD Deductions: Rs. ${totFees}</small></div>
         <div class="stat-box" style="border-bottom-color:var(--ok)"><h4>Pending Net COD Payable</h4><p style="color:#86EFAC">Rs. ${pendingPay}</p></div>
         <div class="stat-box"><h4>Already Paid / Settled</h4><p>Rs. ${paidAmt}</p></div>`;
     }
-  }
-
-  const activeDelivery = myP.filter(p=>!["Delivered","RTO Returned to Seller"].includes(p.status)).slice(0,30);
+  }  const activeDelivery = myP.filter(p=>!["Delivered","RTO Returned to Seller"].includes(p.status)).slice(0,30);
   document.getElementById("myDeliveryCards").innerHTML = activeDelivery.length ? activeDelivery.map(p=>{
     const mapUrl = getMapsLink(p.gps, p.addr, p.dest);
     const isDeliveryStaff = ME && (["Admin","Hub Manager"].includes(ME.role) || (ME.role==="Rider" && p.rider===ME.name && ["Out for Delivery","Delivery Delayed (Emergency / Weather)"].includes(p.status)));
@@ -2406,15 +2550,17 @@ function refreshAllUI(){
         ${isAdmin ? `<button class="btn btn-sm btn-navy" onclick="adminEditParcel('${p.id}')">&#9998; Edit</button><button class="btn btn-sm btn-err" onclick="adminDeleteParcel('${p.id}')">&#128465; Del</button>` : ""}
       </div>
     </div>`;
-  }).join("") : "<p style='color:var(--mut);font-size:13px'>No active parcels assigned.</p>";
-  const q = (document.getElementById("ledSearch")?.value || "").toLowerCase();
+  }).join("") : "<p style='color:var(--mut);font-size:13px'>No active parcels assigned.</p>";  const q = (document.getElementById("ledSearch")?.value || "").toLowerCase();
   const fDate = document.getElementById("ledFromDate")?.value || "";
   const tDate = document.getElementById("ledToDate")?.value || "";
+  const stFilter = document.getElementById("ledStatusFilter")?.value || "ACTIVE";
   const filteredP = myP.filter(p=>{
     const mTxt = !q || p.id.toLowerCase().includes(q) || p.rec.toLowerCase().includes(q) || p.rPhone.includes(q) || p.sender.toLowerCase().includes(q);
     const mFrom = !fDate || (p.date && p.date >= fDate);
     const mTo = !tDate || (p.date && p.date <= tDate);
-    return mTxt && mFrom && mTo;
+    const isFinalDone = (p.status === "Delivered" || p.status === "RTO Returned to Seller");
+    const mSt = (stFilter === "ALL") ? true : (stFilter === "DELIVERED" ? isFinalDone : !isFinalDone);
+    return mTxt && mFrom && mTo && mSt;
   });
   document.getElementById("ledgerBody").innerHTML = filteredP.map(p=>`<tr>
     <td><input type="checkbox" class="lbl-chk" value="${p.id}"></td>
@@ -2435,8 +2581,7 @@ function refreshAllUI(){
       ${p.proofImg?`<br><button class="btn btn-sm btn-out" onclick="viewProofPhoto('${p.id}')">&#128248; Proof</button>`:""}
     </td>
     <td style="display:flex;gap:4px;flex-wrap:wrap">
-      <button class="btn btn-sm btn-navy" onclick="printLabel('${p.id}',false)">Label</button>
-      <button class="btn btn-sm btn-err" onclick="printLabel('${p.id}',true)">RTO Label</button>
+      ${p.status !== "Delivered" ? `<button class="btn btn-sm btn-navy" onclick="printLabel('${p.id}',false)">Label</button><button class="btn btn-sm btn-err" onclick="printLabel('${p.id}',true)">RTO Label</button>` : `<span class="badge b-ok">Delivered</span>`}
       <button class="btn btn-sm btn-out" onclick="viewParcelHistory('${p.id}')">&#128220; Log</button>
       <button class="btn btn-sm btn-ok" onclick="sendWhatsApp('${p.id}','SENDER',false)">WA Sender</button>
       <button class="btn btn-sm btn-gold" onclick="sendWhatsApp('${p.id}','REC',false)">WA Rec</button>
@@ -2466,7 +2611,7 @@ function refreshAllUI(){
     const days = DB.attendance.filter(a=>a.user===s.user).length;
     const base = days * 1200;
     const done = (s.role === "Booking Officer")
-      ? DB.parcels.filter(p=>p.bookedBy===s.name && p.status==="Delivered").length
+      ? DB.parcels.filter(p => (p.bookedBy===s.name || p.pickupAcceptedBy===s.name || p.officeHandledBy===s.name) && p.status==="Delivered").length
       : DB.parcels.filter(p=>p.rider===s.name && p.status==="Delivered").length;
     const comm = calcCommission(done);
     const expCnt = DB.parcels.filter(p=>p.pickupAcceptedBy===s.name && Number(p.expressBonus)>0).length;
@@ -2485,15 +2630,14 @@ function refreshAllUI(){
 
   if(ME){
     const myDone = (ME.role === "Booking Officer")
-      ? DB.parcels.filter(p=>p.bookedBy===ME.name && p.status==="Delivered").length
+      ? DB.parcels.filter(p => (p.bookedBy===ME.name || p.pickupAcceptedBy===ME.name || p.officeHandledBy===ME.name) && p.status==="Delivered").length
       : DB.parcels.filter(p=>p.rider===ME.name && p.status==="Delivered").length;
     const myExp = DB.parcels.filter(p=>p.pickupAcceptedBy===ME.name && Number(p.expressBonus)>0).length;
     const officeRtoCash = DB.parcels.filter(p=>p.orig===ME.city && p.status==="RTO Returned to Seller" && p.mode!=="Seller COD").reduce((s,p)=>s+(Number(p.rtoFee)||0),0);
     document.getElementById("myTodayCnt").textContent = (ME.role==="Booking Officer")
-      ? `Del: ${myDone} | RTO Cash: Rs. ${officeRtoCash}`
+      ? `Del: ${myDone} | Exp: ${myExp} | RTO Cash: Rs. ${officeRtoCash}`
       : `${myDone} Del | ${myExp} Exp`;
-  }
-  if(isAdmin){
+  }  if(isAdmin){
     const today = new Date().toISOString().slice(0,10);
     const revDel = DB.parcels.reduce((s,p)=>s + (Number(p.delFee)||0), 0);
     const revPlat = DB.parcels.reduce((s,p)=>s + (Number(p.platFee)||0), 0);
@@ -2517,16 +2661,17 @@ function refreshAllUI(){
 
     const sellers = {};
     DB.parcels.filter(p=>p.mode==="Seller COD" && p.status==="Delivered").forEach(p=>{
-      if(!sellers[p.sender]) sellers[p.sender] = {cod:0, net:0, unpaid:0};
-      sellers[p.sender].cod += Number(p.cod)||0;
-      if(!p.sellerPaid){ sellers[p.sender].net += Number(p.netSeller)||0; sellers[p.sender].unpaid++; }
+      const sKey = p.sellerUser || p.sender;
+      if(!sellers[sKey]) sellers[sKey] = {name:p.sender, user:p.sellerUser||"", cod:0, net:0, unpaid:0};
+      sellers[sKey].cod += Number(p.cod)||0;
+      if(!p.sellerPaid){ sellers[sKey].net += Number(p.netSeller)||0; sellers[sKey].unpaid++; }
     });
-    document.getElementById("sellerSumBody").innerHTML = Object.keys(sellers).length ? Object.keys(sellers).map(sName=>`<tr>
-      <td><b>${sName}</b></td>
-      <td>Rs. ${sellers[sName].cod}</td>
-      <td><b>Rs. ${sellers[sName].net}</b></td>
-      <td>${sellers[sName].unpaid}</td>
-      <td style="display:flex;gap:4px;flex-wrap:wrap">${sellers[sName].unpaid > 0 ? `<button class="btn btn-sm btn-navy" onclick="showSellerPayoutSlip('${sName}')">&#129534; Slip &amp; Settle</button>` : `<span class="badge b-ok">All Paid</span>`}</td>
+    document.getElementById("sellerSumBody").innerHTML = Object.keys(sellers).length ? Object.keys(sellers).map(sKey=>`<tr>
+      <td><b>${sellers[sKey].name}</b>${sellers[sKey].user?`<br><small style="color:var(--mut)">@${sellers[sKey].user}</small>`:""}</td>
+      <td>Rs. ${sellers[sKey].cod}</td>
+      <td><b>Rs. ${sellers[sKey].net}</b></td>
+      <td>${sellers[sKey].unpaid}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">${sellers[sKey].unpaid > 0 ? `<button class="btn btn-sm btn-navy" onclick="showSellerPayoutSlip('${sellers[sKey].name}','${sellers[sKey].user}')">&#129534; Slip &amp; Settle</button>` : `<span class="badge b-ok">All Paid</span>`}</td>
     </tr>`).join("") : "<tr><td colspan='5'>No delivered COD parcels yet.</td></tr>";
 
     const riderMap = {};
@@ -2597,8 +2742,7 @@ function refreshAllUI(){
       </td>
     </tr>`).join("");
   }
-}
-function sendWhatsApp(pid, target, autoOnly){
+}function sendWhatsApp(pid, target, autoOnly){
   const p = DB.parcels.find(x=>x.id===pid);
   if(!p) return;
   const phone = (target === "SENDER" ? p.sPhone : p.rPhone) || "";
@@ -2676,17 +2820,20 @@ function renderAndPrintLabels(list, isRto, isA4){
 
 function printLabel(pid, isRto){
   const p = DB.parcels.find(x=>x.id===pid);
-  if(p) renderAndPrintLabels([p], isRto, false);
+  if(!p) return;
+  if(p.status === "Delivered") return alert("Delivered parcel cannot be printed as shipping label!");
+  renderAndPrintLabels([p], isRto, false);
 }
 
 function printA4Batch(isRto){
   const checked = Array.from(document.querySelectorAll(".lbl-chk:checked")).map(c=>c.value);
   let list = [];
   if(checked.length){
-    list = DB.parcels.filter(p=>checked.includes(p.id)).slice(0, 4);
+    list = DB.parcels.filter(p=>checked.includes(p.id) && p.status !== "Delivered").slice(0, 4);
   } else {
-    list = getScopedParcels().slice(0, 4);
+    list = getScopedParcels().filter(p => isRto ? p.status.startsWith("RTO") : !["Delivered","RTO Returned to Seller","RTO Initiated"].includes(p.status)).slice(0, 4);
   }
+  if(!list.length) return alert("No active / un-delivered parcels found to print!");
   renderAndPrintLabels(list, isRto, true);
 }
 
@@ -2752,7 +2899,7 @@ function printAdminReport(){
     const rows = staff.map((s,i)=>{
       const days = DB.attendance.filter(a=>a.user===s.user).length;
       const base = days * 1200;
-      const done = (s.role==="Booking Officer") ? DB.parcels.filter(p=>p.bookedBy===s.name && p.status==="Delivered").length : DB.parcels.filter(p=>p.rider===s.name && p.status==="Delivered").length;
+      const done = (s.role==="Booking Officer") ? DB.parcels.filter(p=>(p.bookedBy===s.name || p.pickupAcceptedBy===s.name || p.officeHandledBy===s.name) && p.status==="Delivered").length : DB.parcels.filter(p=>p.rider===s.name && p.status==="Delivered").length;
       const comm = calcCommission(done);
       const exp = DB.parcels.filter(p=>p.pickupAcceptedBy===s.name).reduce((sum,p)=>sum+(Number(p.expressBonus)||0),0);
       const adj = DB.payrollAdj[s.user] || {bonus:0, advance:0};
