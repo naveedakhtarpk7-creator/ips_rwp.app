@@ -103,8 +103,11 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
   #printArea{position:fixed;left:0;top:0;width:100%;background:#fff}
   #printArea.grid-a4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
   #printArea.grid-a4 .dz-lbl{height:136mm;padding:7px}
-  #printArea.single-lbl{width:4in}
-  #printArea.single-lbl .dz-lbl{height:5.8in;padding:8px}
+    #printArea.single-lbl{width:50mm;max-width:100%}
+  #printArea.single-lbl .dz-lbl{height:75mm;padding:3px;font-size:8.5px;border-width:1px}
+  #printArea.single-lbl .dz-box{padding:2px 4px;margin-top:2px;font-size:8.5px;line-height:1.2}
+  #printArea.single-lbl .dz-tbl{font-size:8.5px}
+  #printArea.single-lbl .dz-tbl td{padding:1px 3px}
   #printArea.rpt-mode{position:static;width:100%}
 }
 </style>
@@ -749,11 +752,26 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       <div class="card" style="background:#F8FAFC;margin-top:10px;padding:10px">
         <strong style="font-size:12.5px;color:var(--navy)">&#128247; Compulsory Documents (Auto-Compressed):</strong>
         <div class="grid2" style="margin-top:6px">
-          <div><label>CNIC Front *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'cnicFront')"></div>
-          <div><label>CNIC Back *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'cnicBack')"></div>
-          <div><label>Live Selfie *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'selfie')"></div>
-          <div id="docBikeWrap" class="hidden"><label>License / Bike Book *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'bikeDoc')"></div>
-          <div id="docPoliceWrap" class="hidden"><label>Police Certificate *</label><input type="file" accept="image/*" onchange="handleDocUpload(this,'policeCert')"></div>
+          <div>
+  <label>CNIC Front * <span id="st_cnicFront" style="color:var(--ok)"></span></label>
+  <input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleDocUpload(this,'cnicFront')">
+</div>
+<div>
+  <label>CNIC Back * <span id="st_cnicBack" style="color:var(--ok)"></span></label>
+  <input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleDocUpload(this,'cnicBack')">
+</div>
+<div>
+  <label>Live Selfie * <span id="st_selfie" style="color:var(--ok)"></span></label>
+  <input type="file" accept="image/*" capture="user" onclick="this.value=null" onchange="handleDocUpload(this,'selfie')">
+</div>
+<div id="docBikeWrap" class="hidden">
+  <label>License / Bike Book * <span id="st_bikeDoc" style="color:var(--ok)"></span></label>
+  <input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleDocUpload(this,'bikeDoc')">
+</div>
+<div id="docPoliceWrap" class="hidden">
+  <label>Police Certificate * <span id="st_policeCert" style="color:var(--ok)"></span></label>
+  <input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleDocUpload(this,'policeCert')">
+</div>
         </div>
       </div>
       <button class="btn btn-ok" style="width:100%;margin-top:6px" onclick="submitFreeReg()">Submit Free Registration</button>
@@ -1135,7 +1153,12 @@ function compressImage(file, maxW, cb){
 
 function handleDocUpload(input, key){
   if(input.files && input.files[0]){
-    compressImage(input.files[0], 160, dataUrl => { TEMP_DOCS[key] = dataUrl; });
+    const st = document.getElementById("st_" + key);
+    if(st) st.textContent = "⏳...";
+    compressImage(input.files[0], 160, dataUrl => {
+      TEMP_DOCS[key] = dataUrl;
+      if(st) st.textContent = "✓ Ready";
+    });
   }
 }
 
@@ -2810,7 +2833,8 @@ function renderAndPrintLabels(list, isRto, isA4){
   try{
     if(window.JsBarcode){
       list.forEach((p, idx) => {
-        JsBarcode("#bcSvg_" + idx, p.id, {format:"CODE128", width:1.6, height:36, displayValue:false, margin:0});
+            JsBarcode("#bcSvg_" + idx, p.id, {format:"CODE128", width:1.1, height:22, displayValue:false, margin:0});
+
       });
     }
   }catch(e){}
@@ -2914,13 +2938,33 @@ function printAdminReport(){
   }
 }
 
+async function safeFetch(url, options, timeoutMs = 15000){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try{
+    const res = await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
+    clearTimeout(timer);
+    return res;
+  }catch(e){
+    clearTimeout(timer);
+    throw e;
+  }
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   loadLocal();
   refreshAllUI();
   loadSession();
   syncFromCloud();
-  setInterval(syncFromCloud, 30000);
+  setInterval(() => {
+    const authOpen = !document.getElementById("authModal").classList.contains("hidden");
+    const docOpen = !document.getElementById("docModal").classList.contains("hidden");
+    if(!authOpen && !docOpen && navigator.onLine){
+      syncFromCloud();
+    }
+  }, 45000);
 });
+
 </script>
 </body>
 </html>
