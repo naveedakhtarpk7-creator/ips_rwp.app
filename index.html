@@ -2994,6 +2994,60 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }, 45000);
 });
+function saveRegDraft(){
+  try{
+    const draft = {
+      role: document.getElementById("rgRole").value,
+      name: document.getElementById("rgName").value,
+      phone: document.getElementById("rgPhone").value,
+      cnic: document.getElementById("rgCnic").value,
+      city: document.getElementById("rgCity").value,
+      extra: document.getElementById("rgExtra").value,
+      payMethod: document.getElementById("rgPayMethod").value,
+      payAcc: document.getElementById("rgPayAcc").value,
+      addr: document.getElementById("rgAddr").value,
+      user: document.getElementById("rgUser").value
+    };
+    sessionStorage.setItem("IPS_REG_DRAFT", JSON.stringify(draft));
+  }catch(e){}
+}
+
+function restoreRegDraft(){
+  try{
+    const raw = sessionStorage.getItem("IPS_REG_DRAFT");
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.role) document.getElementById("rgRole").value = d.role;
+    if(d.name) document.getElementById("rgName").value = d.name;
+    if(d.phone) document.getElementById("rgPhone").value = d.phone;
+    if(d.cnic) document.getElementById("rgCnic").value = d.cnic;
+    if(d.city) document.getElementById("rgCity").value = d.city;
+    if(d.extra) document.getElementById("rgExtra").value = d.extra;
+    if(d.payMethod) document.getElementById("rgPayMethod").value = d.payMethod;
+    if(d.payAcc) document.getElementById("rgPayAcc").value = d.payAcc;
+    if(d.addr) document.getElementById("rgAddr").value = d.addr;
+    if(d.user) document.getElementById("rgUser").value = d.user;
+    toggleRegFields();
+  }catch(e){}
+}
+
+function switchAuthTab(mode){
+  document.getElementById("authLoginBox").classList.toggle("hidden", mode!=="login");
+  document.getElementById("authRegBox").classList.toggle("hidden", mode!=="reg");
+  if(mode==="reg"){ TEMP_DOCS = {}; toggleRegFields(); restoreRegDraft(); }
+}
+
+function handleDocUpload(input, key){
+  saveRegDraft();
+  if(input.files && input.files[0]){
+    const st = document.getElementById("st_" + key);
+    if(st) st.textContent = "⏳...";
+    compressImage(input.files[0], 110, dataUrl => {
+      TEMP_DOCS[key] = dataUrl;
+      if(st) st.textContent = "✓ Ready";
+    });
+  }
+}
 
 </script>
 </body>
