@@ -103,11 +103,17 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
   #printArea{position:fixed;left:0;top:0;width:100%;background:#fff}
   #printArea.grid-a4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
   #printArea.grid-a4 .dz-lbl{height:136mm;padding:7px}
-    #printArea.single-lbl{width:50mm;max-width:100%}
+      #printArea.single-lbl{width:50mm;max-width:100%}
   #printArea.single-lbl .dz-lbl{height:75mm;padding:3px;font-size:8.5px;border-width:1px}
   #printArea.single-lbl .dz-box{padding:2px 4px;margin-top:2px;font-size:8.5px;line-height:1.2}
   #printArea.single-lbl .dz-tbl{font-size:8.5px}
   #printArea.single-lbl .dz-tbl td{padding:1px 3px}
+  #printArea.pos-58mm{width:48mm;max-width:100%}
+  #printArea.pos-58mm .dz-lbl{height:auto;min-height:68mm;padding:2px;font-size:8px;border-width:1px}
+  #printArea.pos-58mm .dz-box{padding:2px 3px;margin-top:2px;font-size:8px;line-height:1.2}
+  #printArea.pos-58mm .dz-tbl{font-size:8px}
+  #printArea.pos-58mm .dz-tbl td{padding:1px 2px}
+  #printArea.pos-58mm svg{max-width:44mm!important;height:auto!important}
   #printArea.rpt-mode{position:static;width:100%}
 }
 </style>
@@ -428,6 +434,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
         <div><label>Sender / Store / Partner Name *</label><input id="bkSender"></div>
         <div><label>Sender Phone *</label><input id="bkSPhone" placeholder="03XX-XXXXXXX"></div>
         <div><label>COD Amount (Rs.) *</label><input id="bkCod" type="number" value="0" min="0"></div>
+                <div class="admin-only hidden"><label>Label DC Rs. (Admin Only - Optional)</label><input id="bkCustomDc" type="number" min="0" placeholder="Khali = Normal COD"></div>
         <div><label>Receiver Name *</label><input id="bkRec"></div>
         <div><label>Receiver Phone *</label><input id="bkRPhone" placeholder="03XX-XXXXXXX"></div>
         <div><label>Weight (Max 1.0 KG) *</label><input id="bkWt" type="number" step="0.1" max="1" value="0.5"></div>
@@ -1713,6 +1720,8 @@ function isSellerFreeOffer(sellerName, sellerUser){
     gps: "",
     wt: wt,
     cod: cod,
+        customLabelDc: (ME && ME.role==="Admin" && document.getElementById("bkCustomDc")?.value.trim()!=="") ? Number(document.getElementById("bkCustomDc").value) : null,
+
     codFee: codFee,
     delFee: delFee,
     platFee: platFee,
@@ -1768,6 +1777,8 @@ function isSellerFreeOffer(sellerName, sellerUser){
     document.getElementById("bkSPhone").value = "";
   }
   document.getElementById("bkCod").value = "0";
+    if(document.getElementById("bkCustomDc")) document.getElementById("bkCustomDc").value = "";
+
   document.getElementById("bkPkg").value = "0";
   document.getElementById("bkRec").value = "";
   document.getElementById("bkRPhone").value = "";
@@ -2604,7 +2615,8 @@ function toggleAllLblChecks(master){
       ${p.proofImg?`<br><button class="btn btn-sm btn-out" onclick="viewProofPhoto('${p.id}')">&#128248; Proof</button>`:""}
     </td>
     <td style="display:flex;gap:4px;flex-wrap:wrap">
-      ${p.status !== "Delivered" ? `<button class="btn btn-sm btn-navy" onclick="printLabel('${p.id}',false)">Label</button><button class="btn btn-sm btn-err" onclick="printLabel('${p.id}',true)">RTO Label</button>` : `<span class="badge b-ok">Delivered</span>`}
+            ${p.status !== "Delivered" ? `<button class="btn btn-sm btn-navy" onclick="printLabel('${p.id}',false)">Label</button><button class="btn btn-sm btn-gold" onclick="printPosLabel('${p.id}',false)" title="58mm POS Printer">POS 58mm</button><button class="btn btn-sm btn-err" onclick="printLabel('${p.id}',true)">RTO Label</button>` : `<span class="badge b-ok">Delivered</span>`}
+
       <button class="btn btn-sm btn-out" onclick="viewParcelHistory('${p.id}')">&#128220; Log</button>
       <button class="btn btn-sm btn-ok" onclick="sendWhatsApp('${p.id}','SENDER',false)">WA Sender</button>
       <button class="btn btn-sm btn-gold" onclick="sendWhatsApp('${p.id}','REC',false)">WA Rec</button>
@@ -2782,6 +2794,9 @@ function toggleAllLblChecks(master){
 function buildDarazCardHTML(p, isRto, idx){
   const logoSrc = document.getElementById("hdrLogoImg").src;
   const isExpress = String(p.mode||"").toLowerCase().includes("express");
+    const hasCustomDc = p.customLabelDc !== null && p.customLabelDc !== undefined && !isNaN(Number(p.customLabelDc));
+  const modeLabel = isRto ? "RTO" : (hasCustomDc ? "DC (DELIVERY)" : (p.mode === "Seller COD" ? "COD" : "NON-COD"));
+  const amtLabel = isRto ? ("RTO PKR " + p.rtoFee) : (hasCustomDc ? ("PKR " + Number(p.customLabelDc).toFixed(2)) : ("PKR " + Number(p.cod||0).toFixed(2)));
   return `
     <div class="dz-lbl">
       <div>
@@ -2801,8 +2816,9 @@ function buildDarazCardHTML(p, isRto, idx){
             <tr><td style="border-top:none;border-right:none">${isRto ? "RETURN (RTO)" : (isExpress ? "EXPRESS" : "STANDARD")}</td></tr>
             <tr><td style="border-right:none">${p.wt} KG</td></tr>
             <tr><td style="border-right:none">${isRto ? p.dest + " &rarr; " + p.orig : p.orig + " &rarr; " + p.dest}</td></tr>
-            <tr><td style="border-right:none">${p.mode === "Seller COD" ? "COD" : "NON-COD"}</td></tr>
-            <tr><td style="border-bottom:none;border-right:none;font-size:13px;font-weight:900">${isRto ? "RTO PKR " + p.rtoFee : "PKR " + Number(p.cod||0).toFixed(2)}</td></tr>
+                        <tr><td style="border-right:none">${modeLabel}</td></tr>
+            <tr><td style="border-bottom:none;border-right:none;font-size:13px;font-weight:900">${amtLabel}</td></tr>
+
           </table>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:9.5px;padding:2px 4px;border-bottom:1px solid #000">
@@ -2848,7 +2864,21 @@ function printLabel(pid, isRto){
   if(p.status === "Delivered") return alert("Delivered parcel cannot be printed as shipping label!");
   renderAndPrintLabels([p], isRto, false);
 }
-
+function printPosLabel(pid, isRto){
+  const p = DB.parcels.find(x=>x.id===pid);
+  if(!p) return;
+  if(p.status === "Delivered") return alert("Delivered parcel cannot be printed as shipping label!");
+  const area = document.getElementById("printArea");
+  area.className = "pos-58mm";
+  area.innerHTML = buildDarazCardHTML(p, isRto, 0);
+  try{
+    if(window.JsBarcode){
+      JsBarcode("#bcSvg_0", p.id, {format:"CODE128", width:0.95, height:20, displayValue:false, margin:0});
+    }
+  }catch(e){}
+  setTimeout(()=>{ window.print(); }, 250);
+  setTimeout(()=>{ area.className = "hidden"; }, 3500);
+}
 function printA4Batch(isRto){
   const checked = Array.from(document.querySelectorAll(".lbl-chk:checked")).map(c=>c.value);
   let list = [];
