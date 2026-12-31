@@ -1,0 +1,15 @@
+{
+  "name": "Islamabad Parcel Service (IPS)",
+  "short_name": "IPS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "icons": [
+    {
+      "src": "ips-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
