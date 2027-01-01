@@ -6,10 +6,8 @@
 <title>IPS - Islamabad Parcel Service | Nationwide Courier & COD Service in Pakistan</title>
 <meta name="description" content="IPS (Islamabad Parcel Service) is a nationwide courier and COD delivery service in Pakistan offering Rs. 150 flat rate delivery, live parcel tracking, and 24-hour seller payments.">
 <meta name="keywords" content="IPS, Islamabad Parcel Service, IPS Courier, IPS Tracking, Courier Service Pakistan, COD Delivery Pakistan, Online Parcel Tracking">
-  <meta name="google-site-verification" content="mpPbkQD6Q-D3oqBMITe1zHq8ew9ErwZr7s0SpOzApUk" />
-  <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="ips-logo.png">
-<link rel="apple-touch-icon" href="ips-logo.png">
+<meta name="google-site-verification" content="ZVEGqgZ5toNsM_0rgrfUxQAg5xIg3BhICOSuZa6AmM0" />
+<link rel="manifest" href="manifest.json">
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
@@ -145,7 +143,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
     </div>
     <button class="btn btn-out btn-sm" onclick="testAlertSound()" title="Test Alert Sound">&#128266; Sound</button>
-    <button class="btn btn-out btn-sm" onclick="window.open('https://ips-rwp.netlify.app/', '_blank')">&#128242; Install App</button>
+    <button class="btn btn-out btn-sm" onclick="window.open('https://naveedakhtarpk7-creator.github.io/ips_rwp.app/', '_blank')">&#128242; Install App</button>
     <span class="pill" id="syncBadge">&#9729; Cloud Synced &#10003;</span>
     <span id="userChip" class="badge b-info hidden"></span>
     <a href="mall.html" class="btn" style="background:#f59e0b;color:#0b1f3a;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px">🛍️ Islamabad Shopping Mall</a>
@@ -946,20 +944,71 @@ function buildRoleNotifs(){
     </div>`).join("") : "<div style='padding:10px;text-align:center;color:var(--mut);font-size:12px'>No new alerts right now.</div>";
 }
 
-function makeTrackingId(){
+function getRolePrefix(role){
+  const map = {
+    "Admin": "CEO",
+    "Seller": "SLR",
+    "Booking Officer": "BO",
+    "Rider": "RDR",
+    "Courier Partner": "PRT",
+    "Hub Manager": "HM"
+  };
+  return map[role] || "USR";
+}
+
+function ensureAccountCodes(){
+  if(!Array.isArray(DB.users)) return false;
+  let changed = false;
+  const counters = {};
+  DB.users.forEach(u => {
+    const pref = getRolePrefix(u.role);
+    if(u.accountCode){
+      const m = String(u.accountCode).match(/^([A-Z]+)(\d+)$/);
+      if(m && m[1] === pref){
+        const n = parseInt(m[2], 10);
+        if(!isNaN(n) && n > (counters[pref] || 0)) counters[pref] = n;
+      }
+    }
+  });
+  DB.users.forEach(u => {
+    if(!u.accountCode){
+      const pref = getRolePrefix(u.role);
+      counters[pref] = (counters[pref] || 0) + 1;
+      u.accountCode = pref + String(counters[pref]).padStart(2, "0");
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+function resolveBookingAccountCode(targetUserObj){
+  ensureAccountCodes();
+  if(targetUserObj && targetUserObj.accountCode) return targetUserObj.accountCode;
+  if(ME){
+    if(ME.accountCode) return ME.accountCode;
+    const foundMe = (DB.users || []).find(u => u.user === ME.user);
+    if(foundMe && foundMe.accountCode) return foundMe.accountCode;
+    if(ME.role === "Admin") return "CEO";
+    return getRolePrefix(ME.role) + "01";
+  }
+  return "GEN";
+}
+
+function makeTrackingId(accCode){
   const d = new Date();
   const yy = String(d.getFullYear()).slice(-2);
   const mm = String(d.getMonth() + 1).padStart(2, "0");
   const dd = String(d.getDate()).padStart(2, "0");
-  const prefix = "IPS" + yy + mm + dd;
-  let maxSeq = 1000;
+  const code = String(accCode || "GEN").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const prefix = "IPS-" + code + "-" + yy + mm + dd + "-";
+  let maxSeq = 0;
   DB.parcels.forEach(p => {
     if(p.id && p.id.startsWith(prefix)){
       const num = parseInt(p.id.slice(prefix.length), 10);
       if(!isNaN(num) && num > maxSeq) maxSeq = num;
     }
   });
-  return prefix + (maxSeq + 1);
+  return prefix + String(maxSeq + 1).padStart(3, "0");
 }
 
 function playAlertTone(){
@@ -1408,6 +1457,7 @@ function applyRoleAccess(){
   const uObj = {
     id: "USR-" + Date.now().toString().slice(-5),
     role: role,
+    accountCode: getRolePrefix(role) + String((DB.users||[]).filter(x=>x.role===role).length + 1).padStart(2, "0"),
     name: document.getElementById("rgName").value.trim(),
     phone: document.getElementById("rgPhone").value.trim(),
     cnic: document.getElementById("rgCnic").value.trim(),
@@ -1615,7 +1665,8 @@ function convertPickupToParcel(reqId){
   const bonus = isExp ? 100 : 0;
   const netDel = Math.max(0, (Number(r.rate ?? 150)) - bonus);
   const p = {
-    id: makeTrackingId(),
+    id: makeTrackingId(resolveBookingAccountCode(null)),
+
     mode: isExp ? "Express 30-Min Pickup" : "Walk-in Cash",
     orig: r.city,
     dest: r.dest,
@@ -1708,7 +1759,10 @@ function isSellerFreeOffer(sellerName, sellerUser){
   const platFee = Number(DB.platFee ?? 10);
   const pkgFee = document.getElementById("bkPkg").value === "1" ? Number(DB.pkgFee ?? 20) : 0;
   const handoverChoice = isSellerOrPartner ? (document.getElementById("bkHandover")?.value || "SELF_DROP") : "OFFICE_COUNTER";
-  const newId = makeTrackingId();
+  const selectedSellerObj = (!isSellerOrPartner && selectedRegUser) ? (DB.users || []).find(x => x.user === selectedRegUser) : null;
+const accCodeForBooking = resolveBookingAccountCode(selectedSellerObj);
+const newId = makeTrackingId(accCodeForBooking);
+
 
   const p = {
     id: newId,
@@ -2276,6 +2330,9 @@ function adminEditUser(uid){
   if(newRole.trim()) u.role = newRole.trim();
   if(newCity.trim()) u.city = newCity.trim();
   u.customDelRate = Number(newRate) || 0;
+  const newCode = prompt("Edit Account Code (e.g. SLR01, BO01, RDR01):", u.accountCode || "");
+if(newCode !== null && newCode.trim()) u.accountCode = newCode.trim().toUpperCase();
+
   saveLocal(false);
   refreshAllUI();
 }
@@ -2427,6 +2484,8 @@ function toggleAllLblChecks(master){
   boxes.forEach((b, idx) => { b.checked = master.checked && idx < 4; });
 }function refreshAllUI(){
   const loggedIn = !!ME;
+  if(ensureAccountCodes()) localStorage.setItem("IPS_Live_Data", JSON.stringify(DB));
+
   if(typeof updateNotifBell === "function") updateNotifBell();
   if(DB.customLogo) document.getElementById("hdrLogoImg").src = DB.customLogo;
   const nBar = document.getElementById("urgentNoticeBar");
@@ -2751,7 +2810,8 @@ function toggleAllLblChecks(master){
     </tr>`).join("");
 
     document.getElementById("usersBody").innerHTML = DB.users.map(u=>`<tr>
-      <td><b>${u.name}</b><br><span class="badge b-info">${u.role}</span><br><small>User: ${u.user}</small></td>
+      <td><b>${u.name}</b> <span class="badge b-warn">${u.accountCode||""}</span><br><span class="badge b-info">${u.role}</span><br><small>User: ${u.user}</small></td>
+
       <td>${u.phone}<br><small>${u.cnic}</small></td>
       <td>${u.city}<br><small>${u.addr}</small></td>
       <td>${u.extra||"-"}<br><small>${u.payMethod}: ${u.payAcc}</small>${Number(u.customDelRate)>0?`<br><span class="badge b-ok">Rate: Rs. ${u.customDelRate}</span>`:""}</td>
@@ -3067,10 +3127,6 @@ function handleDocUpload(input, key){
   }
 }
 </style>
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
+
 </body>
 </html>
