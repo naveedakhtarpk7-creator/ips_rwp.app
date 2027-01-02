@@ -143,7 +143,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
     </div>
     <button class="btn btn-out btn-sm" onclick="testAlertSound()" title="Test Alert Sound">&#128266; Sound</button>
-    <button class="btn btn-out btn-sm" onclick="window.open('https://ips-rwp.netlify.app/', '_blank')">&#128242; Install App</button>
+    <button class="btn btn-out btn-sm" onclick="window.open('https://naveedakhtarpk7-creator.github.io/ips_rwp.app/', '_blank')">&#128242; Install App</button>
     <span class="pill" id="syncBadge">&#9729; Cloud Synced &#10003;</span>
     <span id="userChip" class="badge b-info hidden"></span>
     <a href="mall.html" class="btn" style="background:#f59e0b;color:#0b1f3a;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px">🛍️ Islamabad Shopping Mall</a>
@@ -513,7 +513,7 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
       <div id="reader" style="max-width:340px;margin-bottom:12px"></div>
       <div class="grid3">
-        <div><label>Tracking ID *</label><input id="scId" placeholder="IPS2612221001"></div>
+        <div><label>Tracking ID *</label><input id="scId" placeholder="IPS-SLR01-..." oninput="populateScanStatusByRole()"></div>
         <div>
           <label>Next Status (Role Filtered) *</label>
           <select id="scStat" onchange="toggleScanBoxes()"></select>
@@ -574,116 +574,184 @@ th{background:#F8FAFC;color:var(--navy);font-weight:800}
       </div>
       <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Staff Name</th><th>Role</th><th>City</th><th>Time-In</th><th>Time-Out</th><th>Status</th><th class="admin-only hidden">Del</th></tr></thead><tbody id="attBody"></tbody></table></div>
     </div>
-  </div>  <div id="tAdmin" class="tab-pane hidden">
-    <div class="grid4" style="margin-bottom:14px">
+    </div>
+  <div id="tAdmin" class="tab-pane hidden">
+    <div class="grid4" style="margin-bottom:12px">
       <div class="stat-box"><h4>Total Fee Revenue</h4><p id="ceoRev">Rs. 0</p><small id="ceoRevBreak" style="font-size:10.5px;color:#E2E8F0;display:block;margin-top:2px"></small></div>
       <div class="stat-box"><h4>Expenses &amp; Net Profit</h4><p id="ceoProfit">Rs. 0</p><small id="ceoExpBreak" style="font-size:10.5px;color:#E2E8F0;display:block;margin-top:2px"></small></div>
       <div class="stat-box"><h4>Unsettled COD in Market</h4><p id="ceoCod">Rs. 0</p></div>
       <div class="stat-box"><h4>Delivered / RTO &amp; Online</h4><p id="ceoStats">0 / 0</p><small id="ceoOnline" style="font-size:10.5px;color:#FDE68A;display:block;margin-top:2px"></small></div>
     </div>
 
-    <div class="card" style="border-left:5px solid var(--navy);background:#F8FAFC">
-      <div class="card-title"><span>&#128424; Print Official Daily Sheets &amp; Reports (Any Date / Any Sheet)</span><span class="urdu" style="font-size:13px">کسی بھی تاریخ کی کوئی بھی شیٹ پرنٹ کریں</span></div>
-      <div class="grid3" style="margin-bottom:8px">
-        <div>
-          <label>Select Report / Sheet Type *</label>
-          <select id="rptType">
-            <option value="DAILY_PARCELS">1. Daily Parcels Manifest / Ledger Sheet</option>
-            <option value="SELLER_PAYOUT">2. Seller &amp; Partner COD Payout Sheet</option>
-            <option value="RIDER_CASH">3. Rider COD Cash Handover Sheet</option>
-            <option value="STAFF_SALARY">4. Staff Attendance &amp; Salary Sheet</option>
-            <option value="EXPENSES_PROFIT">5. Company Expenses &amp; Net Profit Sheet</option>
-          </select>
-        </div>
-        <div>
-          <label>Filter Date (Leave Blank = All Dates)</label>
-          <input type="date" id="rptDate">
-        </div>
-        <div style="display:flex;align-items:flex-end;gap:6px">
-          <button class="btn btn-navy" style="width:100%" onclick="printAdminReport()">&#128424; Print Official A4 Sheet</button>
-        </div>
-      </div>
+    <div class="nav" id="ceoSubNav" style="background:#FFFBEB;border:1.5px solid var(--gold);margin-bottom:12px">
+      <button class="tab ceo-sub-tab active" data-csub="ceoSubReports" onclick="switchCeoSubTab('ceoSubReports',this)">&#128424; Reports &amp; Sheets</button>
+      <button class="tab ceo-sub-tab" data-csub="ceoSubUsers" onclick="switchCeoSubTab('ceoSubUsers',this)">&#9989; Users &amp; Approvals</button>
+      <button class="tab ceo-sub-tab" data-csub="ceoSubFinance" onclick="switchCeoSubTab('ceoSubFinance',this)">&#128179; Payouts, Cash &amp; Expenses</button>
+      <button class="tab ceo-sub-tab" data-csub="ceoSubComms" onclick="switchCeoSubTab('ceoSubComms',this)">&#128226; Ads, Notice &amp; Bulk SMS</button>
+      <button class="tab ceo-sub-tab" data-csub="ceoSubSecurity" onclick="switchCeoSubTab('ceoSubSecurity',this)">&#128737;&#65039; Blacklist &amp; Audit Log</button>
+      <button class="tab ceo-sub-tab" data-csub="ceoSubSettings" onclick="switchCeoSubTab('ceoSubSettings',this)">&#9881;&#65039; Cities &amp; Settings</button>
     </div>
 
-    <div class="card" style="border-left:5px solid var(--gold)">
-      <div class="card-title"><span>&#128444;&#65039; Website Picture Ads Manager (Up to 5 Custom Banner Ads)</span><span class="urdu" style="font-size:13px">اپنی مرضی سے 5 تک پکچر ایڈز لگائیں یا بدلیں</span></div>
-      <div class="grid3" style="margin-bottom:10px">
-        <div><label>1. Choose Ad Picture (JPG/PNG) *</label><input type="file" id="adImgInput" accept="image/*" onchange="handleAdUpload(this)"></div>
-        <div><label>2. Caption / Offer Title (Optional)</label><input id="adTitleInput" placeholder="e.g. 30-Min Express Pickup Rs. 250"></div>
-        <div><label>3. Click Link / WhatsApp URL (Optional)</label><input id="adLinkInput" placeholder="e.g. https://wa.me/923199799676"></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-        <button class="btn btn-gold" onclick="saveNewAd()">+ Add Picture Ad to Website (Max 5)</button>
-        <span id="adUploadStatus" style="font-size:12.5px;font-weight:700;color:var(--ok)"></span>
-      </div>
-      <div id="adminAdsList" class="grid3"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>&#128226; Urgent Notice Banner &amp; Bulk City Rain Delay</span></div>
-      <div class="grid2">
-        <div><label>Live Urgent Notice (Shows to All Logged-In Staff &amp; Sellers)</label><input id="cfgNotice" placeholder="e.g. Heavy Rain in RWP/ISB — Drive Safely!"></div>
-        <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap">
-          <button class="btn btn-navy btn-sm" onclick="saveNotice()">Publish Notice</button>
-          <select id="rainCitySel" style="width:140px;padding:6px"></select>
-          <button class="btn btn-warn btn-sm" onclick="bulkRainDelay()">&#127783; Bulk Rain Delay City</button>
+    <!-- SUB-TAB 1: REPORTS -->
+    <div id="ceoSubReports" class="ceo-sub-pane">
+      <div class="card" style="border-left:5px solid var(--navy);background:#F8FAFC">
+        <div class="card-title"><span>&#128424; Print Official Daily Sheets &amp; Reports (Any Date / Any Sheet)</span><span class="urdu" style="font-size:13px">کسی بھی تاریخ کی کوئی بھی شیٹ پرنٹ کریں</span></div>
+        <div class="grid3" style="margin-bottom:8px">
+          <div>
+            <label>Select Report / Sheet Type *</label>
+            <select id="rptType">
+              <option value="DAILY_PARCELS">1. Daily Parcels Manifest / Ledger Sheet</option>
+              <option value="SELLER_PAYOUT">2. Seller &amp; Partner COD Payout Sheet</option>
+              <option value="RIDER_CASH">3. Rider COD Cash Handover Sheet</option>
+              <option value="STAFF_SALARY">4. Staff Attendance &amp; Salary Sheet</option>
+              <option value="EXPENSES_PROFIT">5. Company Expenses &amp; Net Profit Sheet</option>
+            </select>
+          </div>
+          <div>
+            <label>Filter Date (Leave Blank = All Dates)</label>
+            <input type="date" id="rptDate">
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:6px">
+            <button class="btn btn-navy" style="width:100%" onclick="printAdminReport()">&#128424; Print Official A4 Sheet</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>&#128179; Seller &amp; Partner Courier Net Payable Summary (Receipt &amp; One-Click Settle)</span></div>
-      <div class="tbl-wrap"><table><thead><tr><th>Seller / Partner</th><th>Delivered COD</th><th>Total Net Payable</th><th>Unpaid Parcels</th><th>Receipt &amp; Settle</th></tr></thead><tbody id="sellerSumBody"></tbody></table></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>&#128690; Rider Daily Cash Handover Summary (COD Collected in Market)</span></div>
-      <div class="tbl-wrap"><table><thead><tr><th>Rider Name</th><th>Delivered Parcels</th><th>Total COD Collected</th><th>Pending Handover</th><th>Action</th></tr></thead><tbody id="riderCashBody"></tbody></table></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>&#128184; Daily Company Expenses (Petrol, Rent, Bills &amp; Packing)</span></div>
-      <div class="grid3" style="margin-bottom:8px">
-        <div><label>Expense Title / تفصیل *</label><input id="expTitle" placeholder="e.g. Rider Petrol / Office Rent"></div>
-        <div><label>Amount (Rs.) *</label><input id="expAmt" type="number" min="1" placeholder="e.g. 1500"></div>
-        <div style="display:flex;align-items:flex-end"><button class="btn btn-navy" onclick="addCompanyExpense()">+ Add Expense</button></div>
+    <!-- SUB-TAB 2: USERS & APPROVALS -->
+    <div id="ceoSubUsers" class="ceo-sub-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>&#9989; Free Registration Queue — Documents, Custom Rates &amp; Full Staff Control</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Applicant &amp; Role</th><th>Mobile &amp; CNIC</th><th>City &amp; Address</th><th>Store/Company &amp; Rate</th><th>Status &amp; Badge</th><th>Documents &amp; Admin Controls</th></tr></thead><tbody id="usersBody"></tbody></table></div>
       </div>
-      <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Amount (Rs.)</th><th>Added By</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table></div>
-    </div>    <div class="card">
-      <div class="card-title"><span>&#9989; Free Registration Queue — Documents, Custom Rates &amp; Full Staff Control</span></div>
-      <div class="tbl-wrap"><table><thead><tr><th>Applicant &amp; Role</th><th>Mobile &amp; CNIC</th><th>City &amp; Address</th><th>Store/Company &amp; Rate</th><th>Status &amp; Badge</th><th>Documents &amp; Admin Controls</th></tr></thead><tbody id="usersBody"></tbody></table></div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>&#127750; Active Cities — Add, Delete &amp; ON/OFF Switch</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <input id="newCityName" placeholder="Enter New City Name..." style="width:180px;padding:6px 8px">
-          <button class="btn btn-ok btn-sm" onclick="addNewCity()">+ Add City</button>
+    <!-- SUB-TAB 3: PAYOUTS, CASH & EXPENSES -->
+    <div id="ceoSubFinance" class="ceo-sub-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>&#128179; Seller &amp; Partner Courier Net Payable Summary (Receipt &amp; One-Click Settle)</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Seller / Partner</th><th>Delivered COD</th><th>Total Net Payable</th><th>Unpaid Parcels</th><th>Receipt &amp; Settle</th></tr></thead><tbody id="sellerSumBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>&#128690; Rider Daily Cash Handover Summary (COD Collected in Market)</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Rider Name</th><th>Delivered Parcels</th><th>Total COD Collected</th><th>Pending Handover</th><th>Action</th></tr></thead><tbody id="riderCashBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>&#128184; Daily Company Expenses (Petrol, Rent, Bills &amp; Packing)</span></div>
+        <div class="grid3" style="margin-bottom:8px">
+          <div><label>Expense Title / تفصیل *</label><input id="expTitle" placeholder="e.g. Rider Petrol / Office Rent"></div>
+          <div><label>Amount (Rs.) *</label><input id="expAmt" type="number" min="1" placeholder="e.g. 1500"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn btn-navy" onclick="addCompanyExpense()">+ Add Expense</button></div>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Amount (Rs.)</th><th>Added By</th><th>Del</th></tr></thead><tbody id="expBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 4: ADS, NOTICE & BULK SMS -->
+    <div id="ceoSubComms" class="ceo-sub-pane hidden">
+      <div class="card" style="border-left:5px solid var(--ok)">
+        <div class="card-title"><span>&#128242; One-Click Bulk SMS Broadcast (All Sellers / All Riders)</span><span class="urdu" style="font-size:13px">تمام سیلرز یا رائیڈرز کو ایک ساتھ SMS بھیجیں</span></div>
+        <div class="grid3" style="margin-bottom:8px">
+          <div>
+            <label>Select Group *</label>
+            <select id="bulkSmsTarget">
+              <option value="SELLERS">All Approved Sellers &amp; Partners</option>
+              <option value="RIDERS">All Approved Riders</option>
+              <option value="STAFF">All Staff (Riders, Officers, Managers)</option>
+            </select>
+          </div>
+          <div style="grid-column:span 2">
+            <label>SMS Message Text *</label>
+            <input id="bulkSmsText" placeholder="e.g. IPS Alert: Eid holidays start tomorrow. Normal operations resume Monday.">
+          </div>
+        </div>
+        <button class="btn btn-ok" onclick="sendBulkRoleSMS()">&#128640; Send Bulk SMS Now</button>
+        <span id="bulkSmsStatus" style="font-size:12.5px;font-weight:700;margin-left:8px"></span>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>&#128226; Urgent Notice Banner &amp; Bulk City Rain Delay</span></div>
+        <div class="grid2">
+          <div><label>Live Urgent Notice (Shows to All Logged-In Staff &amp; Sellers)</label><input id="cfgNotice" placeholder="e.g. Heavy Rain in RWP/ISB — Drive Safely!"></div>
+          <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap">
+            <button class="btn btn-navy btn-sm" onclick="saveNotice()">Publish Notice</button>
+            <select id="rainCitySel" style="width:140px;padding:6px"></select>
+            <button class="btn btn-warn btn-sm" onclick="bulkRainDelay()">&#127783; Bulk Rain Delay City</button>
+          </div>
         </div>
       </div>
-      <div class="tbl-wrap"><table><thead><tr><th>City</th><th>Pickup Service</th><th>Delivery Service</th><th>Toggle &amp; Delete</th></tr></thead><tbody id="cityBody"></tbody></table></div>
+
+      <div class="card" style="border-left:5px solid var(--gold)">
+        <div class="card-title"><span>&#128444;&#65039; Website Picture Ads Manager (Up to 5 Custom Banner Ads)</span><span class="urdu" style="font-size:13px">اپنی مرضی سے 5 تک پکچر ایڈز لگائیں یا بدلیں</span></div>
+        <div class="grid3" style="margin-bottom:10px">
+          <div><label>1. Choose Ad Picture (JPG/PNG) *</label><input type="file" id="adImgInput" accept="image/*" onchange="handleAdUpload(this)"></div>
+          <div><label>2. Caption / Offer Title (Optional)</label><input id="adTitleInput" placeholder="e.g. 30-Min Express Pickup Rs. 250"></div>
+          <div><label>3. Click Link / WhatsApp URL (Optional)</label><input id="adLinkInput" placeholder="e.g. https://wa.me"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn btn-gold" onclick="saveNewAd()">+ Add Picture Ad to Website (Max 5)</button>
+          <span id="adUploadStatus" style="font-size:12.5px;font-weight:700;color:var(--ok)"></span>
+        </div>
+        <div id="adminAdsList" class="grid3"></div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>&#9881;&#65039; Separate Fees, Custom Logo, Vault Password &amp; Full Backup</span></div>
-      <div class="grid3">
-        <div><label>Delivery Charge (Rs.)</label><input id="cfgStd" type="number" value="150"></div>
-        <div><label>Platform Fee (Rs.)</label><input id="cfgPlat" type="number" value="10"></div>
-        <div><label>IPS Packaging Flyer Fee (Rs.)</label><input id="cfgPkg" type="number" value="20"></div>
-        <div><label>Express 30-Min Pickup (Rs.)</label><input id="cfgExpress" type="number" value="250"></div>
-        <div><label>Standard RTO Fee (Rs.)</label><input id="cfgRto" type="number" value="50"></div>
-        <div><label>COD Fee Percentage (%)</label><input id="cfgCodPct" type="number" value="2"></div>
-        <div><label>Auto-SMS / Traccar Token or API URL</label><input id="cfgWaApi" placeholder="Traccar Token or https://..."></div>
-        <div><label>Upload Custom IPS Logo</label><input type="file" accept="image/*" onchange="uploadCustomLogo(this)"></div>
-        <div><label>New Master Admin Username (Google Vault)</label><input id="cfgAdmUser" placeholder="admin"></div>
-        <div><label>New Master Admin Password (Google Vault)</label><input id="cfgAdmPass" type="password" placeholder="••••••"></div>
+    <!-- SUB-TAB 5: BLACKLIST & AUDIT LOG -->
+    <div id="ceoSubSecurity" class="ceo-sub-pane hidden">
+      <div class="card" style="border-left:5px solid var(--err)">
+        <div class="card-title"><span>&#128683; Fake Customer / High-RTO Blacklist Blocker</span><span class="urdu" style="font-size:13px">جعلی کسٹمر کا نمبر بلیک لسٹ کریں</span></div>
+        <div class="grid3" style="margin-bottom:8px">
+          <div><label>Mobile Number to Block *</label><input id="blPhone" placeholder="03XX-XXXXXXX"></div>
+          <div><label>Customer Name (Optional)</label><input id="blName" placeholder="e.g. Fake Order Buyer"></div>
+          <div><label>Reason / وجہ *</label><input id="blReason" placeholder="e.g. Refused 3 COD parcels"></div>
+        </div>
+        <button class="btn btn-err btn-sm" onclick="addBlacklistNumber()">+ Add to Blacklist</button>
+        <div class="tbl-wrap" style="margin-top:10px">
+          <table><thead><tr><th>Mobile Number</th><th>Name</th><th>Reason</th><th>Date</th><th>Remove</th></tr></thead><tbody id="blacklistBody"></tbody></table>
+        </div>
       </div>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-navy" onclick="saveAdminSettings()">Save Settings &amp; Sync Cloud</button>
-        <button class="btn btn-out" onclick="syncFromCloud()">&#128260; Force Cloud Sync</button>
-        <button class="btn btn-ok" onclick="downloadBackup()">&#128190; Download Full Backup (.json)</button>
-        <label class="btn btn-warn" style="margin:0;cursor:pointer">&#128194; Restore Backup (.json) <input type="file" accept=".json" style="display:none" onchange="restoreBackup(this)"></label>
+
+      <div class="card" style="border-left:5px solid var(--navy)">
+        <div class="card-title"><span>&#128373;&#65039; Staff &amp; Hub Status Change Audit Log (Latest 50 Actions)</span><span class="urdu" style="font-size:13px">اسٹاف کی تمام تبدیلیوں کا خفیہ ریکارڈ</span></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Time</th><th>Staff Name &amp; Role</th><th>Tracking ID</th><th>Action / Status Change</th></tr></thead><tbody id="auditLogBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 6: CITIES & SETTINGS -->
+    <div id="ceoSubSettings" class="ceo-sub-pane hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>&#127750; Active Cities — Add, Delete &amp; ON/OFF Switch</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <input id="newCityName" placeholder="Enter New City Name..." style="width:180px;padding:6px 8px">
+            <button class="btn btn-ok btn-sm" onclick="addNewCity()">+ Add City</button>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>City</th><th>Pickup Service</th><th>Delivery Service</th><th>Toggle &amp; Delete</th></tr></thead><tbody id="cityBody"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>&#9881;&#65039; Separate Fees, Custom Logo, Vault Password &amp; Full Backup</span></div>
+        <div class="grid3">
+          <div><label>Delivery Charge (Rs.)</label><input id="cfgStd" type="number" value="150"></div>
+          <div><label>Platform Fee (Rs.)</label><input id="cfgPlat" type="number" value="10"></div>
+          <div><label>IPS Packaging Flyer Fee (Rs.)</label><input id="cfgPkg" type="number" value="20"></div>
+          <div><label>Express 30-Min Pickup (Rs.)</label><input id="cfgExpress" type="number" value="250"></div>
+          <div><label>Standard RTO Fee (Rs.)</label><input id="cfgRto" type="number" value="50"></div>
+          <div><label>COD Fee Percentage (%)</label><input id="cfgCodPct" type="number" value="2"></div>
+          <div><label>Auto-SMS / Traccar Token or API URL</label><input id="cfgWaApi" placeholder="Traccar Token or https://..."></div>
+          <div><label>Upload Custom IPS Logo</label><input type="file" accept="image/*" onchange="uploadCustomLogo(this)"></div>
+          <div><label>New Master Admin Username (Google Vault)</label><input id="cfgAdmUser" placeholder="admin"></div>
+          <div><label>New Master Admin Password (Google Vault)</label><input id="cfgAdmPass" type="password" placeholder="••••••"></div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-navy" onclick="saveAdminSettings()">Save Settings &amp; Sync Cloud</button>
+          <button class="btn btn-out" onclick="syncFromCloud()">&#128260; Force Cloud Sync</button>
+          <button class="btn btn-ok" onclick="downloadBackup()">&#128190; Download Full Backup (.json)</button>
+          <label class="btn btn-warn" style="margin:0;cursor:pointer">&#128194; Restore Backup (.json) <input type="file" accept=".json" style="display:none" onchange="restoreBackup(this)"></label>
+        </div>
       </div>
     </div>
   </div>  <div class="site-footer" id="publicFooter">
@@ -3114,6 +3182,213 @@ function handleDocUpload(input, key){
     });
   }
 }
+// === CEO SUB-TABS, FORWARD-ONLY STATUS LOCK & NEW CEO FEATURES ===
+DB.blacklist = DB.blacklist || [];
+DB.auditLogs = DB.auditLogs || [];
+
+function switchCeoSubTab(paneId, btn){
+  document.querySelectorAll(".ceo-sub-pane").forEach(el => el.classList.add("hidden"));
+  document.querySelectorAll(".ceo-sub-tab").forEach(b => b.classList.remove("active"));
+  const target = document.getElementById(paneId);
+  if(target) target.classList.remove("hidden");
+  if(btn) btn.classList.add("active");
+}
+
+function logStaffAudit(pid, detail){
+  if(!ME) return;
+  DB.auditLogs = Array.isArray(DB.auditLogs) ? DB.auditLogs : [];
+  DB.auditLogs.unshift({
+    time: new Date().toLocaleString(),
+    who: ME.name + " (" + ME.role + ")",
+    pid: pid,
+    detail: detail
+  });
+  if(DB.auditLogs.length > 100) DB.auditLogs = DB.auditLogs.slice(0, 100);
+}
+
+function checkPhoneBlacklist(phone){
+  const clean = String(phone || "").replace(/\D/g, "").slice(-10);
+  if(!clean || clean.length < 9) return null;
+  return (DB.blacklist || []).find(b => String(b.phone || "").replace(/\D/g, "").slice(-10) === clean) || null;
+}
+
+function addBlacklistNumber(){
+  if(!ME || ME.role !== "Admin") return;
+  const phone = document.getElementById("blPhone").value.trim();
+  const name = document.getElementById("blName").value.trim();
+  const reason = document.getElementById("blReason").value.trim();
+  if(!phone || !reason) return alert("Mobile Number and Reason are required!");
+  DB.blacklist = DB.blacklist || [];
+  DB.blacklist.unshift({
+    id: "BL-" + Date.now().toString().slice(-5),
+    phone: phone,
+    name: name || "Unknown",
+    reason: reason,
+    date: new Date().toISOString().slice(0, 10)
+  });
+  document.getElementById("blPhone").value = "";
+  document.getElementById("blName").value = "";
+  document.getElementById("blReason").value = "";
+  saveLocal(false);
+  refreshAllUI();
+  alert("✓ Number added to CEO Blacklist!");
+}
+
+function removeBlacklistNumber(id){
+  if(!ME || ME.role !== "Admin") return;
+  DB.blacklist = (DB.blacklist || []).filter(x => x.id !== id);
+  saveLocal(false);
+  refreshAllUI();
+}
+
+async function sendBulkRoleSMS(){
+  if(!ME || ME.role !== "Admin") return;
+  const target = document.getElementById("bulkSmsTarget").value;
+  const msg = document.getElementById("bulkSmsText").value.trim();
+  const st = document.getElementById("bulkSmsStatus");
+  if(!msg) return alert("Please enter SMS message text!");
+
+  const approved = (DB.users || []).filter(u => u.status === "Approved" && u.phone);
+  let recipients = [];
+  if(target === "SELLERS") recipients = approved.filter(u => ["Seller", "Courier Partner"].includes(u.role));
+  else if(target === "RIDERS") recipients = approved.filter(u => u.role === "Rider");
+  else recipients = approved.filter(u => !["Seller", "Courier Partner"].includes(u.role));
+
+  if(!recipients.length) return alert("No approved users with phone numbers found in this group!");
+  if(!confirm(`Send this SMS to ${recipients.length} recipients?`)) return;
+
+  st.style.color = "var(--navy)";
+  st.textContent = `⏳ Sending SMS to ${recipients.length} numbers...`;
+  let sent = 0;
+  for(const u of recipients){
+    try{
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "sendSMS", token: AUTH_TOKEN, to: u.phone, message: msg })
+      });
+      const data = await res.json();
+      if(data && data.ok) sent++;
+    }catch(e){}
+  }
+  st.style.color = "var(--ok)";
+  st.textContent = `✓ Sent ${sent} / ${recipients.length} SMS successfully!`;
+  document.getElementById("bulkSmsText").value = "";
+}
+
+// Forward-Only Status Dropdown (Hides current & previous statuses for non-Admin)
+const _origPopulateScanStatus = populateScanStatusByRole;
+populateScanStatusByRole = function(){
+  const sel = document.getElementById("scStat");
+  if(!sel || !ME) return;
+  const roleOptions = {
+    "Booking Officer": [
+      {val:"Picked Up", txt:"2. Picked Up"},
+      {val:"At City Booking Office", txt:"3. Handed Over to Booking Office"},
+      {val:"Dispatched to Pirwadhai Hub", txt:"4. Dispatched to Pirwadhai Hub"},
+      {val:"RTO Returned to Seller", txt:"10. RTO Returned to Seller (FINAL LOCK)"}
+    ],
+    "Rider": [
+      {val:"Picked Up", txt:"2. Picked Up"},
+      {val:"At City Booking Office", txt:"3. Handed Over to Booking Office"},
+      {val:"Dispatched to Pirwadhai Hub", txt:"4. Dispatched to Pirwadhai Hub"},
+      {val:"Out for Delivery", txt:"6. Out for Delivery"},
+      {val:"Delivery Delayed (Emergency / Weather)", txt:"7. Delivery Delayed (Rain / Emergency)"},
+      {val:"Delivered", txt:"8. Delivered (FINAL LOCK)"},
+      {val:"RTO Initiated", txt:"9. RTO Initiated (Compulsory Reason)"}
+    ],
+    "Hub Manager": [
+      {val:"In-Hub (Pirwadhai)", txt:"5. In-Hub (Pirwadhai)"},
+      {val:"Out for Delivery", txt:"6. Out for Delivery"},
+      {val:"Delivery Delayed (Emergency / Weather)", txt:"7. Delivery Delayed (Rain / Emergency)"},
+      {val:"RTO Initiated", txt:"9. RTO Initiated (Compulsory Reason)"},
+      {val:"RTO Returned to Seller", txt:"10. RTO Returned to Seller (FINAL LOCK)"}
+    ],
+    "Admin": [
+      {val:"Picked Up", txt:"2. Picked Up"},
+      {val:"At City Booking Office", txt:"3. Handed Over to Booking Office"},
+      {val:"Dispatched to Pirwadhai Hub", txt:"4. Dispatched to Pirwadhai Hub"},
+      {val:"In-Hub (Pirwadhai)", txt:"5. In-Hub (Pirwadhai)"},
+      {val:"Out for Delivery", txt:"6. Out for Delivery"},
+      {val:"Delivery Delayed (Emergency / Weather)", txt:"7. Delivery Delayed (Rain / Emergency)"},
+      {val:"Delivered", txt:"8. Delivered (FINAL LOCK)"},
+      {val:"RTO Initiated", txt:"9. RTO Initiated (Compulsory Reason)"},
+      {val:"RTO Returned to Seller", txt:"10. RTO Returned to Seller (FINAL LOCK)"}
+    ]
+  };
+
+  let opts = roleOptions[ME.role] || [];
+  const scIdVal = (document.getElementById("scId")?.value || "").trim().toUpperCase();
+  const foundP = scIdVal ? (DB.parcels || []).find(x => (x.id || "").toUpperCase() === scIdVal) : null;
+
+  if(foundP && ME.role !== "Admin"){
+    if(foundP.status === "Delivered" || foundP.status === "RTO Returned to Seller"){
+      sel.innerHTML = `<option value="">🔒 Locked (${foundP.status} — Only CEO Can Edit)</option>`;
+      toggleScanBoxes();
+      return;
+    }
+    const isDelayed = (foundP.status === "Delivery Delayed (Emergency / Weather)");
+    const curIdx = STATUS_FLOW.indexOf(foundP.status);
+    opts = opts.filter(o => {
+      if(isDelayed) return ["Out for Delivery", "Delivered", "RTO Initiated"].includes(o.val);
+      if(ME.role === "Booking Officer" && curIdx >= STATUS_FLOW.indexOf("Out for Delivery")){
+        return foundP.status === "RTO Initiated" && o.val === "RTO Returned to Seller";
+      }
+      return STATUS_FLOW.indexOf(o.val) > curIdx;
+    });
+  }
+
+  sel.innerHTML = opts.length
+    ? opts.map(o => `<option value="${o.val}">${o.txt}</option>`).join("")
+    : `<option value="">🔒 No Further Status Available</option>`;
+  toggleScanBoxes();
+};
+
+// Blacklist Warning on Parcel Creation
+const _origCreateParcel = createParcel;
+createParcel = function(){
+  const rPhone = document.getElementById("bkRPhone")?.value.trim();
+  const bl = checkPhoneBlacklist(rPhone);
+  if(bl){
+    const proceed = confirm(`⚠️ BLACKLIST ALERT!\nNumber ${bl.phone} (${bl.name}) is flagged by CEO!\nReason: ${bl.reason}\n\nClick OK to book anyway (collect advance), or Cancel.`);
+    if(!proceed) return;
+  }
+  _origCreateParcel();
+};
+
+// Record Audit Log on Every Status Update
+const _origUpdateParcelStatus = updateParcelStatus;
+updateParcelStatus = function(id, newSt, reason, proofImg){
+  const p = (DB.parcels || []).find(x => x.id === id);
+  const oldSt = p ? p.status : "";
+  _origUpdateParcelStatus(id, newSt, reason, proofImg);
+  const afterP = (DB.parcels || []).find(x => x.id === id);
+  if(afterP && afterP.status !== oldSt){
+    logStaffAudit(id, `${oldSt} -> ${afterP.status}${reason ? " (" + reason + ")" : ""}`);
+    saveLocal(false);
+    refreshAllUI();
+  }
+};
+
+// Render Blacklist & Audit Log Tables in CEO Tab
+const _origRefreshAllUI = refreshAllUI;
+refreshAllUI = function(){
+  _origRefreshAllUI();
+  if(ME && ME.role === "Admin"){
+    const blBody = document.getElementById("blacklistBody");
+    if(blBody){
+      blBody.innerHTML = (DB.blacklist || []).length ? DB.blacklist.map(b => `<tr>
+        <td><b>${b.phone}</b></td><td>${b.name}</td><td style="color:var(--err)">${b.reason}</td><td>${b.date}</td>
+        <td><button class="btn btn-sm btn-out" onclick="removeBlacklistNumber('${b.id}')">&#10005;</button></td>
+      </tr>`).join("") : "<tr><td colspan='5'>No blacklisted numbers yet.</td></tr>";
+    }
+    const alBody = document.getElementById("auditLogBody");
+    if(alBody){
+      alBody.innerHTML = (DB.auditLogs || []).length ? DB.auditLogs.slice(0, 50).map(a => `<tr>
+        <td><small>${a.time}</small></td><td><b>${a.who}</b></td><td><b>${a.pid}</b></td><td>${a.detail}</td>
+      </tr>`).join("") : "<tr><td colspan='4'>No status change logs recorded yet.</td></tr>";
+    }
+  }
+};
 
 
 </script>
@@ -3125,6 +3400,14 @@ function handleDocUpload(input, key){
     zoom: 1.8 !important;
     transform: scale(1.0) !important;
   }
+}
+@media(max-width:600px){
+  .topbar{font-size:10px;padding:4px 8px;justify-content:center;text-align:center}
+  .hdr{padding:6px 10px;gap:6px}
+  .hdr-logo{height:36px}
+  .hdr-meta{font-size:11px}
+  .hdr-right{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .hdr-right .btn,.hdr-right .pill,.hdr-right .badge{justify-content:center;text-align:center;font-size:11px;padding:5px 6px}
 }
 </style>
 
